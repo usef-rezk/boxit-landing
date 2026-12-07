@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>BOX IT | Become a BOX IT Point</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="Make your shop a BOX IT Point. People collect their orders from your shop with a code and a scan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@200;300;400;500;600&family=Inter:wght@900&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* Layout: a partner page in the homepage's language: a 3D locker beside the headline, then steps, benefits, one comparison and the application form. */
+:root{
+  --porcelain:#EEF1F7;--ink:#0B1437;--soft:#434D73;--blue:#2946DD;--orange:#ED7436;--night:#070C26;--mist:#C5CBDC;
+  --glass:rgba(255,255,255,.72);--chip:rgba(11,20,55,.06);--line:rgba(11,20,55,.16);
+  --font:"Alexandria","Segoe UI",Tahoma,sans-serif;color-scheme:light;
+}
+*{box-sizing:border-box}
+html{background:var(--porcelain);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--porcelain);color:var(--ink);font:400 18px/1.65 var(--font);overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--orange);outline-offset:3px;border-radius:8px}
+.gut{padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+
+.nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:calc(14px + env(safe-area-inset-top,0px));padding-bottom:14px;font-size:15px}
+.brand{position:relative;display:block;width:auto;height:54px;flex:none;border-radius:16px;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.lockup{display:flex;align-items:center;gap:10px;height:100%;padding-inline:12px 16px;direction:ltr}
+.lockup .mark{width:auto;height:35px;aspect-ratio:60/70;flex:none}
+.lockup .m1{fill:#1E40AF;transition:fill .5s}.lockup .m2{fill:#fff;transition:fill .5s}
+.lockup .word{display:flex;flex-direction:column;line-height:1}
+.lockup .bi{font-family:"Inter",sans-serif;font-weight:900;font-size:24px;letter-spacing:-.03em;white-space:nowrap}
+.lockup .b{color:#1E40AF;transition:color .5s}.lockup .o{color:#F97316}
+.lockup .tag{margin-top:5px;font-family:"JetBrains Mono",monospace;font-size:7.5px;letter-spacing:.32em;color:#5C6685;white-space:nowrap;transition:color .5s}
+body.night .lockup .m1{fill:#fff}body.night .lockup .m2{fill:#152C7E}body.night .lockup .b{color:#fff}body.night .lockup .tag{color:#C5CBDC}
+.links{display:flex;align-items:center;gap:4px 24px;flex-wrap:wrap;justify-content:flex-end;padding-block:5px;padding-inline:22px 5px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.links a,.links button{padding:9px 0;background:none;border:0;cursor:pointer}
+.links a[aria-current="page"]{color:var(--blue);font-weight:500}
+.pill{padding:9px 20px!important;border-radius:999px;background:var(--ink)!important;color:#fff}
+
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:24px 40px;min-height:min(820px,calc(100vh - 80px));padding-block:20px 60px}
+.hero .copy{flex:1 1 440px;min-width:0;max-width:600px}
+.stage{position:relative;flex:1 1 460px;min-width:0;height:clamp(420px,62vh,640px)}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage{cursor:grab;touch-action:pan-y}.stage.grabbing{cursor:grabbing}
+.spin-hint{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:8px;margin:0;padding:7px 14px 7px 12px;border-radius:999px;background:rgba(255,255,255,.7);font-size:13px;white-space:nowrap;color:var(--ink);pointer-events:none;transition:opacity .6s}
+.spin-hint svg{width:18px;height:18px;flex:none}.stage.spun .spin-hint{opacity:0}
+.who{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:15px;color:var(--soft)}
+.led{width:9px;height:9px;border-radius:50%;background:var(--orange);box-shadow:0 0 12px var(--orange)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(40px,5.6vw,80px);line-height:1.24;font-weight:300;text-wrap:balance}
+html[lang="en"] h1{line-height:1.06;font-weight:200;letter-spacing:-.03em}
+h2{font-size:clamp(30px,3.6vw,52px);line-height:1.28;font-weight:300;text-wrap:balance}
+html[lang="en"] h2{line-height:1.12;font-weight:200;letter-spacing:-.025em}
+.lede{margin-top:18px;max-width:32em;font-size:clamp(17px,1.4vw,20px);font-weight:300;color:var(--soft)}
+.cta{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:28px}
+.btn{display:inline-block;padding:14px 28px;border:0;border-radius:999px;background:var(--blue);color:#fff;cursor:pointer;transition:background .25s}
+.btn:hover{background:#1C33B8}
+.btn.orange{background:var(--orange);color:var(--ink)}.btn.orange:hover{background:#F58A52}
+.quiet{padding:10px 0;border-bottom:1px solid currentColor}
+
+section.block{padding-block:clamp(56px,8vw,110px)}
+.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:32px 40px}
+.steps li{border-top:1px solid var(--line);padding-top:20px}
+.steps .n{display:block;font-size:clamp(48px,5vw,72px);line-height:1.05;font-weight:200;color:var(--blue)}
+.steps strong{display:block;margin-top:10px;font-size:23px;font-weight:400;line-height:1.35}
+.steps span{display:block;margin-top:6px;font-weight:300;color:var(--soft)}
+
+.band{background:var(--night);color:#fff}
+.band .lede{color:var(--mist)}
+.benefits{margin:36px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 56px}
+.benefits div{display:flex;gap:18px;padding:22px 0;border-top:1px solid rgba(255,255,255,.2)}
+.benefits dt{font-size:22px;font-weight:400;line-height:1.35}
+.benefits dd{margin:6px 0 0;font-weight:300;color:var(--mist)}
+.benefits svg{flex:none;width:30px;height:30px;margin-top:2px;stroke:var(--orange)}
+
+.compare{margin-top:36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.side{padding:clamp(22px,3vw,34px);border-radius:24px;background:#fff}
+.side.us{background:var(--blue);color:#fff}
+.side h3{font-size:16px;font-weight:400;color:var(--soft)}
+.side.us h3{color:#DDE3FF}
+.side .big{display:block;margin-top:6px;font-size:clamp(32px,3.4vw,46px);line-height:1.2;font-weight:300}
+.side p{margin-top:8px;font-weight:300;color:var(--soft)}.side.us p{color:#DDE3FF}
+.doors{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:22px;direction:ltr}
+.doors i{display:block;aspect-ratio:3/4;border-radius:5px;background:var(--orange)}
+.one{display:flex;margin-top:22px}
+.one i{display:block;width:clamp(70px,9vw,104px);aspect-ratio:3/4;border-radius:8px;background:var(--orange);position:relative}
+.one i::after{content:"";position:absolute;top:50%;inset-inline-end:14px;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:#fff}
+.line{display:flex;flex-direction:column;gap:10px;margin-top:22px;list-style:none;padding:0}
+.line li{display:flex;align-items:center;gap:12px;font-weight:300}
+.line b{flex:none;width:12px;height:12px;border-radius:50%;background:var(--orange)}
+.side.us .line b{background:#fff}
+
+.formwrap{display:flex;flex-wrap:wrap;gap:32px 64px;align-items:flex-start}
+.formwrap .intro{flex:1 1 320px;min-width:0;max-width:460px}
+form{flex:2 1 520px;min-width:0;padding:clamp(22px,3vw,36px);border-radius:24px;background:#fff;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px 18px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f.wide{grid-column:1/-1}
+.f label{font-size:14px;color:var(--soft)}
+.f input,.f select,.f textarea{width:100%;min-height:50px;padding:11px 16px;border-radius:14px;border:1px solid var(--line);background:var(--porcelain);font-size:16px}
+.f textarea{min-height:110px;resize:vertical}
+.f input[type="email"],.f input[type="tel"]{direction:ltr;text-align:start}
+html[dir="rtl"] .f input[type="email"],html[dir="rtl"] .f input[type="tel"]{text-align:right}
+.send{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
+.status{grid-column:1/-1;min-height:1.6em;font-size:15px;color:var(--soft)}
+.alt{margin-top:16px;font-weight:300;color:var(--soft)}
+.alt a{direction:ltr;unicode-bidi:isolate;border-bottom:1px solid currentColor}
+
+footer{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));font-size:14px;font-weight:300;color:var(--soft);border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px}
+section.reachb{padding-block:0 56px}.reachb h2{margin-bottom:18px}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}.social a{display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 12px;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 22%,transparent);border-radius:999px;color:inherit;text-decoration:none;transition:border-color .25s,background .25s}.social a:hover{border-color:currentColor}.social a:focus-visible{outline:2px solid var(--orange);outline-offset:2px}.social svg{width:20px;height:20px;flex:none}.social .sn{font-weight:500;font-size:14px}.social .sh{font-size:14px;opacity:.7}.social.mini{gap:6px}.social.mini a{padding:8px;border-color:transparent}.social.mini a:hover{border-color:currentColor}.social.mini .sn,.social.mini .sh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.social.mini svg{width:19px;height:19px}
+
+@media (max-width:760px){
+  body{font-size:17px}
+  .nav .hide-sm{display:none}
+  .brand{height:44px}.lockup{gap:7px;padding-inline:9px 11px}.lockup .mark{height:22px}.lockup .bi{font-size:19px}.lockup .tag{font-size:6px;margin-top:4px}
+  .links{flex-wrap:nowrap;white-space:nowrap;padding-inline:14px 4px;gap:10px;font-size:14px}.links a,.links button{padding-block:7px}.pill{padding-inline:14px!important}
+  .hero{flex-direction:column-reverse;align-items:stretch;min-height:0;padding-block:0 40px;gap:8px}
+  .stage{flex:none;height:min(52vh,420px)}
+  .lede{font-size:16px}
+}
+.mnav{display:none}
+@media (max-width:760px){
+  .nav{flex-wrap:wrap;row-gap:8px}
+  .mnav{order:3;display:flex;width:100%;gap:4px;padding:4px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+  .mnav a{flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:center;min-height:36px;padding:4px 6px;border-radius:999px;font-size:12.5px;line-height:1.25;text-align:center}
+  .mnav a[aria-current="page"]{background:var(--ink);color:#fff}
+  .lockup .tag{display:none}
+  .links{gap:8px;padding-inline:10px 4px}
+  .nav{column-gap:8px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+  .pill{padding-inline:12px!important}
+  .lockup{padding-inline:7px 9px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="nav gut">
+  <a class="brand" href="index.html" aria-label="BOX IT"><span class="lockup"><svg class="mark" viewBox="43 27 60 70" aria-hidden="true"><rect class="m1" x="44" y="28" width="58" height="32" rx="10"/><circle class="m2" cx="88" cy="44" r="5"/><rect x="44" y="64" width="58" height="32" rx="10" fill="#F97316"/><circle cx="88" cy="80" r="5" fill="#fff"/></svg><span class="word"><span class="bi"><span class="b">BOX</span> <span class="o">IT</span></span><span class="tag">PARCEL LOCKERS · EGYPT</span></span></span></a>
+  <nav class="links">
+    <a class="hide-sm" href="carriers.html" data-i="navCarriers"></a>
+    <a class="hide-sm" href="business.html" data-i="navBiz"></a>
+    <a class="hide-sm" href="residential.html" data-i="navRes"></a><a class="hide-sm" href="points.html" data-i="navPt"></a>
+    <button type="button" id="lang"></button>
+    <a class="pill" href="#apply" data-i="pill"></a>
+  </nav>
+  <nav class="mnav" aria-label="Partners"><a href="carriers.html" data-i="navCarriers"></a><a href="business.html" data-i="navBiz"></a><a href="residential.html" data-i="navRes"></a><a href="points.html" data-i="navPt"></a></nav>
+</header>
+
+<main>
+  <div class="gut"><div class="wrap hero">
+    <div class="copy">
+      <p class="who"><span class="led" aria-hidden="true"></span><span data-i="who"></span></p>
+      <h1 data-i="h1"></h1>
+      <p class="lede" data-i="lede"></p>
+      <div class="cta"><a class="btn" href="#apply" data-i="apply"></a><a class="quiet" href="index.html" data-i="home"></a></div>
+    </div>
+    <div class="stage"><canvas id="stage" aria-hidden="true"></canvas><p class="spin-hint" id="spinHint" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c0-2.2 4-4 9-4s9 1.8 9 4-4 4-9 4"/><path d="M14.5 13.6 12 16l2.5 2.4"/></svg><span data-i="spin"></span></p></div>
+  </div></div>
+
+  <section class="block gut" id="how"><div class="wrap">
+    <h2 data-i="howH"></h2>
+    <ol class="steps" id="steps"></ol>
+  </div></section>
+
+  <section class="block band gut"><div class="wrap">
+    <h2 data-i="benH"></h2>
+    <dl class="benefits" id="benefits"></dl>
+  </div></section>
+
+  <section class="block gut"><div class="wrap">
+    <h2 data-i="cmpH"></h2>
+    <div class="compare" id="compare"></div>
+  </div></section>
+
+  <section class="block gut" id="apply"><div class="wrap formwrap">
+    <div class="intro">
+      <h2 data-i="formH"></h2>
+      <p class="lede" data-i="formP"></p>
+      <p class="alt"><span data-i="alt"></span> <a href="mailto:partner@boxiteg.com">partner@boxiteg.com</a></p>
+    </div>
+    <form id="form" novalidate>
+      <div class="send"><button class="btn orange" type="submit" data-i="submit"></button></div>
+      <p class="status" id="status" aria-live="polite"></p>
+    </form>
+  </div></section>
+</main>
+
+<section class="block gut reachb"><div class="wrap"><h2 data-i="soc"></h2><ul class="social" dir="ltr"><li><a href="https://www.instagram.com/boxiteg/" target="_blank" rel="noopener" aria-label="Instagram @boxiteg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span class="sn">Instagram</span><span class="sh">@boxiteg</span></a></li><li><a href="https://www.facebook.com/share/19q72B4pVt/" target="_blank" rel="noopener" aria-label="Facebook BOX IT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V7.5a.5.5 0 0 1 .5-.5H17z"/></svg><span class="sn">Facebook</span><span class="sh">BOX IT</span></a></li><li><a href="https://www.linkedin.com/company/boxit-eg/" target="_blank" rel="noopener" aria-label="LinkedIn boxit-eg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span class="sn">LinkedIn</span><span class="sh">boxit-eg</span></a></li><li><a href="mailto:hello@boxiteg.com" aria-label="Email hello@boxiteg.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><span class="sn">Email</span><span class="sh">hello@boxiteg.com</span></a></li></ul></div></section>
+<footer class="gut"><div class="wrap"><span data-i="copy"></span><ul class="social mini" dir="ltr"><li><a href="https://www.instagram.com/boxiteg/" target="_blank" rel="noopener" aria-label="Instagram @boxiteg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg><span class="sn">Instagram</span><span class="sh">@boxiteg</span></a></li><li><a href="https://www.facebook.com/share/19q72B4pVt/" target="_blank" rel="noopener" aria-label="Facebook BOX IT"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3h-3a4 4 0 0 0-4 4v3H7v4h3v7h4v-7h3l1-4h-4V7.5a.5.5 0 0 1 .5-.5H17z"/></svg><span class="sn">Facebook</span><span class="sh">BOX IT</span></a></li><li><a href="https://www.linkedin.com/company/boxit-eg/" target="_blank" rel="noopener" aria-label="LinkedIn boxit-eg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg><span class="sn">LinkedIn</span><span class="sh">boxit-eg</span></a></li><li><a href="mailto:hello@boxiteg.com" aria-label="Email hello@boxiteg.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><span class="sn">Email</span><span class="sh">hello@boxiteg.com</span></a></li></ul><a href="mailto:partner@boxiteg.com" style="direction:ltr">partner@boxiteg.com</a></div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" id="three-lib" async></script>
+<script>
+(function(){
+"use strict";
+var PAGE={"door": "M", "compare": "lines", "file": "points.html", "ar": {"title": "BOX IT | خلّي محلك BOX IT Point", "who": "للسوبر ماركت والصيدليات ومحلات الحي", "h1": "خلّي محلك BOX IT Point.", "lede": "الناس تستلم أوردراتها من محلك. إنت بتسلّم بكود وسكان، وزباين جديدة تدخل عندك.", "apply": "قدّم كنقطة استلام", "ring": "خلّي محلك BOX IT Point", "steps": [["المندوب يسيب الأوردرات عندك", "تعمل سكان لكل أوردر، والعميل يوصله كود الاستلام."], ["العميل يوريك الكود", "تعمل سكان للأوردر علشان تتأكد إنه بتاعه."], ["تسلّمه الأوردر", "التسليم بيتسجل، والعميل يوصله تأكيد."]], "benefits": [["زباين جديدة في محلك", "كل واحد جاي يستلم بيدخل محلك."], ["من غير أجهزة جديدة", "شغال على كمبيوتر الكاشير والسكانر اللي عندك، أو من الموبايل."], ["الأوردر الصح للشخص الصح", "كل تسليم لازم له كود العميل وسكان للأوردر."], ["كل حاجة متسجلة", "كل أوردر دخل أو خرج متسجل، فدايمًا عارف إيه اللي عندك."]], "cmpH": "لما العميل مش في البيت", "compare": [["توصيل عادي", "الأوردر بيرجع", ["المندوب يتصل", "محدش يرد", "الأوردر يرجع"]], ["مع BOX IT Point", "الأوردر بيستنى عندك", ["المندوب يسيبه في محلك", "العميل ييجي وقت ما يحب", "يوريك الكود ويستلم"]]], "formH": "قدّم كنقطة استلام", "formP": "ابعتلنا تفاصيل محلك، وهنكلمك.", "subject": "طلب شراكة: BOX IT Point", "fields": [{"n": "business", "l": "اسم المحل", "req": 1, "ac": "organization"}, {"n": "name", "l": "اسمك", "req": 1, "ac": "name"}, {"n": "phone", "l": "رقم التليفون أو واتساب", "type": "tel", "ac": "tel", "req": 1}, {"n": "area", "l": "المدينة أو المنطقة"}, {"n": "type", "l": "نوع المحل", "o": ["سوبر ماركت", "صيدلية", "مكتبة", "موبايلات وإلكترونيات", "حاجة تانية"]}, {"n": "hours", "l": "مواعيد الشغل"}, {"n": "notes", "l": "حاجة تانية؟", "area": 1, "wide": 1}]}, "en": {"title": "BOX IT | Become a BOX IT Point", "who": "For supermarkets, pharmacies and neighbourhood shops", "h1": "Make your shop a BOX IT Point.", "lede": "People collect their orders from your shop. You hand over with a code and a scan, and new customers walk in.", "apply": "Apply as a Point", "ring": "Make your shop a BOX IT Point", "steps": [["The courier drops the orders", "You scan each order in, and the customer gets a pickup code."], ["The customer shows the code", "You scan the order to make sure it is the right one."], ["Hand it over", "The handover is recorded, and the customer gets a confirmation."]], "benefits": [["New customers at your door", "Everyone who comes to collect walks into your shop."], ["No new equipment", "Works on the cashier computer and scanner you already have, or on a phone."], ["The right order to the right person", "Every handover needs the customer's code and a scan of the order."], ["Everything recorded", "Every order in and out is tracked, so you always know what you hold."]], "cmpH": "When the customer isn't home", "compare": [["Regular delivery", "The order comes back", ["The courier calls", "Nobody answers", "The order goes back"]], ["With a BOX IT Point", "The order waits at your shop", ["The courier leaves it with you", "The customer comes when it suits them", "Shows the code and collects"]]], "formH": "Apply as a BOX IT Point", "formP": "Tell us about your shop and we'll get back to you.", "subject": "Partnership application: BOX IT Point", "fields": [{"n": "business", "l": "Shop name", "req": 1, "ac": "organization"}, {"n": "name", "l": "Your name", "req": 1, "ac": "name"}, {"n": "phone", "l": "Phone / WhatsApp", "type": "tel", "ac": "tel", "req": 1}, {"n": "area", "l": "City / area"}, {"n": "type", "l": "Shop type", "o": ["Supermarket", "Pharmacy", "Stationery", "Mobile & electronics", "Other"]}, {"n": "hours", "l": "Opening hours"}, {"n": "notes", "l": "Anything else?", "area": 1, "wide": 1}]}};
+var COMMON={
+ar:{langBtn:"English",navCarriers:"شركات الشحن",navBiz:"المحلات والبيزنس الصغير",navRes:"المناطق السكنية",navPt:"نقط الاستلام",pill:"كن شريكًا",home:"ارجع للرئيسية",howH:"بيشتغل إزاي؟",benH:"معمول على يومك.",alt:"تحب تبعت إيميل؟",submit:"ابعت الطلب",copy:"© 2026 BOX IT. Smart parcel lockers, Egypt.",need:"اكتب {f} الأول.",sent:"اتفتحلك الإيميل والطلب جاهز فيه، دوس إرسال. لو ما فتحش، ابعتلنا على partner@boxiteg.com.",choose:"اختار",spin:"اسحب علشان تلف اللوكر",soc:"تابعنا وكلّمنا"},
+en:{langBtn:"العربية",navCarriers:"Carriers",navBiz:"Small businesses",navRes:"Residential areas",navPt:"Pickup points",pill:"Become a partner",home:"Back to home",howH:"How it works",benH:"Built around your day.",alt:"Prefer email?",submit:"Send application",copy:"© 2026 BOX IT. Smart parcel lockers, Egypt.",need:"Please fill in {f} first.",sent:"Your email app opened with the application ready. Press send. If nothing opened, write to partner@boxiteg.com.",choose:"Choose",spin:"Drag to turn the locker",soc:"Follow and reach us"}};
+var ICONS=['<path d="M4 12h16M14 6l6 6-6 6"/>','<path d="M5 12l4 4 10-10"/>','<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>','<rect x="5" y="4" width="14" height="16" rx="2"/><path d="M9 9h6M9 13h6"/>'];
+var lang="en",$=function(id){return document.getElementById(id)};
+function t(k){return PAGE[lang][k]!=null?PAGE[lang][k]:COMMON[lang][k]}
+function num(s){return lang==="ar"?String(s).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]}):String(s)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var form=$("form"),saved={};
+function render(){
+  var d=document.documentElement;d.lang=lang;d.dir=lang==="ar"?"rtl":"ltr";document.title=t("title");
+  document.querySelectorAll("[data-i]").forEach(function(el){el.textContent=t(el.getAttribute("data-i"))});
+  $("lang").textContent=t("langBtn");
+  document.querySelectorAll('.links a[href="'+PAGE.file+'"],.mnav a[href="'+PAGE.file+'"]').forEach(function(a){a.setAttribute("aria-current","page")});
+  $("steps").innerHTML=t("steps").map(function(s,i){return'<li><span class="n" aria-hidden="true">'+num(i+1)+'</span><strong>'+esc(s[0])+'</strong><span>'+esc(s[1])+'</span></li>'}).join("");
+  $("benefits").innerHTML=t("benefits").map(function(b,i){return'<div><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[i%4]+'</svg><span><dt>'+esc(b[0])+'</dt><dd>'+esc(b[1])+'</dd></span></div>'}).join("");
+  var c=t("compare"),html="";
+  if(PAGE.compare==="doors"){
+    var dd="";for(var i=0;i<30;i++)dd+="<i></i>";
+    html='<div class="side"><h3>'+esc(c[0][0])+'</h3><span class="big">'+esc(c[0][1])+'</span><p>'+esc(c[0][2])+'</p><div class="doors">'+dd+'</div></div>'+
+         '<div class="side us"><h3>'+esc(c[1][0])+'</h3><span class="big">'+esc(c[1][1])+'</span><p>'+esc(c[1][2])+'</p><div class="one"><i></i></div></div>';
+  }else{
+    html=c.map(function(s,i){return'<div class="side'+(i?" us":"")+'"><h3>'+esc(s[0])+'</h3><span class="big">'+esc(s[1])+'</span><ul class="line">'+s[2].map(function(x){return"<li><b></b>"+esc(x)+"</li>"}).join("")+'</ul></div>'}).join("");
+  }
+  $("compare").innerHTML=html;
+  /* form: keep typed values across language switches */
+  form.querySelectorAll("[name]").forEach(function(el){saved[el.name]=el.value});
+  form.querySelectorAll(".f").forEach(function(el){el.remove()});
+  var anchor=form.querySelector(".send");
+  t("fields").forEach(function(f){
+    var w=document.createElement("div");w.className="f"+(f.wide?" wide":"");var id="f-"+f.n;
+    var lab='<label for="'+id+'">'+esc(f.l)+(f.req?" *":"")+'</label>',ctl;
+    if(f.o)ctl='<select id="'+id+'" name="'+f.n+'"><option value="">'+esc(t("choose"))+'</option>'+f.o.map(function(o,i){return'<option value="'+i+'">'+esc(o)+'</option>'}).join("")+'</select>';
+    else if(f.area)ctl='<textarea id="'+id+'" name="'+f.n+'"></textarea>';
+    else ctl='<input id="'+id+'" name="'+f.n+'" type="'+(f.type||"text")+'"'+(f.ac?' autocomplete="'+f.ac+'"':"")+'>';
+    w.innerHTML=lab+ctl;form.insertBefore(w,anchor);
+    var el=w.querySelector("[name]");if(saved[f.n]!=null)el.value=saved[f.n];
+  });
+  if(window.__ring)window.__ring();
+}
+form.addEventListener("submit",function(e){
+  e.preventDefault();var fs=t("fields"),lines=[],miss=null;
+  fs.forEach(function(f){var el=form.querySelector('[name="'+f.n+'"]'),v=el.value.trim();if(f.o&&v!=="")v=f.o[+v];if(f.req&&!v&&!miss)miss=f;if(v)lines.push(f.l+": "+v)});
+  if(miss){$("status").textContent=t("need").replace("{f}",miss.l);form.querySelector('[name="'+miss.n+'"]').focus();return}
+  location.href="mailto:partner@boxiteg.com?subject="+encodeURIComponent(t("subject"))+"&body="+encodeURIComponent(lines.join("\n"));
+  $("status").textContent=t("sent");
+});
+$("lang").addEventListener("click",function(){lang=lang==="ar"?"en":"ar";try{localStorage.setItem("boxit-lang-choice",lang)}catch(e){}render()});
+try{if(localStorage.getItem("boxit-lang-choice")==="ar")lang="ar"}catch(e){}
+if(location.hash==="#en")lang="en";if(location.hash==="#ar")lang="ar";
+render();
+
+/* ---------- the locker ---------- */
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+function start(){
+  if(typeof THREE==="undefined")return;
+  var canvas=$("stage"),box=canvas.parentNode,R;
+  try{R=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:true,powerPreference:"high-performance"})}catch(e){return}
+  R.setClearColor(0,0);R.setPixelRatio(Math.min(devicePixelRatio||1,1.75));R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.12;R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+  var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(26,1,.1,60);
+  (function(){var e=new THREE.Scene();e.add(new THREE.Mesh(new THREE.BoxGeometry(30,30,30),new THREE.MeshBasicMaterial({color:new THREE.Color(.13,.15,.24),side:THREE.BackSide})));
+    function panel(w,h,x,y,z,v){var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:new THREE.Color(v,v,v*1.03),side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,1,0);e.add(m)}
+    panel(18,7,0,14,5,10);panel(1.6,18,-13,5,8,6);panel(1,18,13,4,7,6);panel(14,.9,0,3.6,14.5,3);panel(9,9,-7,5,13,1.1);
+    var p=new THREE.PMREMGenerator(R);scene.environment=p.fromScene(e,.015).texture;p.dispose()})();
+  function pm(o){return new THREE.MeshPhysicalMaterial(o)}
+  var M={door:pm({color:0x1B2BA0,metalness:.82,roughness:.24,clearcoat:.75,clearcoatRoughness:.16}),body:pm({color:0x0B1450,metalness:.8,roughness:.36,clearcoat:.5}),roof:pm({color:0x0D1658,metalness:.85,roughness:.28,clearcoat:.6}),plinth:pm({color:0x0A0F2E,metalness:.6,roughness:.5}),orange:pm({color:0xE8601C,metalness:.2,roughness:.34,clearcoat:.8,clearcoatRoughness:.14}),box:pm({color:0xD8BC97,roughness:.7}),tape:pm({color:0xED7436,roughness:.45}),
+    liner:new THREE.MeshBasicMaterial({vertexColors:true,toneMapped:false,side:THREE.BackSide}),dark:new THREE.MeshBasicMaterial({color:0x03050F}),led:new THREE.MeshBasicMaterial({color:0xFFFFFF,toneMapped:false}),ledO:new THREE.MeshBasicMaterial({color:0xFFD9BE,toneMapped:false}),strip:new THREE.MeshBasicMaterial({color:0xFFFFFF,toneMapped:false})};
+  function linerBox(w,h,d){var g=new THREE.BoxGeometry(w,h,d),pos=g.attributes.position,col=new Float32Array(pos.count*3),A=new THREE.Color("#C24A10"),B=new THREE.Color("#5A1E06"),c=new THREE.Color();for(var i=0;i<pos.count;i++){c.copy(B).lerp(A,(pos.getZ(i)+d/2)/d);col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}g.setAttribute("color",new THREE.BufferAttribute(col,3));return g}
+  var sc=document.createElement("canvas");sc.width=1024;sc.height=288;var cx=sc.getContext("2d"),scT=new THREE.CanvasTexture(sc);scT.colorSpace=THREE.SRGBColorSpace;
+  function rr(x,y,w,h,r,c){cx.fillStyle=c;cx.beginPath();cx.roundRect(x,y,w,h,r);cx.fill()}
+  cx.fillStyle="#050A24";cx.fillRect(0,0,1024,288);cx.save();cx.translate(64,92);cx.scale(.62,.62);rr(0,0,30,168,5,"#fff");rr(30,0,120,78,8,"#fff");rr(30,90,120,78,8,"#ED7436");cx.fillStyle="#050A24";cx.beginPath();cx.arc(126,39,7,0,7);cx.fill();cx.fillStyle="#fff";cx.beginPath();cx.arc(126,129,7,0,7);cx.fill();cx.restore();
+  for(var i=0;i<6;i++){var x=1024-64-(6*98+5*14)+i*112;cx.lineWidth=i===0?4:2.5;cx.strokeStyle=i===0?"#ED7436":"rgba(255,255,255,.3)";cx.beginPath();cx.roundRect(x,74,98,140,14);cx.stroke()}
+  var M_screen=pm({color:0,roughness:.1,clearcoat:1,emissive:0xffffff,emissiveMap:scT,emissiveIntensity:1.15,envMapIntensity:.1});
+  var W=1.6,H=2.1,D=.75,CW=.39,GAP=.006,X0=-(4*CW+3*GAP)/2,FRONT=D/2,LH=.41,SL=.22,SS=(SL-GAP)/2;
+  var L=new THREE.Group();L.position.y=.03;scene.add(L);
+  function lb(w,h,d,x,y,z,m,no){var b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);if(!no){b.castShadow=true;b.receiveShadow=true}L.add(b);return b}
+  lb(W,.02,D,0,H-.06,0,M.body);lb(.012,H-.07,D,-W/2+.006,(H+.07)/2-.03,0,M.body);lb(.012,H-.07,D,W/2-.006,(H+.07)/2-.03,0,M.body);lb(W,.02,D,0,.075,0,M.body);lb(W,H-.07,.02,0,(H+.07)/2-.03,-D/2+.01,M.body);lb(W-.04,.07,D-.06,0,.035,-.01,M.plinth);lb(W-.024,H-.15,.01,0,1.05,-.24,M.dark,true);
+  var rf=lb(W+.3,.03,D+.3,0,H-.01,0,M.roof);rf.rotation.x=-.035;lb(W-.08,.009,.01,0,H-.052,FRONT+.022,M.strip,true);
+  var ledG=new THREE.CylinderGeometry(1,1,.003,20);ledG.rotateX(Math.PI/2);var geos={};
+  function dg(w,h){var k=w+"x"+h;if(geos[k])return geos[k];var r=.009,s=new THREE.Shape();s.moveTo(r,0);s.lineTo(w-r,0);s.quadraticCurveTo(w,0,w,r);s.lineTo(w,h-r);s.quadraticCurveTo(w,h,w-r,h);s.lineTo(r,h);s.quadraticCurveTo(0,h,0,h-r);s.lineTo(0,r);s.quadraticCurveTo(0,0,r,0);return geos[k]=new THREE.ExtrudeGeometry(s,{depth:.014,bevelEnabled:true,bevelThickness:.0025,bevelSize:.0025,bevelSegments:2,curveSegments:4})}
+  var hero=null;
+  function add(c,y,h,orange,isHero){var x=X0+c*(CW+GAP),p=new THREE.Group();p.position.set(x,y,FRONT);L.add(p);var d=new THREE.Mesh(dg(CW,h),orange?M.orange:M.door);d.castShadow=true;p.add(d);var r=h<.15?.0055:.0075,l=new THREE.Mesh(ledG,orange?M.ledO:M.led);l.scale.set(r,r,1);l.position.set(CW-.035,h/2,.0185);p.add(l);
+    if(isHero){var ln=new THREE.Mesh(linerBox(CW,h,.6),M.liner);ln.position.set(x+CW/2,y+h/2,FRONT-.3);L.add(ln);var pk=new THREE.Group(),pw=.27,ph=Math.min(.13,h-.05);pk.add(new THREE.Mesh(new THREE.BoxGeometry(pw,ph,.26),M.box));pk.add(new THREE.Mesh(new THREE.BoxGeometry(.05,ph+.002,.262),M.tape));pk.position.set(x+CW/2,y+ph/2+.003,.1);L.add(pk);hero={p:p,pk:pk,a:0,x:x+CW/2,y:y+h/2+.03}}}
+  var rows=[["L","L","L","L"],["S","S","S","S"],["M","M","O","M"],["S","K","K","S"],["M","S","S","M"],["S","S","M","S"],["L","L","L","L"]],yy=2.03,want=PAGE.door;
+  rows.forEach(function(r,ri){var h=(ri===0||ri===6)?LH:SL;yy-=h;r.forEach(function(tp,ci){
+    if(tp==="K"){if(ci===1){var kw=2*CW+GAP,k=new THREE.Mesh(new THREE.BoxGeometry(kw,h,.016),[M.plinth,M.plinth,M.plinth,M.plinth,M_screen,M.plinth]);k.position.set(X0+ci*(CW+GAP)+kw/2,yy+h/2,FRONT+.008);L.add(k)}}
+    else if(tp==="S"){add(ci,yy+SS+GAP,SS);add(ci,yy,SS)}
+    else{var isO=tp==="O",isHero=(want==="O"&&isO)||(want==="L"&&ri===0&&ci===1)||(want==="M"&&ri===4&&ci===0);add(ci,yy,h,isO,isHero)}});yy-=GAP});
+
+  /* the back: brand panel, service door, lock, vents */
+  (function(G){
+    var BZ=-D/2,bc=document.createElement("canvas");bc.width=1024;bc.height=400;var bx2=bc.getContext("2d"),bT=new THREE.CanvasTexture(bc);bT.colorSpace=THREE.SRGBColorSpace;bT.anisotropy=8;
+    function rr2(x,y,w,h,r,c){bx2.fillStyle=c;bx2.beginPath();bx2.roundRect(x,y,w,h,r);bx2.fill()}
+    function drawBack(){bx2.clearRect(0,0,1024,400);bx2.save();bx2.translate(70,92);rr2(0,0,200,108,34,"#fff");rr2(0,122,200,108,34,"#F97316");bx2.fillStyle="#0B1450";bx2.beginPath();bx2.arc(150,54,17,0,7);bx2.fill();bx2.fillStyle="#fff";bx2.beginPath();bx2.arc(150,176,17,0,7);bx2.fill();bx2.restore();
+      bx2.textBaseline="alphabetic";bx2.textAlign="left";bx2.direction="ltr";bx2.font="900 176px Inter,Arial,sans-serif";bx2.fillStyle="#fff";bx2.fillText("BOX",318,252);var bw=bx2.measureText("BOX ").width;bx2.fillStyle="#F97316";bx2.fillText("IT",318+bw,252);
+      bx2.font="500 34px Inter,Arial,sans-serif";bx2.fillStyle="rgba(255,255,255,.62)";if("letterSpacing"in bx2)bx2.letterSpacing="9px";bx2.fillText("PARCEL LOCKERS · EGYPT",322,318);if("letterSpacing"in bx2)bx2.letterSpacing="0px";bT.needsUpdate=true}
+    drawBack();if(document.fonts&&document.fonts.load)document.fonts.load("900 100px Inter").then(drawBack);
+    var dec=new THREE.Mesh(new THREE.PlaneGeometry(1.18,.46),new THREE.MeshBasicMaterial({map:bT,transparent:true,toneMapped:false,color:0xE4E8F4,depthWrite:false}));dec.rotation.y=Math.PI;dec.position.set(0,1.62,BZ-.002);G.add(dec);
+    function bb(w,h,d,x,y,z,m){var b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);b.castShadow=true;b.receiveShadow=true;G.add(b);return b}
+    bb(W-.08,.012,.01,0,1.3,BZ-.005,new THREE.MeshBasicMaterial({color:0xED7436,toneMapped:false}));
+    bb(W-.2,.94,.012,0,.68,BZ-.006,M.door);
+    var lk=new THREE.Mesh(new THREE.CylinderGeometry(.024,.024,.02,28),M.plinth);lk.rotation.x=Math.PI/2;lk.position.set(-(W/2-.22),.86,BZ-.016);G.add(lk);
+    var ks=new THREE.Mesh(new THREE.BoxGeometry(.005,.026,.004),M.dark);ks.position.set(-(W/2-.22),.86,BZ-.027);G.add(ks);
+    for(var i=0;i<6;i++)bb(.86,.011,.006,0,.3+i*.034,BZ-.015,M.dark);
+  })(L);
+  var disc=new THREE.Mesh(new THREE.CylinderGeometry(1.42,1.42,.03,96),M.plinth);disc.position.y=.015;disc.receiveShadow=true;scene.add(disc);
+  var sh=new THREE.Mesh(new THREE.CircleGeometry(8,48),new THREE.ShadowMaterial({opacity:.1}));sh.rotation.x=-Math.PI/2;sh.receiveShadow=true;scene.add(sh);
+  var key=new THREE.DirectionalLight(0xffffff,1.25);key.position.set(-5,9,7);key.castShadow=true;key.shadow.mapSize.set(1024,1024);var kc=key.shadow.camera;kc.left=-4;kc.right=4;kc.top=4;kc.bottom=-4;kc.near=1;kc.far=30;key.shadow.bias=-.0004;scene.add(key);
+  var glow=new THREE.PointLight(0xFF8A44,0,3,1.6);scene.add(glow);
+  var rc=document.createElement("canvas");rc.width=4096;rc.height=128;var rx=rc.getContext("2d"),rT=new THREE.CanvasTexture(rc);rT.colorSpace=THREE.SRGBColorSpace;rT.anisotropy=8;
+  window.__ring=function(){rx.clearRect(0,0,4096,128);rx.fillStyle="#fff";rx.font="300 84px Alexandria,sans-serif";rx.textBaseline="middle";rx.textAlign="center";rx.direction=lang==="ar"?"rtl":"ltr";for(var i=0;i<3;i++){rx.fillText(t("ring"),(i+.5)*4096/3,66);rx.beginPath();rx.arc((i+1)*4096/3,64,11,0,7);rx.fill()}rT.needsUpdate=true};
+  window.__ring();if(document.fonts&&document.fonts.load)document.fonts.load("300 84px Alexandria").then(window.__ring);
+  var ring=new THREE.Mesh(new THREE.CylinderGeometry(1.8,1.8,.34,128,1,true),new THREE.MeshBasicMaterial({map:rT,transparent:true,toneMapped:false,color:0xE0520F,depthWrite:false}));ring.position.y=.78;ring.rotation.x=-.05;scene.add(ring);
+  var visible=true;if("IntersectionObserver"in window)new IntersectionObserver(function(e){visible=e[0].isIntersecting}).observe(box);
+  function size(){var w=box.clientWidth,h=box.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}addEventListener("resize",size);size();
+  /* turn the locker by hand */
+  var SP={a:0,v:0,on:false,x:0,t:0,id:0,used:false};$("spinHint").hidden=false;
+  box.addEventListener("pointerdown",function(e){if(e.button>0)return;SP.on=true;SP.x=e.clientX;SP.t=performance.now();SP.v=0;SP.id=e.pointerId;try{box.setPointerCapture(e.pointerId)}catch(_){}box.classList.add("grabbing");if(e.pointerType==="mouse")e.preventDefault()});
+  box.addEventListener("pointermove",function(e){if(!SP.on||e.pointerId!==SP.id)return;var n=performance.now(),da=(e.clientX-SP.x)/Math.max(320,box.clientWidth)*Math.PI*1.6;SP.a+=da;SP.v=da/(Math.max(8,n-SP.t)/1000)*.6+SP.v*.4;SP.x=e.clientX;SP.t=n;if(!SP.used&&Math.abs(SP.a)>.35){SP.used=true;box.classList.add("spun")}});
+  function endSpin(){if(!SP.on)return;SP.on=false;box.classList.remove("grabbing");if(performance.now()-SP.t>90)SP.v=0}
+  box.addEventListener("pointerup",endSpin);box.addEventListener("pointercancel",endSpin);
+  var mx=0,tx=0;addEventListener("pointermove",function(e){if(!reduce&&!SP.on&&e.pointerType!=="touch")tx=e.clientX/innerWidth*2-1},{passive:true});
+  var last=performance.now(),clk=0;
+  function frame(now){requestAnimationFrame(frame);var dt=Math.min(.1,(now-last)/1000);last=now;if(!visible)return;clk+=reduce?0:dt;mx+=(tx-mx)*(1-Math.exp(-dt*3));
+    var az=.5+Math.sin(clk*.18)*.22+mx*.08,e=.07,dist=Math.max(7.4,7.4*1.1/cam.aspect);
+    cam.position.set(dist*Math.sin(az)*Math.cos(e),1.05+dist*Math.sin(e),dist*Math.cos(az)*Math.cos(e));cam.lookAt(0,1.0,0);
+    ring.rotation.y=clk*.12;
+    if(!SP.on){SP.a+=SP.v*dt;SP.v*=Math.exp(-dt*2.2);if(Math.abs(SP.v)<.01)SP.v=0;SP.a=Math.atan2(Math.sin(SP.a),Math.cos(SP.a))}
+    L.rotation.y=SP.a;L.updateMatrixWorld();
+    var cyc=reduce?2:(clk%7),open=1.7*Math.min(1,Math.max(0,(cyc-1)/.8))*(1-Math.min(1,Math.max(0,(cyc-5.2)/.8)));
+    if(hero){hero.a+=(open-hero.a)*(1-Math.exp(-dt*7));hero.p.rotation.y=-hero.a;hero.pk.position.z=.1+.34*Math.min(1,Math.max(0,(hero.a-1)/.6));L.localToWorld(glow.position.set(hero.x,hero.y-.03,FRONT-.2));glow.intensity=Math.min(1,hero.a/1.2)*.25}
+    R.render(scene,cam);canvas.setAttribute("data-rendered","1")}
+  requestAnimationFrame(frame);
+}
+var started=false;function boot(){if(started)return;started=true;try{start()}catch(e){console.error(e)}}
+if(window.THREE)boot();else $("three-lib").addEventListener("load",boot);
+})();
+</script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
