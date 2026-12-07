@@ -209,6 +209,37 @@ button.pt-door:hover{transform:translateY(-2px)}
 .pt-try.ok .pt-slots i{border-color:var(--orange);background:rgba(237,116,54,.14)}
 .pt-again{visibility:hidden;padding:6px 0;border:0;background:none;font:inherit;font-size:15px;color:var(--ink);cursor:pointer;border-bottom:1px solid currentColor}
 .pt-try.ok .pt-again{visibility:visible}
+
+/* "you're the cashier" demo and "want a Point near you?" */
+.pt-cash .wrap,.pt-want .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:32px 56px}
+.pt-pos{flex-direction:column;align-items:stretch;gap:14px;padding:22px 24px;min-height:0}
+.pos-head{display:flex;align-items:center;justify-content:space-between;font-size:14px;color:var(--soft)}
+.pos-dots{display:flex;gap:6px}.pos-dots i{width:22px;height:4px;border-radius:4px;background:var(--line);transition:background .3s}
+.pt-pos[data-step="1"] .pos-dots i:nth-child(-n+1),.pt-pos[data-step="2"] .pos-dots i:nth-child(-n+2),.pt-pos[data-step="3"] .pos-dots i{background:var(--orange)}
+.pos-order{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:16px;background:var(--porcelain);transition:background .3s}
+.pos-order svg:first-child{width:44px;height:44px;flex:none;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.pos-id{flex:1;white-space:nowrap;font-family:"JetBrains Mono",monospace;font-size:17px;letter-spacing:.06em;opacity:.25;transition:opacity .3s}
+.pos-order .pos-ok{width:26px;height:26px;flex:none;padding:4px;border-radius:50%;background:var(--blue);opacity:0;transform:scale(.6);transition:opacity .3s,transform .3s}
+.pt-pos:not([data-step="0"]) .pos-id{opacity:1}.pt-pos:not([data-step="0"]) .pos-ok{opacity:1;transform:none}
+.pt-pos[data-step="3"] .pos-order{background:rgba(237,116,54,.14)}
+html[dir="ltr"] .pt-pos[data-step="3"] .pos-order svg:first-child{transform:translateX(-8px) rotate(-8deg)}
+html[dir="rtl"] .pt-pos[data-step="3"] .pos-order svg:first-child{transform:translateX(8px) rotate(8deg)}
+.pos-cust{align-self:flex-start;margin:0;padding:10px 16px;border-radius:18px 18px 18px 4px;background:var(--ink);color:#fff;font-size:15px;font-weight:300;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+html[dir="rtl"] .pos-cust{border-radius:18px 18px 4px 18px}
+.pt-pos:not([data-step="0"]) .pos-cust{opacity:1;transform:none}
+.pos-slots{align-self:center}
+.pt-pos[data-step="2"] .pos-slots i,.pt-pos[data-step="3"] .pos-slots i{border-color:var(--orange);background:rgba(237,116,54,.14)}
+.pos-st{margin:0;min-height:1.6em;text-align:center;font-size:16px;color:var(--soft)}
+.pt-pos [class^="s"]{display:none}
+.pt-pos[data-step="0"] .s0,.pt-pos[data-step="1"] .s1,.pt-pos[data-step="2"] .s2,.pt-pos[data-step="3"] .s3{display:inline}
+.pt-pos[data-step="3"] .pos-st{color:var(--ink)}
+.pos-btn{border:0;font:inherit;cursor:pointer;text-align:center}
+.pt-pos[data-step="3"] .pos-btn{background:var(--chip);color:var(--ink)}
+.pt-ask{flex:0 1 420px;margin-inline:auto;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:26px 24px;border-radius:28px;background:#fff}
+.pt-ask label{font-size:14px;color:var(--soft)}
+.pt-ask input{width:100%;min-height:50px;padding:10px 16px;border-radius:14px;border:1px solid var(--line);background:var(--porcelain);color:var(--ink);font:inherit;font-size:16px}
+.pt-ask .btn{margin-top:6px}
+@media (max-width:760px){.pt-ask{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -287,6 +318,18 @@ button.pt-door:hover{transform:translateY(-2px)}
       <button class="pt-again" id="ptAgain" type="button" data-i="tryAgain"></button>
     </div>
   </div></section>
+  <section class="pt pt-want block gut" id="want"><div class="wrap">
+    <div class="pt-col">
+      <h2 data-i="wantH"></h2>
+      <p class="lede" data-i="wantP"></p>
+    </div>
+    <div class="pt-ask">
+      <label for="ptArea" data-i="wantL"></label>
+      <input id="ptArea" type="text" autocomplete="off">
+      <a class="btn" id="ptSend" href="mailto:hello@boxiteg.com" data-i="wantB"></a>
+      <span hidden id="ptSubj" data-i="ptSubj"></span><span hidden id="ptBody" data-i="ptBody"></span>
+    </div>
+  </div></section>
   <hr class="pt-rule">
 
   <div class="gut"><div class="wrap hero">
@@ -302,6 +345,22 @@ button.pt-door:hover{transform:translateY(-2px)}
   <section class="block gut" id="how"><div class="wrap">
     <h2 data-i="howH"></h2>
     <ol class="steps" id="steps"></ol>
+  </div></section>
+
+  <section class="pt pt-cash block gut" id="try-cashier"><div class="wrap">
+    <div class="pt-col">
+      <h2 data-i="cashH"></h2>
+      <p class="lede" data-i="cashP"></p>
+    </div>
+    <div class="pt-panel pt-pos" id="ptPos" data-step="0">
+      <div class="pos-head"><span data-i="cScr"></span><span class="pos-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
+      <div class="pos-order"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="4" y="8" width="40" height="36" rx="6" fill="#ED7436"/><path d="M4 22h40M24 8v14" stroke="#0B1437" stroke-width="3"/></svg>
+        <span class="pos-id" dir="ltr">BX-4810</span><svg class="pos-ok" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg></div>
+      <p class="pos-cust" data-i="cCust"></p>
+      <span class="pt-slots pos-slots" aria-hidden="true" dir="ltr"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+      <p class="pos-st" aria-live="polite"><span class="s0" data-i="cs0"></span><span class="s1" data-i="cs1"></span><span class="s2" data-i="cs2"></span><span class="s3" data-i="cs3"></span></p>
+      <button class="btn pos-btn" id="ptPosBtn" type="button"><span class="s0" data-i="c1"></span><span class="s1" data-i="c2"></span><span class="s2" data-i="c3"></span><span class="s3" data-i="cAgain"></span></button>
+    </div>
   </div></section>
 
   <section class="block band gut"><div class="wrap">
@@ -334,7 +393,7 @@ button.pt-door:hover{transform:translateY(-2px)}
 <script>
 (function(){
 "use strict";
-var PAGE={"door": "M", "compare": "lines", "file": "points.html", "ar": {"title": "BOX IT | خلّي محلك BOX IT Point", "who": "للسوبر ماركت والصيدليات ومحلات الحي", "h1": "خلّي محلك BOX IT Point.", "lede": "الناس تستلم أوردراتها من محلك. إنت بتسلّم بكود وسكان، وزباين جديدة تدخل عندك.", "apply": "قدّم كنقطة استلام", "ring": "خلّي محلك BOX IT Point", "steps": [["المندوب يسيب الأوردرات عندك", "تعمل سكان لكل أوردر، والعميل يوصله كود الاستلام."], ["العميل يوريك الكود", "تعمل سكان للأوردر علشان تتأكد إنه بتاعه."], ["تسلّمه الأوردر", "التسليم بيتسجل، والعميل يوصله تأكيد."]], "benefits": [["زباين جديدة في محلك", "كل واحد جاي يستلم بيدخل محلك."], ["من غير أجهزة جديدة", "شغال على كمبيوتر الكاشير والسكانر اللي عندك، أو من الموبايل."], ["الأوردر الصح للشخص الصح", "كل تسليم لازم له كود العميل وسكان للأوردر."], ["كل حاجة متسجلة", "كل أوردر دخل أو خرج متسجل، فدايمًا عارف إيه اللي عندك."]], "cmpH": "لما العميل مش في البيت", "compare": [["توصيل عادي", "الأوردر بيرجع", ["المندوب يتصل", "محدش يرد", "الأوردر يرجع"]], ["مع BOX IT Point", "الأوردر بيستنى عندك", ["المندوب يسيبه في محلك", "العميل ييجي وقت ما يحب", "يوريك الكود ويستلم"]]], "formH": "قدّم كنقطة استلام", "formP": "ابعتلنا تفاصيل محلك، وهنكلمك.", "subject": "طلب شراكة: BOX IT Point", "fields": [{"n": "business", "l": "اسم المحل", "req": 1, "ac": "organization"}, {"n": "name", "l": "اسمك", "req": 1, "ac": "name"}, {"n": "phone", "l": "رقم التليفون أو واتساب", "type": "tel", "ac": "tel", "req": 1}, {"n": "area", "l": "المدينة أو المنطقة"}, {"n": "type", "l": "نوع المحل", "o": ["سوبر ماركت", "صيدلية", "مكتبة", "موبايلات وإلكترونيات", "حاجة تانية"]}, {"n": "hours", "l": "مواعيد الشغل"}, {"n": "notes", "l": "حاجة تانية؟", "area": 1, "wide": 1}], "b26": "اطلبه بالكود.", "b2": "المحل اللي تحت البيت بقى نقطة استلام.", "b7": "ورّي الكود. خد أوردرك.", "b10": "قابل BOX IT Point.", "b24": "Point. سكان. خلاص.", "b27": "فيه رف شايلك أوردرك.", "b39": "جديد: نقط الاستلام.", "tagHere": "موجود", "tagNew": "جديد", "dLock": "تدخل الكود على الشاشة", "dPt": "توري الكود في محل قريب منك", "mapLbl": "أقرب Point ليك", "pn1": "١", "pn2": "٢", "pn3": "٣", "ps1t": "Point", "ps1": "تروح المحل القريب منك، في مواعيد شغله.", "ps2t": "سكان", "ps2": "توري الكود، والمحل يعمل سكان لأوردرك.", "ps3t": "خلاص", "ps3": "تاخد أوردرك وتمشي.", "newP": "نفس الكود ونفس الشبكة. اختار واحد وجرّب الكود.", "tryIdle": "فيه رف شايلك أوردرك. اكتب أي ٦ أرقام.", "tryDone": "الكود صح. اتفضل أوردرك.", "tryAgain": "جرّب تاني", "tryL": "كود الاستلام", "mapCap": "حرّك الماوس أو دوس في أي مكان.", "tryIdleL": "نفس الكود بيفتح اللوكر. اكتب أي ٦ أرقام.", "tryDoneL": "بابك بس هو اللي اتفتح."}, "en": {"title": "BOX IT | Become a BOX IT Point", "who": "For supermarkets, pharmacies and neighbourhood shops", "h1": "Make your shop a BOX IT Point.", "lede": "People collect their orders from your shop. You hand over with a code and a scan, and new customers walk in.", "apply": "Apply as a Point", "ring": "Make your shop a BOX IT Point", "steps": [["The courier drops the orders", "You scan each order in, and the customer gets a pickup code."], ["The customer shows the code", "You scan the order to make sure it is the right one."], ["Hand it over", "The handover is recorded, and the customer gets a confirmation."]], "benefits": [["New customers at your door", "Everyone who comes to collect walks into your shop."], ["No new equipment", "Works on the cashier computer and scanner you already have, or on a phone."], ["The right order to the right person", "Every handover needs the customer's code and a scan of the order."], ["Everything recorded", "Every order in and out is tracked, so you always know what you hold."]], "cmpH": "When the customer isn't home", "compare": [["Regular delivery", "The order comes back", ["The courier calls", "Nobody answers", "The order goes back"]], ["With a BOX IT Point", "The order waits at your shop", ["The courier leaves it with you", "The customer comes when it suits them", "Shows the code and collects"]]], "formH": "Apply as a BOX IT Point", "formP": "Tell us about your shop and we'll get back to you.", "subject": "Partnership application: BOX IT Point", "fields": [{"n": "business", "l": "Shop name", "req": 1, "ac": "organization"}, {"n": "name", "l": "Your name", "req": 1, "ac": "name"}, {"n": "phone", "l": "Phone / WhatsApp", "type": "tel", "ac": "tel", "req": 1}, {"n": "area", "l": "City / area"}, {"n": "type", "l": "Shop type", "o": ["Supermarket", "Pharmacy", "Stationery", "Mobile & electronics", "Other"]}, {"n": "hours", "l": "Opening hours"}, {"n": "notes", "l": "Anything else?", "area": 1, "wide": 1}], "b26": "Ask for it by code.", "b2": "The shop downstairs is now a pickup point.", "b7": "Show the code. Take your order.", "b10": "Meet BOX IT Point.", "b24": "Point. Scan. Done.", "b27": "There's a shelf holding your order.", "b39": "New: pickup points.", "tagHere": "Already here", "tagNew": "New", "dLock": "Enter your code at the screen", "dPt": "Show your code at a shop near you", "mapLbl": "Your nearest Point", "pn1": "1", "pn2": "2", "pn3": "3", "ps1t": "Point", "ps1": "Go to the shop near you, during its opening hours.", "ps2t": "Scan", "ps2": "Show your code, and the shop scans your order.", "ps3t": "Done", "ps3": "Take your order and go.", "newP": "The same code and the same network. Pick one and try the code.", "tryIdle": "There's a shelf holding your order. Type any 6 digits.", "tryDone": "Code matches. Here's your order.", "tryAgain": "Try again", "tryL": "Pickup code", "mapCap": "Move your mouse, or tap anywhere.", "tryIdleL": "The same code opens the locker. Type any 6 digits.", "tryDoneL": "Only your door opened."}};
+var PAGE={"door": "M", "compare": "lines", "file": "points.html", "ar": {"title": "BOX IT | خلّي محلك BOX IT Point", "who": "للسوبر ماركت والصيدليات ومحلات الحي", "h1": "خلّي محلك BOX IT Point.", "lede": "الناس تستلم أوردراتها من محلك. إنت بتسلّم بكود وسكان، وزباين جديدة تدخل عندك.", "apply": "قدّم كنقطة استلام", "ring": "خلّي محلك BOX IT Point", "steps": [["المندوب يسيب الأوردرات عندك", "تعمل سكان لكل أوردر، والعميل يوصله كود الاستلام."], ["العميل يوريك الكود", "تعمل سكان للأوردر علشان تتأكد إنه بتاعه."], ["تسلّمه الأوردر", "التسليم بيتسجل، والعميل يوصله تأكيد."]], "benefits": [["زباين جديدة في محلك", "كل واحد جاي يستلم بيدخل محلك."], ["من غير أجهزة جديدة", "شغال على كمبيوتر الكاشير والسكانر اللي عندك، أو من الموبايل."], ["الأوردر الصح للشخص الصح", "كل تسليم لازم له كود العميل وسكان للأوردر."], ["كل حاجة متسجلة", "كل أوردر دخل أو خرج متسجل، فدايمًا عارف إيه اللي عندك."]], "cmpH": "لما العميل مش في البيت", "compare": [["توصيل عادي", "الأوردر بيرجع", ["المندوب يتصل", "محدش يرد", "الأوردر يرجع"]], ["مع BOX IT Point", "الأوردر بيستنى عندك", ["المندوب يسيبه في محلك", "العميل ييجي وقت ما يحب", "يوريك الكود ويستلم"]]], "formH": "قدّم كنقطة استلام", "formP": "ابعتلنا تفاصيل محلك، وهنكلمك.", "subject": "طلب شراكة: BOX IT Point", "fields": [{"n": "business", "l": "اسم المحل", "req": 1, "ac": "organization"}, {"n": "name", "l": "اسمك", "req": 1, "ac": "name"}, {"n": "phone", "l": "رقم التليفون أو واتساب", "type": "tel", "ac": "tel", "req": 1}, {"n": "area", "l": "المدينة أو المنطقة"}, {"n": "type", "l": "نوع المحل", "o": ["سوبر ماركت", "صيدلية", "مكتبة", "موبايلات وإلكترونيات", "حاجة تانية"]}, {"n": "hours", "l": "مواعيد الشغل"}, {"n": "notes", "l": "حاجة تانية؟", "area": 1, "wide": 1}], "b26": "اطلبه بالكود.", "b2": "المحل اللي تحت البيت بقى نقطة استلام.", "b7": "ورّي الكود. خد أوردرك.", "b10": "قابل BOX IT Point.", "b24": "Point. سكان. خلاص.", "b27": "فيه رف شايلك أوردرك.", "b39": "جديد: نقط الاستلام.", "tagHere": "موجود", "tagNew": "جديد", "dLock": "تدخل الكود على الشاشة", "dPt": "توري الكود في محل قريب منك", "mapLbl": "أقرب Point ليك", "pn1": "١", "pn2": "٢", "pn3": "٣", "ps1t": "Point", "ps1": "تروح المحل القريب منك، في مواعيد شغله.", "ps2t": "سكان", "ps2": "توري الكود، والمحل يعمل سكان لأوردرك.", "ps3t": "خلاص", "ps3": "تاخد أوردرك وتمشي.", "newP": "نفس الكود ونفس الشبكة. اختار واحد وجرّب الكود.", "tryIdle": "فيه رف شايلك أوردرك. اكتب أي ٦ أرقام.", "tryDone": "الكود صح. اتفضل أوردرك.", "tryAgain": "جرّب تاني", "tryL": "كود الاستلام", "mapCap": "حرّك الماوس أو دوس في أي مكان.", "tryIdleL": "نفس الكود بيفتح اللوكر. اكتب أي ٦ أرقام.", "tryDoneL": "بابك بس هو اللي اتفتح.", "cashH": "إنت الكاشير. جرّب التسليم.", "cashP": "تلات دوسات، والأوردر اتسلّم.", "cScr": "شاشة الكاشير", "c1": "سكان للأوردر", "c2": "دخّل كود العميل", "c3": "سلّم الأوردر", "cAgain": "من الأول", "cs0": "أوردر مستني على الرف.", "cs1": "السكان تمام. ده الأوردر الصح.", "cs2": "الكود مطابق.", "cs3": "اتسلّم، والتسليم اتسجّل.", "cCust": "العميل: الكود بتاعي 481027", "wantH": "عايز Point جنبك؟", "wantP": "اكتب اسم منطقتك. كل طلب بيساعدنا نختار أماكن النقط.", "wantL": "اسم المنطقة", "wantB": "ابعتلنا المنطقة", "ptSubj": "طلب Point في منطقتي", "ptBody": "المنطقة: "}, "en": {"title": "BOX IT | Become a BOX IT Point", "who": "For supermarkets, pharmacies and neighbourhood shops", "h1": "Make your shop a BOX IT Point.", "lede": "People collect their orders from your shop. You hand over with a code and a scan, and new customers walk in.", "apply": "Apply as a Point", "ring": "Make your shop a BOX IT Point", "steps": [["The courier drops the orders", "You scan each order in, and the customer gets a pickup code."], ["The customer shows the code", "You scan the order to make sure it is the right one."], ["Hand it over", "The handover is recorded, and the customer gets a confirmation."]], "benefits": [["New customers at your door", "Everyone who comes to collect walks into your shop."], ["No new equipment", "Works on the cashier computer and scanner you already have, or on a phone."], ["The right order to the right person", "Every handover needs the customer's code and a scan of the order."], ["Everything recorded", "Every order in and out is tracked, so you always know what you hold."]], "cmpH": "When the customer isn't home", "compare": [["Regular delivery", "The order comes back", ["The courier calls", "Nobody answers", "The order goes back"]], ["With a BOX IT Point", "The order waits at your shop", ["The courier leaves it with you", "The customer comes when it suits them", "Shows the code and collects"]]], "formH": "Apply as a BOX IT Point", "formP": "Tell us about your shop and we'll get back to you.", "subject": "Partnership application: BOX IT Point", "fields": [{"n": "business", "l": "Shop name", "req": 1, "ac": "organization"}, {"n": "name", "l": "Your name", "req": 1, "ac": "name"}, {"n": "phone", "l": "Phone / WhatsApp", "type": "tel", "ac": "tel", "req": 1}, {"n": "area", "l": "City / area"}, {"n": "type", "l": "Shop type", "o": ["Supermarket", "Pharmacy", "Stationery", "Mobile & electronics", "Other"]}, {"n": "hours", "l": "Opening hours"}, {"n": "notes", "l": "Anything else?", "area": 1, "wide": 1}], "b26": "Ask for it by code.", "b2": "The shop downstairs is now a pickup point.", "b7": "Show the code. Take your order.", "b10": "Meet BOX IT Point.", "b24": "Point. Scan. Done.", "b27": "There's a shelf holding your order.", "b39": "New: pickup points.", "tagHere": "Already here", "tagNew": "New", "dLock": "Enter your code at the screen", "dPt": "Show your code at a shop near you", "mapLbl": "Your nearest Point", "pn1": "1", "pn2": "2", "pn3": "3", "ps1t": "Point", "ps1": "Go to the shop near you, during its opening hours.", "ps2t": "Scan", "ps2": "Show your code, and the shop scans your order.", "ps3t": "Done", "ps3": "Take your order and go.", "newP": "The same code and the same network. Pick one and try the code.", "tryIdle": "There's a shelf holding your order. Type any 6 digits.", "tryDone": "Code matches. Here's your order.", "tryAgain": "Try again", "tryL": "Pickup code", "mapCap": "Move your mouse, or tap anywhere.", "tryIdleL": "The same code opens the locker. Type any 6 digits.", "tryDoneL": "Only your door opened.", "cashH": "You're the cashier. Try a handover.", "cashP": "Three taps, and the order is handed over.", "cScr": "Cashier screen", "c1": "Scan the order", "c2": "Enter the customer's code", "c3": "Hand over", "cAgain": "Start again", "cs0": "An order is waiting on the shelf.", "cs1": "Scanned. It's the right order.", "cs2": "The code matches.", "cs3": "Handed over, and recorded.", "cCust": "Customer: my code is 481027", "wantH": "Want a Point near you?", "wantP": "Type your area. Every request helps us choose where Points go.", "wantL": "Area name", "wantB": "Send us your area", "ptSubj": "Point request for my area", "ptBody": "Area: "}};
 var COMMON={
 ar:{langBtn:"English",navCarriers:"شركات الشحن",navBiz:"المحلات والبيزنس الصغير",navRes:"المناطق السكنية",navPt:"نقط الاستلام",pill:"كن شريكًا",home:"ارجع للرئيسية",howH:"بيشتغل إزاي؟",benH:"معمول على يومك.",alt:"تحب تبعت إيميل؟",submit:"ابعت الطلب",copy:"© 2026 BOX IT. Smart parcel lockers, Egypt.",need:"اكتب {f} الأول.",sent:"اتفتحلك الإيميل والطلب جاهز فيه، دوس إرسال. لو ما فتحش، ابعتلنا على partner@boxiteg.com.",choose:"اختار",spin:"اسحب علشان تلف اللوكر",soc:"تابعنا وكلّمنا"},
 en:{langBtn:"العربية",navCarriers:"Carriers",navBiz:"Small businesses",navRes:"Residential areas",navPt:"Pickup points",pill:"Become a partner",home:"Back to home",howH:"How it works",benH:"Built around your day.",alt:"Prefer email?",submit:"Send application",copy:"© 2026 BOX IT. Smart parcel lockers, Egypt.",need:"Please fill in {f} first.",sent:"Your email app opened with the application ready. Press send. If nothing opened, write to partner@boxiteg.com.",choose:"Choose",spin:"Drag to turn the locker",soc:"Follow and reach us"}};
@@ -520,6 +579,18 @@ if(window.THREE)boot();else $("three-lib").addEventListener("load",boot);
       box.classList.toggle("is-locker",this.getAttribute("data-mode")==="locker")});
     paint();
   }
+})();
+</script>
+<script>
+(function(){
+  var pos=document.getElementById("ptPos"),btn=document.getElementById("ptPosBtn");
+  if(pos&&btn){var sl=pos.querySelectorAll(".pos-slots i"),code="481027";
+    btn.addEventListener("click",function(){var s=(+pos.getAttribute("data-step")+1)%4;pos.setAttribute("data-step",s);
+      for(var i=0;i<sl.length;i++)sl[i].textContent=s>=2?code[i]:""})}
+  var area=document.getElementById("ptArea"),send=document.getElementById("ptSend");
+  if(area&&send){var link=function(){var a=area.value.trim();
+      send.href="mailto:hello@boxiteg.com?subject="+encodeURIComponent(document.getElementById("ptSubj").textContent)+"&body="+encodeURIComponent(document.getElementById("ptBody").textContent+a)};
+    area.addEventListener("input",link);send.addEventListener("click",link);send.addEventListener("focus",link)}
 })();
 </script>
 </body>
