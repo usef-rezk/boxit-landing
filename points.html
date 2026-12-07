@@ -155,7 +155,7 @@ html[dir="rtl"] .pt-wm{text-align:right}
 .pt-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(11,20,55,.16) 1.5px,transparent 1.5px);background-size:24px 24px}
 .pt-pin{position:absolute;width:14px;height:14px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 6px rgba(41,70,221,.14)}
 .pt-pin.you{width:22px;height:22px;background:var(--orange);box-shadow:0 0 0 8px rgba(237,116,54,.2)}
-.pt-lbl{position:absolute;left:44%;top:50%;padding:7px 15px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;white-space:nowrap}
+.pt-lbl{position:absolute;left:36%;top:48%;padding:7px 15px;border-radius:999px;background:var(--ink);color:#fff;font-size:14px;white-space:nowrap}
 .pt-steps .lede{margin-top:0}
 .pt-new h2{margin-bottom:10px}
 .pt-doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-top:28px}
@@ -170,6 +170,37 @@ html[dir="rtl"] .pt-wm{text-align:right}
 .pt-new .pt-panel{min-height:340px;padding-bottom:44px}
 .pt-rule{height:1px;margin:0;border:0;background:var(--line)}
 @media (max-width:760px){.pt-panel{flex-basis:100%;min-height:250px}.pt-new .pt-panel{min-height:300px}}
+
+/* dark intro + interactions */
+.pt-top{background:var(--night);color:#fff}
+.pt-top .who,.pt-top .lede{color:var(--mist)}
+.pt-top .pt-wm{color:#fff}.pt-top .pt-wm .p{color:#8FA2FF}
+.pt-top .quiet{color:#fff}
+.pt-try{flex-direction:column;gap:14px;padding:26px 24px;background:#111941}
+.pt-try svg{width:min(280px,80%)}
+.pt-parcel{transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.pt-try.ok .pt-parcel{transform:translateY(38px)}
+.pt-msg{margin:0;min-height:1.6em;text-align:center;font-size:16px;font-weight:300;color:var(--mist)}
+.pt-msg.done{display:none;color:#fff}.pt-try.ok .pt-msg.done{display:block}.pt-try.ok .pt-msg.idle{display:none}
+.pt-code{position:relative;display:block}
+.pt-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pt-code input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:text}
+.pt-slots{display:flex;gap:6px}
+.pt-slots i{display:flex;align-items:center;justify-content:center;width:40px;height:52px;border-radius:12px;border:1px solid rgba(255,255,255,.26);font-style:normal;font-size:24px;font-weight:300;font-variant-numeric:tabular-nums;transition:border-color .2s,background .2s}
+.pt-slots i.cur{border-color:var(--orange)}
+.pt-code input:focus-visible+.pt-slots{outline:2px solid var(--orange);outline-offset:6px;border-radius:14px}
+.pt-try.ok .pt-slots i{border-color:var(--orange);background:rgba(237,116,54,.16)}
+.pt-again{visibility:hidden;padding:6px 0;border:0;background:none;font:inherit;cursor:pointer;border-bottom:1px solid currentColor;font-size:15px;color:#fff}
+.pt-try.ok .pt-again{visibility:visible}
+.pt-steps .steps li{transition:border-color .3s}
+.pt-steps .steps .n{transition:color .3s}
+.pt-steps .steps li.on{border-top-color:var(--orange)}
+.pt-steps .steps li.on .n{color:var(--orange)}
+button.pt-door{border:0;font:inherit;color:inherit;text-align:start;cursor:pointer;transition:background .25s,color .25s,transform .2s}
+button.pt-door:hover{transform:translateY(-2px)}
+button.pt-pin{padding:0;border:0;cursor:pointer;transition:background .2s,box-shadow .2s,width .2s,height .2s;transform:translate(-50%,-50%)}
+.pt-map .pt-lbl{transform:translate(18px,-50%);transition:left .3s,top .3s}
+html[dir="rtl"] .pt-map .pt-lbl{transform:translate(calc(-100% - 18px),-50%)}
 </style>
 </head>
 <body>
@@ -194,15 +225,28 @@ html[dir="rtl"] .pt-wm{text-align:right}
       <p class="lede" data-i="b2"></p>
       <div class="cta"><a class="btn" href="#point-how" data-i="howH"></a><a class="quiet" href="#apply" data-i="apply"></a></div>
     </div>
-    <div class="pt-panel" aria-hidden="true"><div class="pt-dots"></div>
-      <i class="pt-pin" style="left:18%;top:20%"></i><i class="pt-pin" style="left:66%;top:28%"></i><i class="pt-pin you" style="left:36%;top:52%"></i>
-      <i class="pt-pin" style="left:76%;top:76%"></i><i class="pt-pin" style="left:16%;top:84%"></i><span class="pt-lbl" data-i="mapLbl"></span></div>
+    <div class="pt-panel pt-try" id="ptTry">
+      <svg viewBox="0 0 300 200" fill="none" aria-hidden="true">
+        <path d="M18 14h264l-12 36H30z" fill="#ED7436"/><rect x="96" y="0" width="108" height="26" rx="8" fill="#2946DD"/>
+        <rect x="30" y="50" width="240" height="150" rx="10" fill="#0B1437"/>
+        <path d="M52 112h196" stroke="#434D73" stroke-width="3" stroke-linecap="round"/>
+        <rect x="62" y="78" width="34" height="34" rx="5" stroke="#8FA2FF" stroke-width="3"/><path d="M62 92h34" stroke="#8FA2FF" stroke-width="3"/>
+        <rect x="196" y="72" width="40" height="40" rx="5" stroke="#8FA2FF" stroke-width="3"/><path d="M196 88h40" stroke="#8FA2FF" stroke-width="3"/>
+        <rect x="46" y="150" width="208" height="50" rx="8" fill="#1B2559"/>
+        <g class="pt-parcel"><rect x="122" y="64" width="48" height="48" rx="6" fill="#ED7436"/><path d="M122 84h48M146 64v20" stroke="#0B1437" stroke-width="3"/></g>
+      </svg>
+      <p class="pt-msg idle" data-i="tryIdle"></p><p class="pt-msg done" data-i="tryDone" aria-live="polite"></p>
+      <label class="pt-code"><span class="pt-sr" data-i="tryL"></span>
+        <input id="ptCode" type="text" inputmode="numeric" autocomplete="off" maxlength="6" dir="ltr">
+        <span class="pt-slots" aria-hidden="true" dir="ltr"><i></i><i></i><i></i><i></i><i></i><i></i></span></label>
+      <button class="pt-again" id="ptAgain" type="button" data-i="tryAgain"></button>
+    </div>
   </div></section>
 
   <section class="pt pt-steps block gut" id="point-how"><div class="wrap">
     <h2 data-i="b24"></h2>
     <p class="lede" data-i="b7"></p>
-    <ol class="steps">
+    <ol class="steps" id="ptSteps">
       <li><span class="n" aria-hidden="true" data-i="pn1"></span><strong data-i="ps1t"></strong><span data-i="ps1"></span></li>
       <li><span class="n" aria-hidden="true" data-i="pn2"></span><strong data-i="ps2t"></strong><span data-i="ps2"></span></li>
       <li><span class="n" aria-hidden="true" data-i="pn3"></span><strong data-i="ps3t"></strong><span data-i="ps3"></span></li>
@@ -214,11 +258,15 @@ html[dir="rtl"] .pt-wm{text-align:right}
       <h2 data-i="b39"></h2>
       <p class="lede" data-i="newP"></p>
       <div class="pt-doors">
-        <div class="pt-door"><span class="pt-tag" data-i="tagHere"></span><strong>BOX IT Locker</strong><span data-i="dLock"></span></div>
-        <div class="pt-door on"><span class="pt-tag" data-i="tagNew"></span><strong>BOX IT Point</strong><span data-i="dPt"></span></div>
+        <button type="button" class="pt-door"><span class="pt-tag" data-i="tagHere"></span><strong>BOX IT Locker</strong><span data-i="dLock"></span></button>
+        <button type="button" class="pt-door on"><span class="pt-tag" data-i="tagNew"></span><strong>BOX IT Point</strong><span data-i="dPt"></span></button>
       </div>
     </div>
-    <div class="pt-panel"><svg viewBox="0 0 300 230" fill="none" aria-hidden="true"><rect x="30" y="62" width="240" height="150" rx="10" fill="#EEF1F7"/><path d="M18 30h264l-12 40H30z" fill="#ED7436"/><rect x="96" y="8" width="108" height="30" rx="8" fill="#2946DD"/><rect x="50" y="150" width="200" height="62" rx="6" fill="#fff"/><rect x="70" y="104" width="46" height="46" rx="5" stroke="#ED7436" stroke-width="3"/><path d="M70 122h46M93 104v18" stroke="#ED7436" stroke-width="3"/><rect x="128" y="92" width="58" height="58" rx="5" stroke="#2946DD" stroke-width="3"/><path d="M128 114h58M157 92v22" stroke="#2946DD" stroke-width="3"/><rect x="206" y="86" width="34" height="64" rx="7" stroke="#0B1437" stroke-width="3"/><path d="M216 140h14" stroke="#0B1437" stroke-width="3" stroke-linecap="round"/></svg><p class="pt-cap" data-i="b27"></p></div>
+    <div class="pt-panel pt-map" id="ptMap"><div class="pt-dots" aria-hidden="true"></div>
+      <button class="pt-pin" type="button" style="left:18%;top:18%" aria-label="Point 1"></button><button class="pt-pin" type="button" style="left:66%;top:26%" aria-label="Point 2"></button>
+      <button class="pt-pin you" type="button" style="left:36%;top:48%" aria-label="Point 3"></button><button class="pt-pin" type="button" style="left:74%;top:66%" aria-label="Point 4"></button>
+      <button class="pt-pin" type="button" style="left:16%;top:72%" aria-label="Point 5"></button><span class="pt-lbl" id="ptLbl" data-i="mapLbl"></span>
+      <p class="pt-cap" data-i="mapCap"></p></div>
   </div></section>
   <hr class="pt-rule">
 
@@ -267,7 +315,7 @@ html[dir="rtl"] .pt-wm{text-align:right}
 <script>
 (function(){
 "use strict";
-var PAGE={"door": "M", "compare": "lines", "file": "points.html", "ar": {"title": "BOX IT | خلّي محلك BOX IT Point", "who": "للسوبر ماركت والصيدليات ومحلات الحي", "h1": "خلّي محلك BOX IT Point.", "lede": "الناس تستلم أوردراتها من محلك. إنت بتسلّم بكود وسكان، وزباين جديدة تدخل عندك.", "apply": "قدّم كنقطة استلام", "ring": "خلّي محلك BOX IT Point", "steps": [["المندوب يسيب الأوردرات عندك", "تعمل سكان لكل أوردر، والعميل يوصله كود الاستلام."], ["العميل يوريك الكود", "تعمل سكان للأوردر علشان تتأكد إنه بتاعه."], ["تسلّمه الأوردر", "التسليم بيتسجل، والعميل يوصله تأكيد."]], "benefits": [["زباين جديدة في محلك", "كل واحد جاي يستلم بيدخل محلك."], ["من غير أجهزة جديدة", "شغال على كمبيوتر الكاشير والسكانر اللي عندك، أو من الموبايل."], ["الأوردر الصح للشخص الصح", "كل تسليم لازم له كود العميل وسكان للأوردر."], ["كل حاجة متسجلة", "كل أوردر دخل أو خرج متسجل، فدايمًا عارف إيه اللي عندك."]], "cmpH": "لما العميل مش في البيت", "compare": [["توصيل عادي", "الأوردر بيرجع", ["المندوب يتصل", "محدش يرد", "الأوردر يرجع"]], ["مع BOX IT Point", "الأوردر بيستنى عندك", ["المندوب يسيبه في محلك", "العميل ييجي وقت ما يحب", "يوريك الكود ويستلم"]]], "formH": "قدّم كنقطة استلام", "formP": "ابعتلنا تفاصيل محلك، وهنكلمك.", "subject": "طلب شراكة: BOX IT Point", "fields": [{"n": "business", "l": "اسم المحل", "req": 1, "ac": "organization"}, {"n": "name", "l": "اسمك", "req": 1, "ac": "name"}, {"n": "phone", "l": "رقم التليفون أو واتساب", "type": "tel", "ac": "tel", "req": 1}, {"n": "area", "l": "المدينة أو المنطقة"}, {"n": "type", "l": "نوع المحل", "o": ["سوبر ماركت", "صيدلية", "مكتبة", "موبايلات وإلكترونيات", "حاجة تانية"]}, {"n": "hours", "l": "مواعيد الشغل"}, {"n": "notes", "l": "حاجة تانية؟", "area": 1, "wide": 1}], "b26": "اطلبه بالكود.", "b2": "المحل اللي تحت البيت بقى نقطة استلام.", "b7": "ورّي الكود. خد أوردرك.", "b10": "قابل BOX IT Point.", "b24": "Point. سكان. خلاص.", "b27": "فيه رف شايلك أوردرك.", "b39": "جديد: نقط الاستلام.", "tagHere": "موجود", "tagNew": "جديد", "dLock": "تدخل الكود على الشاشة", "dPt": "توري الكود في محل قريب منك", "mapLbl": "Point قريب منك", "pn1": "١", "pn2": "٢", "pn3": "٣", "ps1t": "Point", "ps1": "تروح المحل القريب منك، في مواعيد شغله.", "ps2t": "سكان", "ps2": "توري الكود، والمحل يعمل سكان لأوردرك.", "ps3t": "خلاص", "ps3": "تاخد أوردرك وتمشي.", "newP": "نفس الكود ونفس الشبكة. تختار اللي أقرب ليك."}, "en": {"title": "BOX IT | Become a BOX IT Point", "who": "For supermarkets, pharmacies and neighbourhood shops", "h1": "Make your shop a BOX IT Point.", "lede": "People collect their orders from your shop. You hand over with a code and a scan, and new customers walk in.", "apply": "Apply as a Point", "ring": "Make your shop a BOX IT Point", "steps": [["The courier drops the orders", "You scan each order in, and the customer gets a pickup code."], ["The customer shows the code", "You scan the order to make sure it is the right one."], ["Hand it over", "The handover is recorded, and the customer gets a confirmation."]], "benefits": [["New customers at your door", "Everyone who comes to collect walks into your shop."], ["No new equipment", "Works on the cashier computer and scanner you already have, or on a phone."], ["The right order to the right person", "Every handover needs the customer's code and a scan of the order."], ["Everything recorded", "Every order in and out is tracked, so you always know what you hold."]], "cmpH": "When the customer isn't home", "compare": [["Regular delivery", "The order comes back", ["The courier calls", "Nobody answers", "The order goes back"]], ["With a BOX IT Point", "The order waits at your shop", ["The courier leaves it with you", "The customer comes when it suits them", "Shows the code and collects"]]], "formH": "Apply as a BOX IT Point", "formP": "Tell us about your shop and we'll get back to you.", "subject": "Partnership application: BOX IT Point", "fields": [{"n": "business", "l": "Shop name", "req": 1, "ac": "organization"}, {"n": "name", "l": "Your name", "req": 1, "ac": "name"}, {"n": "phone", "l": "Phone / WhatsApp", "type": "tel", "ac": "tel", "req": 1}, {"n": "area", "l": "City / area"}, {"n": "type", "l": "Shop type", "o": ["Supermarket", "Pharmacy", "Stationery", "Mobile & electronics", "Other"]}, {"n": "hours", "l": "Opening hours"}, {"n": "notes", "l": "Anything else?", "area": 1, "wide": 1}], "b26": "Ask for it by code.", "b2": "The shop downstairs is now a pickup point.", "b7": "Show the code. Take your order.", "b10": "Meet BOX IT Point.", "b24": "Point. Scan. Done.", "b27": "There's a shelf holding your order.", "b39": "New: pickup points.", "tagHere": "Already here", "tagNew": "New", "dLock": "Enter your code at the screen", "dPt": "Show your code at a shop near you", "mapLbl": "A Point near you", "pn1": "1", "pn2": "2", "pn3": "3", "ps1t": "Point", "ps1": "Go to the shop near you, during its opening hours.", "ps2t": "Scan", "ps2": "Show your code, and the shop scans your order.", "ps3t": "Done", "ps3": "Take your order and go.", "newP": "The same code and the same network. Pick whichever is closer."}};
+var PAGE={"door": "M", "compare": "lines", "file": "points.html", "ar": {"title": "BOX IT | خلّي محلك BOX IT Point", "who": "للسوبر ماركت والصيدليات ومحلات الحي", "h1": "خلّي محلك BOX IT Point.", "lede": "الناس تستلم أوردراتها من محلك. إنت بتسلّم بكود وسكان، وزباين جديدة تدخل عندك.", "apply": "قدّم كنقطة استلام", "ring": "خلّي محلك BOX IT Point", "steps": [["المندوب يسيب الأوردرات عندك", "تعمل سكان لكل أوردر، والعميل يوصله كود الاستلام."], ["العميل يوريك الكود", "تعمل سكان للأوردر علشان تتأكد إنه بتاعه."], ["تسلّمه الأوردر", "التسليم بيتسجل، والعميل يوصله تأكيد."]], "benefits": [["زباين جديدة في محلك", "كل واحد جاي يستلم بيدخل محلك."], ["من غير أجهزة جديدة", "شغال على كمبيوتر الكاشير والسكانر اللي عندك، أو من الموبايل."], ["الأوردر الصح للشخص الصح", "كل تسليم لازم له كود العميل وسكان للأوردر."], ["كل حاجة متسجلة", "كل أوردر دخل أو خرج متسجل، فدايمًا عارف إيه اللي عندك."]], "cmpH": "لما العميل مش في البيت", "compare": [["توصيل عادي", "الأوردر بيرجع", ["المندوب يتصل", "محدش يرد", "الأوردر يرجع"]], ["مع BOX IT Point", "الأوردر بيستنى عندك", ["المندوب يسيبه في محلك", "العميل ييجي وقت ما يحب", "يوريك الكود ويستلم"]]], "formH": "قدّم كنقطة استلام", "formP": "ابعتلنا تفاصيل محلك، وهنكلمك.", "subject": "طلب شراكة: BOX IT Point", "fields": [{"n": "business", "l": "اسم المحل", "req": 1, "ac": "organization"}, {"n": "name", "l": "اسمك", "req": 1, "ac": "name"}, {"n": "phone", "l": "رقم التليفون أو واتساب", "type": "tel", "ac": "tel", "req": 1}, {"n": "area", "l": "المدينة أو المنطقة"}, {"n": "type", "l": "نوع المحل", "o": ["سوبر ماركت", "صيدلية", "مكتبة", "موبايلات وإلكترونيات", "حاجة تانية"]}, {"n": "hours", "l": "مواعيد الشغل"}, {"n": "notes", "l": "حاجة تانية؟", "area": 1, "wide": 1}], "b26": "اطلبه بالكود.", "b2": "المحل اللي تحت البيت بقى نقطة استلام.", "b7": "ورّي الكود. خد أوردرك.", "b10": "قابل BOX IT Point.", "b24": "Point. سكان. خلاص.", "b27": "فيه رف شايلك أوردرك.", "b39": "جديد: نقط الاستلام.", "tagHere": "موجود", "tagNew": "جديد", "dLock": "تدخل الكود على الشاشة", "dPt": "توري الكود في محل قريب منك", "mapLbl": "Point قريب منك", "pn1": "١", "pn2": "٢", "pn3": "٣", "ps1t": "Point", "ps1": "تروح المحل القريب منك، في مواعيد شغله.", "ps2t": "سكان", "ps2": "توري الكود، والمحل يعمل سكان لأوردرك.", "ps3t": "خلاص", "ps3": "تاخد أوردرك وتمشي.", "newP": "نفس الكود ونفس الشبكة. تختار اللي أقرب ليك.", "tryIdle": "فيه رف شايلك أوردرك. اكتب أي ٦ أرقام.", "tryDone": "الكود صح. اتفضل أوردرك.", "tryAgain": "جرّب تاني", "tryL": "كود الاستلام", "mapCap": "دوس على أي نقطة."}, "en": {"title": "BOX IT | Become a BOX IT Point", "who": "For supermarkets, pharmacies and neighbourhood shops", "h1": "Make your shop a BOX IT Point.", "lede": "People collect their orders from your shop. You hand over with a code and a scan, and new customers walk in.", "apply": "Apply as a Point", "ring": "Make your shop a BOX IT Point", "steps": [["The courier drops the orders", "You scan each order in, and the customer gets a pickup code."], ["The customer shows the code", "You scan the order to make sure it is the right one."], ["Hand it over", "The handover is recorded, and the customer gets a confirmation."]], "benefits": [["New customers at your door", "Everyone who comes to collect walks into your shop."], ["No new equipment", "Works on the cashier computer and scanner you already have, or on a phone."], ["The right order to the right person", "Every handover needs the customer's code and a scan of the order."], ["Everything recorded", "Every order in and out is tracked, so you always know what you hold."]], "cmpH": "When the customer isn't home", "compare": [["Regular delivery", "The order comes back", ["The courier calls", "Nobody answers", "The order goes back"]], ["With a BOX IT Point", "The order waits at your shop", ["The courier leaves it with you", "The customer comes when it suits them", "Shows the code and collects"]]], "formH": "Apply as a BOX IT Point", "formP": "Tell us about your shop and we'll get back to you.", "subject": "Partnership application: BOX IT Point", "fields": [{"n": "business", "l": "Shop name", "req": 1, "ac": "organization"}, {"n": "name", "l": "Your name", "req": 1, "ac": "name"}, {"n": "phone", "l": "Phone / WhatsApp", "type": "tel", "ac": "tel", "req": 1}, {"n": "area", "l": "City / area"}, {"n": "type", "l": "Shop type", "o": ["Supermarket", "Pharmacy", "Stationery", "Mobile & electronics", "Other"]}, {"n": "hours", "l": "Opening hours"}, {"n": "notes", "l": "Anything else?", "area": 1, "wide": 1}], "b26": "Ask for it by code.", "b2": "The shop downstairs is now a pickup point.", "b7": "Show the code. Take your order.", "b10": "Meet BOX IT Point.", "b24": "Point. Scan. Done.", "b27": "There's a shelf holding your order.", "b39": "New: pickup points.", "tagHere": "Already here", "tagNew": "New", "dLock": "Enter your code at the screen", "dPt": "Show your code at a shop near you", "mapLbl": "A Point near you", "pn1": "1", "pn2": "2", "pn3": "3", "ps1t": "Point", "ps1": "Go to the shop near you, during its opening hours.", "ps2t": "Scan", "ps2": "Show your code, and the shop scans your order.", "ps3t": "Done", "ps3": "Take your order and go.", "newP": "The same code and the same network. Pick whichever is closer.", "tryIdle": "There's a shelf holding your order. Type any 6 digits.", "tryDone": "Code matches. Here's your order.", "tryAgain": "Try again", "tryL": "Pickup code", "mapCap": "Tap any point."}};
 var COMMON={
 ar:{langBtn:"English",navCarriers:"شركات الشحن",navBiz:"المحلات والبيزنس الصغير",navRes:"المناطق السكنية",navPt:"نقط الاستلام",pill:"كن شريكًا",home:"ارجع للرئيسية",howH:"بيشتغل إزاي؟",benH:"معمول على يومك.",alt:"تحب تبعت إيميل؟",submit:"ابعت الطلب",copy:"© 2026 BOX IT. Smart parcel lockers, Egypt.",need:"اكتب {f} الأول.",sent:"اتفتحلك الإيميل والطلب جاهز فيه، دوس إرسال. لو ما فتحش، ابعتلنا على partner@boxiteg.com.",choose:"اختار",spin:"اسحب علشان تلف اللوكر",soc:"تابعنا وكلّمنا"},
 en:{langBtn:"العربية",navCarriers:"Carriers",navBiz:"Small businesses",navRes:"Residential areas",navPt:"Pickup points",pill:"Become a partner",home:"Back to home",howH:"How it works",benH:"Built around your day.",alt:"Prefer email?",submit:"Send application",copy:"© 2026 BOX IT. Smart parcel lockers, Egypt.",need:"Please fill in {f} first.",sent:"Your email app opened with the application ready. Press send. If nothing opened, write to partner@boxiteg.com.",choose:"Choose",spin:"Drag to turn the locker",soc:"Follow and reach us"}};
@@ -408,5 +456,32 @@ if(window.THREE)boot();else $("three-lib").addEventListener("load",boot);
 </script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<script>
+(function(){
+  var box=document.getElementById("ptTry"),inp=document.getElementById("ptCode");
+  if(box&&inp){
+    var slots=box.querySelectorAll(".pt-slots i");
+    var norm=function(v){return v.replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-0x660}).replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-0x6F0}).replace(/\D/g,"").slice(0,6)};
+    var paint=function(){var v=norm(inp.value);if(v!==inp.value)inp.value=v;
+      for(var i=0;i<slots.length;i++){slots[i].textContent=v[i]||"";slots[i].classList.toggle("cur",i===v.length&&document.activeElement===inp)}
+      box.classList.toggle("ok",v.length===6)};
+    inp.addEventListener("input",paint);inp.addEventListener("focus",paint);inp.addEventListener("blur",paint);
+    document.getElementById("ptAgain").addEventListener("click",function(){inp.value="";paint();inp.focus()});
+    paint();
+  }
+  var steps=document.querySelectorAll("#ptSteps li");
+  if(steps.length){
+    var at=0,timer=null,set=function(i){at=i;for(var k=0;k<steps.length;k++)steps[k].classList.toggle("on",k===i)};
+    var run=function(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;timer=setInterval(function(){set((at+1)%steps.length)},2200)};
+    set(0);run();
+    for(var s=0;s<steps.length;s++)(function(i){steps[i].addEventListener("mouseenter",function(){clearInterval(timer);set(i)});steps[i].addEventListener("mouseleave",function(){clearInterval(timer);run()})})(s);
+  }
+  var doors=document.querySelectorAll("button.pt-door");
+  for(var d=0;d<doors.length;d++)doors[d].addEventListener("click",function(){for(var k=0;k<doors.length;k++)doors[k].classList.toggle("on",doors[k]===this)});
+  var map=document.getElementById("ptMap"),lbl=document.getElementById("ptLbl");
+  if(map&&lbl){var pins=map.querySelectorAll(".pt-pin");
+    for(var q=0;q<pins.length;q++)pins[q].addEventListener("click",function(){for(var k=0;k<pins.length;k++)pins[k].classList.toggle("you",pins[k]===this);lbl.style.left=this.style.left;lbl.style.top=this.style.top})}
+})();
+</script>
 </body>
 </html>
