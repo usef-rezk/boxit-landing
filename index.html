@@ -156,6 +156,9 @@ footer .wrap{flex-wrap:wrap;justify-content:space-between;align-items:center;gap
   .lockup{padding-inline:7px 9px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.trk{display:inline-flex;align-items:center;gap:7px;font-weight:500}.trk svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}html[dir="rtl"] .trk svg{transform:scaleX(-1)}
+@media (max-width:760px){.trk-l{display:none}.links{gap:6px}}
+@media (max-width:380px){.links{gap:5px;padding-inline:8px 4px}.pill{padding-inline:10px!important}}
 </style>
 </head>
 <body>
@@ -170,6 +173,7 @@ footer .wrap{flex-wrap:wrap;justify-content:space-between;align-items:center;gap
     <a class="hide-sm" href="carriers.html" data-i="navCarriers"></a>
     <a class="hide-sm" href="business.html" data-i="navBiz"></a>
     <a class="hide-sm" href="residential.html" data-i="navRes"></a><a class="hide-sm" href="points.html" data-i="navPt"></a>
+    <a class="trk" href="https://track.boxiteg.com/" data-al="navTrack"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span class="trk-l" data-i="navTrack"></span></a>
     <button class="lang" id="lang" type="button"></button>
     <a class="pill" href="#partner" data-i="partner"></a>
   </nav>
@@ -183,7 +187,7 @@ footer .wrap{flex-wrap:wrap;justify-content:space-between;align-items:center;gap
     <p class="spin-hint" id="spinHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12c0-2.2 4-4 9-4s9 1.8 9 4-4 4-9 4"/><path d="M14.5 13.6 12 16l2.5 2.4"/></svg><span data-i="spin"></span></p>
     <div class="foot">
       <p class="lede" data-i="lede"></p>
-      <div class="cta"><a class="btn" href="#partner" data-i="partner"></a><a class="quiet" href="#how" data-i="how"></a></div>
+      <div class="cta"><a class="btn" href="#partner" data-i="partner"></a><a class="quiet" href="#how" data-i="how"></a><a class="quiet" href="https://track.boxiteg.com/" data-i="navTrack"></a></div>
     </div>
   </div></div></section>
 
@@ -280,7 +284,7 @@ footer .wrap{flex-wrap:wrap;justify-content:space-between;align-items:center;gap
 (function(){
 "use strict";
 var T={
-ar:{langBtn:"English",navCarriers:"شركات الشحن",navBiz:"المحلات والبيزنس الصغير",navRes:"المناطق السكنية",navPt:"نقط الاستلام",s3pt:"مفيش لوكر جنبك؟ استلم من BOX IT Point: محل قريب منك، وبنفس الكود.",w5t:"المحلات كنقط استلام",w5:"خلّي محلك BOX IT Point، والناس تستلم أوردراتها من عندك.",partner:"كن شريكًا",how:"بيشتغل إزاي؟",status:"شبكة لوكرز مفتوحة لكل شركات الشحن",
+ar:{langBtn:"English",navTrack:"تتبّع أوردرك",navCarriers:"شركات الشحن",navBiz:"المحلات والبيزنس الصغير",navRes:"المناطق السكنية",navPt:"نقط الاستلام",s3pt:"مفيش لوكر جنبك؟ استلم من BOX IT Point: محل قريب منك، وبنفس الكود.",w5t:"المحلات كنقط استلام",w5:"خلّي محلك BOX IT Point، والناس تستلم أوردراتها من عندك.",partner:"كن شريكًا",how:"بيشتغل إزاي؟",status:"شبكة لوكرز مفتوحة لكل شركات الشحن",
 h1:"أوردرك يستناك، مش العكس.",ring:"أوردرك يستناك، مش العكس",spin:"اسحب علشان تلف اللوكر",soc:"تابعنا وكلّمنا",lede:"لوكرز ذكية ونقط استلام في مصر. أوردرك يوصل لوكر أو محل قريب منك، يوصلك كود، وتستلم أوردرك وقت ما تحب.",
 p1h:"٣٠ محطة، و١٢ باب محدش بيفتحهم.",p1:"المندوب بيرن ويتصل وإنت في الشغل. الأوردر يرجع، وبكرة يلف نفس اللفة تاني.",illus:"الأوردر بيلف، وإنت بتستنى.",illus2:"أسرع للمندوب، وأريح ليك.",
 p2h:"محطة واحدة لكل الأوردرات.",p2:"المندوب بيسيب الأوردرات كلها في لوكر واحد ويمشي. مفيش لف، ومفيش رجوع تاني بكرة.",
@@ -299,7 +303,7 @@ whoH:"شبكة واحدة لكل اللي بيوصّل.",w1t:"شركات الش�
 mapH:"عايز لوكر جنبك؟",map:"دوس على المدينة في المكان اللي عايز فيه لوكر، واكتبلنا اسم المنطقة.",mHint:"دوس على أي مكان في المدينة.",mPin:"علّمت {n} مكان.",areaL:"اسم المنطقة",areaPh:"اكتب اسم الكمبوند أو الحي",mSend:"ابعتلنا المنطقة",mSubj:"طلب لوكر في منطقتي",mBody:"المنطقة: ",mapNote:"كل طلب بيساعدنا نختار أماكن اللوكرز.",
 ctaH:"خليك جزء من اللي جاي.",ctaP:"بنختار أول شركائنا بعناية: شركات شحن، ومحلات، ومناطق سكنية جاهزة تبدأ.",send:"ابعتلنا رسالة",m1:"الشراكات",m2:"معلومات عامة",m3:"الدعم",m4:"سلام",
 copy:"© 2026 BOX IT. Smart parcel lockers, Egypt.",concept:"أوردرك يستناك، مش العكس."},
-en:{langBtn:"العربية",navCarriers:"Carriers",navBiz:"Small businesses",navRes:"Residential areas",navPt:"Pickup points",s3pt:"No locker nearby? Collect from a BOX IT Point: a shop near you, same code.",w5t:"Shops as pickup points",w5:"Make your shop a BOX IT Point, and people collect their orders from you.",partner:"Become a partner",how:"How it works",status:"An open locker network for every carrier",
+en:{langBtn:"العربية",navTrack:"Track your order",navCarriers:"Carriers",navBiz:"Small businesses",navRes:"Residential areas",navPt:"Pickup points",s3pt:"No locker nearby? Collect from a BOX IT Point: a shop near you, same code.",w5t:"Shops as pickup points",w5:"Make your shop a BOX IT Point, and people collect their orders from you.",partner:"Become a partner",how:"How it works",status:"An open locker network for every carrier",
 h1:"Your parcel waits for you. Not the other way around.",ring:"Your parcel waits for you",spin:"Drag to turn the locker",soc:"Follow and reach us",lede:"Smart parcel lockers and pickup points for Egypt. Your parcel goes to a locker or a shop near you, you get a code, and you collect it on your own time.",
 p1h:"Thirty stops. A dozen doors no one answers.",p1:"The courier rings and calls while you are at work. The parcel goes back, and tomorrow the same route starts again.",illus:"The parcel circles, and you wait.",illus2:"Faster for the courier, easier for you.",
 p2h:"One stop for every parcel.",p2:"The courier leaves every parcel in one locker and moves on. No circling, and no second trip tomorrow.",
