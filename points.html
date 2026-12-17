@@ -249,9 +249,18 @@ footer .reg{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px
 .reg-n{font-weight:500}
 .reg-c{opacity:.85}
 .reg-d{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:400;letter-spacing:.06em;margin-inline-start:4px}
+/* slim registered-company line above the navigation; it scrolls away with the page */
+.regbar{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;height:28px;font-size:12px;line-height:1.4;font-weight:300;color:var(--soft);white-space:nowrap}
+.regbar-n{font-weight:400}
+@media (max-width:760px){.regbar{height:24px;font-size:10.5px;padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}.regbar .reg-d{letter-spacing:0}}
+@media (max-width:380px){.regbar{font-size:9.6px}}
+/* the partner button now lives in the hero only, so the menu closes evenly */
+.links{padding-inline:22px}
+@media (max-width:760px){.links{padding-inline:14px;gap:14px}}
 </style>
 </head>
 <body>
+<div class="regbar gut"><span class="regbar-n" data-i="regName"></span><span><span data-i="regLbl"></span> <bdi class="reg-d" dir="ltr">321358</bdi></span></div>
 <header class="nav gut">
   <a class="brand" href="index.html" aria-label="BOX IT"><span class="lockup"><svg class="mark" viewBox="43 27 60 70" aria-hidden="true"><rect class="m1" x="44" y="28" width="58" height="32" rx="10"/><circle class="m2" cx="88" cy="44" r="5"/><rect x="44" y="64" width="58" height="32" rx="10" fill="#F97316"/><circle cx="88" cy="80" r="5" fill="#fff"/></svg><span class="word"><span class="bi"><span class="b">BOX</span> <span class="o">IT</span></span><span class="tag">PARCEL LOCKERS · EGYPT</span></span></span></a>
   <nav class="links">
@@ -260,7 +269,6 @@ footer .reg{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px
     <a class="hide-sm" href="residential.html" data-i="navRes"></a><a class="hide-sm" href="points.html" data-i="navPt"></a>
     <a class="trk" href="https://track.boxiteg.com/" data-al="navTrack"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg><span class="trk-l" data-i="navTrack"></span></a>
     <button type="button" id="lang"></button>
-    <a class="pill" href="#apply" data-i="pill"></a>
   </nav>
   <nav class="mnav" aria-label="Partners"><a href="carriers.html" data-i="navCarriers"></a><a href="business.html" data-i="navBiz"></a><a href="residential.html" data-i="navRes"></a><a href="points.html" data-i="navPt"></a></nav>
 </header>
