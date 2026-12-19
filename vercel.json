@@ -1,4 +1,16 @@
 {
   "buildCommand": "mkdir -p public && cp *.html *.png *.ico public/ && echo \"BASEPATH=$VERCEL_OBSERVABILITY_BASEPATH\" && sed -i \"s#/_vercel/insights/#${VERCEL_OBSERVABILITY_BASEPATH:-/_vercel}/insights/#g\" public/*.html",
-  "outputDirectory": "public"
+  "outputDirectory": "public",
+  "redirects": [
+    {
+      "source": "/verify",
+      "destination": "https://app.boxiteg.com/v",
+      "permanent": false
+    },
+    {
+      "source": "/verify/:code",
+      "destination": "https://app.boxiteg.com/v/:code",
+      "permanent": false
+    }
+  ]
 }
