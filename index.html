@@ -201,17 +201,25 @@ body.night .wm{color:#fff}
 .ch.end{min-height:125vh}
 .no3d .ch.end{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* one line from the top of the page to the bottom; it draws the locker, the shop and, at the end, the logo */
-.rail{position:fixed;z-index:4;inset-inline-end:16px;top:50%;height:min(56vh,430px);aspect-ratio:40/390;transform:translateY(-44%);pointer-events:none}
-.rail svg{display:block;width:100%;height:100%;overflow:visible}
-.rail path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.rail .rb{stroke:var(--line);stroke-width:1.5;transition:stroke .5s}
-.rail .rf{stroke:var(--orange);stroke-width:2.1}
-.rail .ri{opacity:0;transition:opacity .6s}.rail .ri.on{opacity:1}
-.rail .rv{fill:var(--orange)}
-.rail a{pointer-events:auto;cursor:pointer}
+/* the trip: a thin road along the bottom of the screen; the van of the tracking page drives it as the page scrolls, past its two stops */
+.trip{position:fixed;z-index:4;left:0;right:0;bottom:0;height:34px;pointer-events:none}
+.trip::before{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:var(--line);transition:background .5s}
+.trip i{position:absolute;inset-inline-start:0;bottom:8px;height:2px;width:0;background:var(--orange)}
+.trip-van{position:absolute;inset-inline-start:0;bottom:0;width:40px;height:18px;will-change:transform}
+.trip-van svg{display:block;width:100%;height:100%;overflow:visible}
+html[dir="rtl"] .trip-van svg{transform:scaleX(-1)}
+.trip-stop{position:absolute;bottom:16px;font:800 10.5px/1 "Inter",sans-serif;color:var(--soft);text-decoration:none;pointer-events:auto;transition:color .5s}
+.trip-stop::after{content:"";position:absolute;bottom:-10px;inset-inline-start:0;width:6px;height:6px;border-radius:50%;background:#2946DD}
+.trip-stop.tp::after{background:var(--orange)}
+.trip-stop.tl{inset-inline-start:10%}.trip-stop.tp{inset-inline-start:60%}
+/* preview only: the chooser for the van's way through the headline */
+.pick{position:fixed;z-index:6;left:50%;bottom:118px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px 8px 6px 14px;border-radius:999px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(11,20,55,.14);font:500 12px/1 "Alexandria",sans-serif;color:#0B1437;transition:opacity .25s;white-space:nowrap}
+.pick span{margin-right:4px;opacity:.78}
+.pick button{all:unset;cursor:pointer;width:26px;height:26px;border-radius:50%;text-align:center;font:800 12px/26px "Inter",sans-serif;background:#E9EDF7;color:#0B1437}
+.pick button.on{background:#2946DD;color:#fff}
 @media (max-width:760px){
-  .rail{inset-inline-end:4px;top:calc(138px + env(safe-area-inset-top,0px));height:30vh;transform:none}
+  .trip{display:none}
+  .pick{bottom:auto;top:calc(150px + env(safe-area-inset-top,0px));padding:5px 6px 5px 11px;font-size:11px}
   .ch.n{min-height:135vh}
   .hero .h1{font-size:clamp(34px,10vw,46px)}html[lang="en"] .hero .h1{font-size:clamp(30px,8.6vw,40px)}
   .wm{margin-bottom:6px;font-size:19px}
@@ -244,16 +252,10 @@ body.night .wm{color:#fff}
 </header>
 <script>(function(){var n=document.querySelector("header.nav"),f=function(){n.style.setProperty("--sy",Math.min(40,Math.max(0,window.scrollY))+"px")};addEventListener("scroll",f,{passive:true});f()})()</script>
 
-<nav class="rail" id="rail" aria-label="BOX IT"><svg viewBox="0 0 40 390">
-  <g class="ri" id="riL"><rect x="9" y="40" width="22" height="28" rx="2" fill="#2946DD"/><rect x="20" y="54" width="11" height="14" rx="1" fill="#ED7436"/></g>
-  <g class="ri" id="riP"><path d="M11 228L8 236H32L29 228Z" fill="#ED7436"/><rect x="10" y="236" width="20" height="18" fill="#fff"/></g>
-  <g class="ri" id="riG"><path d="M7 352h5v30h-5z" fill="#2946DD"/><rect x="12" y="352" width="21" height="14" rx="3" fill="#2946DD"/><rect x="12" y="368" width="21" height="14" rx="3" fill="#ED7436"/></g>
-  <path class="rb" id="railBg"/><path class="rf" id="railFg"/>
-  <circle class="rv" id="railVan" r="3.3" cx="20" cy="4"/>
-  <a href="#locker" aria-label="BOX IT Locker"><rect x="3" y="35" width="34" height="38" fill="transparent"/></a>
-  <a href="#point" aria-label="BOX IT Point"><rect x="3" y="223" width="34" height="36" fill="transparent"/></a>
-  <a href="#partner" data-al="partner"><rect x="2" y="347" width="36" height="40" fill="transparent"/></a>
-</svg></nav>
+<div class="trip" id="trip" aria-hidden="true"><i id="tripFill"></i>
+  <a class="trip-stop tl" href="#locker" tabindex="-1">Locker</a><a class="trip-stop tp" href="#point" tabindex="-1">Point</a>
+  <span class="trip-van" id="tripVan"><svg viewBox="0 0 270 120"><g transform="translate(270 0) rotate(90)"><rect x="16" y="14" width="96" height="250" rx="20" fill="#070C26" opacity=".18" transform="translate(5 7)"/><path d="M14,52 L2,48 L2,60 L14,60 Z" fill="#1A2147"/><path d="M106,52 L118,48 L118,60 L106,60 Z" fill="#1A2147"/><path d="M14,40 Q14,8 60,6 Q106,8 106,40 L106,250 Q106,262 94,262 L26,262 Q14,262 14,250 Z" fill="#fff" stroke="#AEB6C8" stroke-width="2"/><path d="M22,44 Q24,26 60,24 Q96,26 98,44 L94,66 Q60,60 26,66 Z" fill="#1A2147"/><g stroke="#E1E5EE" stroke-width="3"><line x1="22" y1="110" x2="98" y2="110"/><line x1="22" y1="150" x2="98" y2="150"/><line x1="22" y1="190" x2="98" y2="190"/><line x1="22" y1="230" x2="98" y2="230"/></g><rect x="40" y="96" width="40" height="150" rx="6" fill="#2A47DB"/><rect x="40" y="200" width="40" height="46" rx="6" fill="#EF7536"/><rect x="24" y="7" width="14" height="5" rx="2" fill="#FFE9A8"/><rect x="82" y="7" width="14" height="5" rx="2" fill="#FFE9A8"/><rect x="24" y="256" width="14" height="5" rx="2" fill="#E5484D"/><rect x="82" y="256" width="14" height="5" rx="2" fill="#E5484D"/></g></svg></span>
+</div>
 
 <main>
   <section class="ch hero top" id="top" data-ch><div class="wrap"><div class="copy">
@@ -420,7 +422,7 @@ whoH:"شبكة واحدة لكل اللي بيوصّل.",w1t:"شركات الش�
 mapH:"عايز لوكر جنبك؟",map:"دوس على المدينة في المكان اللي عايز فيه لوكر، واكتبلنا اسم المنطقة.",mHint:"دوس على أي مكان في المدينة.",mPin:"علّمت {n} مكان.",areaL:"اسم المنطقة",areaPh:"اكتب اسم الكمبوند أو الحي",mSend:"ابعتلنا المنطقة",mSubj:"طلب لوكر في منطقتي",mBody:"المنطقة: ",mapNote:"كل طلب بيساعدنا نختار أماكن اللوكرز.",
 ctaH:"خليك جزء من اللي جاي.",ctaP:"بنختار أول شركائنا بعناية: شركات شحن، ومحلات، ومناطق سكنية جاهزة تبدأ.",send:"ابعتلنا رسالة",m1:"الشراكات",m2:"معلومات عامة",m3:"الدعم",m4:"سلام",
 copy:"© 2027 BOX IT. Smart parcel lockers, Egypt.",regName:"بوكسيت للحلول الذكية ش.ذ.م.م",regLbl:"سجل تجاري رقم",taxLbl:"بطاقة ضريبية رقم",concept:"أوردرك يستناك، مش العكس.",
-cityD:["أوردرك يستناك،", "مش العكس."],cityM:["أوردرك", "يستناك،", "مش العكس."],fkH:"أوردرك يروح لأقرب مكان ليك.",fk:"لوكر ذكي، أو محل قريب منك. والاتنين بنفس الكود.",lkH:"لو الأقرب ليك لوكر.",lk:"تدخل الكود على الشاشة، وبابك بس هو اللي يفتح.",ptH:"ولو الأقرب ليك محل.",pt:"توري نفس الكود للكاشير، وهو يناولك أوردرك.",ptA:"في المحل",ptB:"في اللوكر",ptAria:"اختار المكان",ptMsg:"نفس الكود. ونفس التكّة.",ptDone:"تم استلام الطلب.",stH:"أي محل حواليك ممكن يبقى BOX IT Point.",st:"صيدلية، سوبر ماركت، مكتبة، محل موبايلات. المحل بيتغير، واليافطة واحدة.",stL:"عندك محل؟ خلّيه BOX IT Point",types:["صيدلية", "سوبر ماركت", "مكتبة", "موبايلات"],nbs:["قهوة", "فرن", "كشك"],boH:"لوكر ولا محل؟ الاتنين شغالين.",bo:"واحد بيستلم من اللوكر، وواحدة من المحل، في نفس اللحظة.",boHint:"اسحب الطريق يمين وشمال",rcH:"لفّة أقصر للمندوب.",rc:"لوكر وتلات محلات، بدل تلاتين باب.",rcA:"من باب لباب",rcB:"مع BOX IT",cdH:"اسمين. وشبكة واحدة.",cd:"كود واحد، ومكان قريب منك.",cL:"تدخل الكود على الشاشة",cP:"توري الكود في محل قريب منك"},
+cityD:["أوردرك يستناك،", "مش العكس."],cityM:["أوردرك", "يستناك،", "مش العكس."],fkH:"أوردرك يروح لأقرب مكان ليك.",fk:"لوكر ذكي، أو محل قريب منك. والاتنين بنفس الكود.",lkH:"لو الأقرب ليك لوكر.",lk:"تدخل الكود على الشاشة، وبابك بس هو اللي يفتح.",ptH:"ولو الأقرب ليك محل.",pt:"توري نفس الكود للكاشير، وهو يناولك أوردرك.",ptA:"في المحل",ptB:"في اللوكر",ptAria:"اختار المكان",ptMsg:"نفس الكود. ونفس التكّة.",ptDone:"تم استلام الطلب.",stH:"أي محل حواليك ممكن يبقى BOX IT Point.",st:"سوبر ماركت، ميني ماركت، مكتبة، محل موبايلات. المحل بيتغير، واليافطة واحدة.",stL:"عندك محل؟ خلّيه BOX IT Point",types:["سوبر ماركت", "ميني ماركت", "مكتبة", "موبايلات"],nbs:["قهوة", "فرن", "كشك"],boH:"لوكر ولا محل؟ الاتنين شغالين.",bo:"واحد بيستلم من اللوكر، وواحدة من المحل، في نفس اللحظة.",boHint:"اسحب الطريق يمين وشمال",rcH:"لفّة أقصر للمندوب.",rc:"لوكر وتلات محلات، بدل تلاتين باب.",rcA:"من باب لباب",rcB:"مع BOX IT",cdH:"اسمين. وشبكة واحدة.",cd:"كود واحد، ومكان قريب منك.",cL:"تدخل الكود على الشاشة",cP:"توري الكود في محل قريب منك"},
 en:{langBtn:"العربية",navTrack:"Track your order",navCarriers:"Carriers",navBiz:"Small businesses",navRes:"Residential areas",navPt:"Pickup points",s3pt:"No locker nearby? Collect from a BOX IT Point: a shop near you, same code.",w5t:"Shops as pickup points",w5:"Make your shop a BOX IT Point, and people collect their orders from you.",partner:"Become a partner",how:"How it works",
 h1:"Your parcel waits for you. Not the other way around.",ring:"Your parcel waits for you",spin:"Drag to turn the locker",soc:"Follow and reach us",lede:"Smart parcel lockers and pickup points for Egypt. Your parcel goes to a locker or a shop near you, you get a code, and you collect it on your own time.",
 p1h:"Thirty stops. A dozen doors no one answers.",p1:"The courier rings and calls while you are at work. The parcel goes back, and tomorrow the same route starts again.",illus:"The parcel circles, and you wait.",illus2:"Faster for the courier, easier for you.",
@@ -440,7 +442,7 @@ whoH:"One network for everyone who delivers.",w1t:"Carriers & last-mile",w1:"Ful
 mapH:"Want a locker near you?",map:"Tap the city where you want a locker, then tell us the area.",mHint:"Tap anywhere in the city.",mPin:"You marked {n} places.",areaL:"Area name",areaPh:"Type your compound or district",mSend:"Send us your area",mSubj:"Locker request for my area",mBody:"Area: ",mapNote:"Every request helps us choose where lockers go.",
 ctaH:"Be part of what comes next.",ctaP:"We are choosing our first partners with care: carriers, small businesses, and residential areas ready to lead.",send:"Send a message",m1:"Partnerships",m2:"General",m3:"Support",m4:"Say hello",
 copy:"© 2027 BOX IT. Smart parcel lockers, Egypt.",regName:"BOX IT for Smart Solutions LLC",regLbl:"Commercial Register No.",taxLbl:"Tax Card No.",concept:"Your parcel waits for you.",
-cityD:["Your parcel waits for you.", "Not the other way around."],cityM:["Your parcel", "waits for you.", "Not the other", "way around."],fkH:"Your parcel goes to the nearest spot.",fk:"A smart locker, or a shop near you. Same code for both.",lkH:"If a locker is nearest.",lk:"Type your code on the screen, and only your door opens.",ptH:"And if a shop is nearest.",pt:"Show the same code to the cashier, and they hand you your parcel.",ptA:"At the shop",ptB:"At the locker",ptAria:"Choose the place",ptMsg:"Same code. Same click.",ptDone:"Order collected.",stH:"Any shop around you can be a BOX IT Point.",st:"A pharmacy, a supermarket, a bookshop, a phone shop. The shop changes, the sign stays.",stL:"Own a shop? Make it a BOX IT Point",types:["Pharmacy", "Supermarket", "Bookshop", "Mobiles"],nbs:["Café", "Bakery", "Kiosk"],boH:"Locker or shop? Both are running.",bo:"One collects from the locker, another from the shop, at the same moment.",boHint:"Drag the road left and right",rcH:"A shorter round for the courier.",rc:"One locker and three shops, instead of thirty doors.",rcA:"Door to door",rcB:"With BOX IT",cdH:"Two names. One network.",cd:"One code, and a place near you.",cL:"Type the code on the screen",cP:"Show the code at a shop near you"}};
+cityD:["Your parcel waits for you.", "Not the other way around."],cityM:["Your parcel", "waits for you.", "Not the other", "way around."],fkH:"Your parcel goes to the nearest spot.",fk:"A smart locker, or a shop near you. Same code for both.",lkH:"If a locker is nearest.",lk:"Type your code on the screen, and only your door opens.",ptH:"And if a shop is nearest.",pt:"Show the same code to the cashier, and they hand you your parcel.",ptA:"At the shop",ptB:"At the locker",ptAria:"Choose the place",ptMsg:"Same code. Same click.",ptDone:"Order collected.",stH:"Any shop around you can be a BOX IT Point.",st:"A supermarket, a mini market, a bookshop, a phone shop. The shop changes, the sign stays.",stL:"Own a shop? Make it a BOX IT Point",types:["Supermarket", "Mini market", "Bookshop", "Mobiles"],nbs:["Café", "Bakery", "Kiosk"],boH:"Locker or shop? Both are running.",bo:"One collects from the locker, another from the shop, at the same moment.",boHint:"Drag the road left and right",rcH:"A shorter round for the courier.",rc:"One locker and three shops, instead of thirty doors.",rcA:"Door to door",rcB:"With BOX IT",cdH:"Two names. One network.",cd:"One code, and a place near you.",cL:"Type the code on the screen",cP:"Show the code at a shop near you"}};
 
 var $=function(id){return document.getElementById(id)};
 var lang="en",hooks=[];
@@ -470,15 +472,9 @@ function lerp(a,b,q){return a+(b-a)*q}
 var E=function(q){return 1-Math.pow(1-q,3)};
 /* the page now has chapters before, between and after the locker part; LS maps the page index to the locker part's own index */
 function LS(g){return g<2?0:g<=11?g-2:g<16.5?9:g<17?10:g<=19?g-7:12}
-/* the rail: one stroke down the side of the page */
-var RP=[[20,4],[20,40],[9,40],[9,68],[31,68],[31,40],[20,40],[20,54],[9,54],[31,54],[20,54],[20,68],[20,228],[11,228],[8,236],[32,236],[29,228],[20,228],[20,236],[10,236],[10,254],[30,254],[30,236],[20,236],[20,254],[20,352],[7,352],[7,382],[12,382],[12,352],[33,352],[33,366],[12,366],[12,368],[33,368],[33,382],[12,382]],RC=[0],RK,railOn=false;
-(function(){var fg=$("railFg"),bgp=$("railBg");if(!fg||!bgp)return;for(var i=1;i<RP.length;i++)RC.push(RC[i-1]+Math.hypot(RP[i][0]-RP[i-1][0],RP[i][1]-RP[i-1][1]));
-  var d="M"+RP.map(function(p){return p[0]+" "+p[1]}).join("L");fg.setAttribute("d",d);bgp.setAttribute("d",d);fg.style.strokeDasharray=RC[RC.length-1];fg.style.strokeDashoffset=RC[RC.length-1];
-  RK=[[0,0],[1.75,RC[1]],[2.3,RC[11]],[11.5,RC[12]],[12.15,RC[24]],[19.25,RC[25]],[20,RC[RC.length-1]]];railOn=true})();
-function rail(g){if(!railOn)return;var i=0;while(i<RK.length-2&&g>RK[i+1][0])i++;var a=RK[i],b=RK[i+1],L=a[1]+(b[1]-a[1])*Math.min(1,Math.max(0,(g-a[0])/(b[0]-a[0]))),j=1;
-  while(j<RC.length-1&&RC[j]<L)j++;var f=(L-RC[j-1])/Math.max(.0001,RC[j]-RC[j-1]),v=$("railVan");
-  $("railFg").style.strokeDashoffset=RC[RC.length-1]-L;v.setAttribute("cx",RP[j-1][0]+(RP[j][0]-RP[j-1][0])*f);v.setAttribute("cy",RP[j-1][1]+(RP[j][1]-RP[j-1][1])*f);
-  $("riL").classList.toggle("on",g>=2.28);$("riP").classList.toggle("on",g>=12.13);$("riG").classList.toggle("on",g>=19.97)}
+/* the trip: the little van along the bottom of the screen follows the story, and leaves the footer clear at the end */
+function rail(g){var v=$("tripVan");if(!v)return;var p=Math.max(0,Math.min(1,g/20)),x=p*(innerWidth-40),r=document.documentElement.dir==="rtl",o=g>19.2?Math.max(0,1-(g-19.2)/.4):1;
+  v.style.transform="translateX("+(r?-x:x).toFixed(1)+"px)";$("tripFill").style.width=(x+20).toFixed(1)+"px";$("trip").style.opacity=o<1?o.toFixed(2):""}
 
 /* hover on partner rows opens that door only */
 var hoverDoor=null;
@@ -722,7 +718,7 @@ function start3D(){
   var lastClock="",lastTMsg="";
   /* ================= the network story: chapters added around the locker part ================= */
   var NW=(function(){
-    var N={},V3=THREE.Vector3,BLUE=0x2946DD,OR=0xED7436,XC=2.75,JZ=7,AR=function(){return lang==="ar"};
+    var N={},V3=THREE.Vector3,BLUE=0x2946DD,OR=0xED7436,XC=1.75,JZ=3.9,SX=3.5,AR=function(){return lang==="ar"};
     function bm(c,o){o=o||{};o.color=c;o.toneMapped=false;return new THREE.MeshBasicMaterial(o)}
     function sd(c,o){o=o||{};o.color=c;if(o.roughness==null)o.roughness=.6;return new THREE.MeshStandardMaterial(o)}
     function bx(w,h,d,m,x,y,z,par,sh){var b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x||0,y||0,z||0);if(sh!==false){b.castShadow=true;b.receiveShadow=true}if(par)par.add(b);return b}
@@ -790,18 +786,23 @@ function start3D(){
     function setCam(q){cam.position.copy(q.p);cam.lookAt(q.l);cam.fov=q.fov;cam.aspect=innerWidth/innerHeight;cam.setViewOffset(innerWidth,innerHeight,Math.round(q.ox*innerWidth),Math.round(q.oy*innerHeight),innerWidth,innerHeight);cam.updateProjectionMatrix()}
     var qA=pose(),qB=pose(),qC=pose(),qOut=pose();
 
-    /* the van: the courier, and the thread that runs through the page */
-    var vanM=pm({color:0xD2500F,metalness:.1,roughness:.46,clearcoat:.35,clearcoatRoughness:.3,emissive:0xD2500F,emissiveIntensity:0}),glassM=pm({color:0x0A0F2E,metalness:.5,roughness:.16,clearcoat:1}),whiteM=sd(0xFFFFFF,{roughness:.5,emissive:0xFFFFFF,emissiveIntensity:.22}),vanGeo=null;
+    /* the van: the courier, and the thread that runs through the page. It is the van of the tracking page:
+       white, navy glass, a blue panel with an orange end on the roof, yellow lamps in front and red behind */
+    var vanM=pm({color:0xFFFFFF,metalness:.05,roughness:.42,clearcoat:.5,clearcoatRoughness:.3,emissive:0xFFFFFF,emissiveIntensity:.08}),glassM=pm({color:0x1A2147,metalness:.5,roughness:.16,clearcoat:1}),
+        vBlue=sd(BLUE,{roughness:.45,emissive:BLUE,emissiveIntensity:.3}),vOr=sd(OR,{roughness:.45,emissive:OR,emissiveIntensity:.3}),vRib=sd(0xDDE2EC,{roughness:.6}),vHead=bm(0xFFE9A8),vTail=bm(0xE5484D),vanGeo=null,wheelGeo=new THREE.CylinderGeometry(.085,.085,.07,18);
     function mkVan(par){
       var g=new THREE.Group();
       if(!vanGeo){var s=new THREE.Shape();s.moveTo(-.49,.08);s.lineTo(.47,.08);s.quadraticCurveTo(.5,.08,.5,.12);s.lineTo(.5,.22);s.lineTo(.445,.262);s.lineTo(.335,.44);s.quadraticCurveTo(.315,.47,.275,.47);s.lineTo(-.46,.47);s.quadraticCurveTo(-.49,.47,-.49,.44);s.lineTo(-.49,.08);
-        vanGeo=new THREE.ExtrudeGeometry(s,{depth:.42,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:2,curveSegments:6});vanGeo.translate(0,0,-.21);vanGeo.rotateY(-Math.PI/2)}
+        vanGeo=new THREE.ExtrudeGeometry(s,{depth:.36,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:2,curveSegments:6});vanGeo.translate(0,0,-.18);vanGeo.rotateY(-Math.PI/2)}
       var b=new THREE.Mesh(vanGeo,vanM);b.castShadow=true;g.add(b);
-      bx(.474,.404,.15,whiteM,0,.275,-.17,g,false);
-      var ws=bx(.37,.2,.012,glassM,0,.352,.403,g,false);ws.rotation.x=-.557;
-      [-1,1].forEach(function(sx){bx(.012,.12,.13,glassM,sx*.232,.35,.24,g,false);
-        [-.3,.3].forEach(function(z){var w=new THREE.Mesh(new THREE.CylinderGeometry(.085,.085,.07,18),M.plinth);w.rotation.z=Math.PI/2;w.position.set(sx*.205,.085,z);g.add(w)});
-        bx(.075,.034,.012,M.led,sx*.15,.165,.503,g,false);bx(.06,.03,.012,M.ledG,sx*.16,.2,-.493,g,false)});
+      var ws=bx(.33,.18,.012,glassM,0,.3636,.4104,g,false);ws.rotation.x=-.557;
+      [.094,-.0625,-.219,-.375].forEach(function(z){bx(.33,.004,.012,vRib,0,.492,z,g,false)});
+      bx(.17,.012,.585,vBlue,0,.496,-.145,g,false);bx(.17,.014,.18,vOr,0,.497,-.348,g,false);
+      [-1,1].forEach(function(sx){
+        bx(.012,.12,.13,glassM,sx*.202,.35,.24,g,false);bx(.05,.028,.04,glassM,sx*.225,.345,.315,g,false);
+        bx(.008,.085,.45,vBlue,sx*.202,.215,-.095,g,false);bx(.008,.085,.14,vOr,sx*.2025,.215,-.39,g,false);
+        [-.3,.3].forEach(function(z){var w=new THREE.Mesh(wheelGeo,M.plinth);w.rotation.z=Math.PI/2;w.position.set(sx*.175,.085,z);g.add(w)});
+        bx(.075,.034,.012,vHead,sx*.12,.165,.524,g,false);bx(.06,.03,.012,vTail,sx*.125,.2,-.516,g,false)});
       if(par)par.add(g);return g}
     function ride(v,curve,u,sc){var p=curve.getPointAt(c01(u)),q=curve.getPointAt(c01(u+.004)),r=curve.getPointAt(c01(u-.004));v.position.set(p.x,0,p.z);v.rotation.y=Math.atan2(q.x-r.x,q.z-r.z);if(sc)v.scale.setScalar(sc)}
 
@@ -811,32 +812,49 @@ function start3D(){
       var pk=new THREE.Group();pk.add(new THREE.Mesh(new THREE.BoxGeometry(.27,.15,.2),M.box));pk.add(new THREE.Mesh(new THREE.BoxGeometry(.052,.152,.202),M.tape));pk.position.set(0,.72,.24);pk.visible=false;g.add(pk);g.userData.pk=pk;if(par)par.add(g);return g}
 
     /* ---------- the opening: the headline is a city, and the van drives through its streets ---------- */
-    var heroEl0=$("top"),city={g:new THREE.Group(),isl:[],key:"",t0:-1,ready:false},roofM=pm({color:0x0B1437,roughness:.55,metalness:.15}),trailM=bm(OR);
+    var heroEl0=$("top"),city={g:new THREE.Group(),isl:[],key:"",t0:-1,ready:false,T:4.4},roofM=pm({color:0x0B1437,roughness:.55,metalness:.15}),wallM=sd(BLUE,{roughness:.5}),trailM=bm(OR);
     scene.add(city.g);city.g.visible=false;heroEl0.classList.add("city");
     var vanA=mkVan(scene);vanA.visible=false;
+    /* the van's way through the headline. 1 round the first line, 2 round the whole headline, 3 every street, 4 straight in over the top, 5 parked.
+       While this page is a preview, ?route=N or the small chooser picks one; the live site keeps one only. */
+    var ROUTE=(function(){var m=/[?&]route=(\d)/.exec(location.search),n=m?+m[1]:1;return n>=1&&n<=5?n:1})();
     function buildCity(){
-      var narrow=innerWidth/innerHeight<.8,key=lang+(narrow?"n":"w");if(key===city.key)return;city.key=key;
+      var narrow=innerWidth/innerHeight<.8,key=lang+(narrow?"n":"w")+ROUTE;if(key===city.key)return;city.key=key;
       while(city.isl.length){var old=city.isl.pop();city.g.remove(old);old.geometry.dispose()}
       [city.tr1,city.tr2].forEach(function(o){if(o){scene.remove(o);o.geometry.dispose()}});
       var lines=t(narrow?"cityM":"cityD"),px=narrow?92:108,tr=trace(lines,"600 {px}px Alexandria,sans-serif",px,AR());if(!tr.isl.length){city.key="";heroEl0.classList.remove("city");return}
       var k=(narrow?15.5:29)/(tr.x1-tr.x0),cx=(tr.x0+tr.x1)/2,cy=(tr.y0+tr.y1)/2,cap=px*.7*k,X=function(p){return(p[0]-cx)*k},Y=function(p){return-(p[1]-cy)*k};
-      var r0=-1e9,r1=1e9;
-      tr.isl.forEach(function(I,n){
-        var h=cap*(.15+.2*rnd(n*7+3)),geo=new THREE.ExtrudeGeometry(shapeOf(I,X,Y),{depth:h,bevelEnabled:true,bevelThickness:cap*.02,bevelSize:cap*.014,bevelSegments:1,curveSegments:1});
-        geo.rotateX(-Math.PI/2);geo.translate(0,cap*.02,0);
-        var me=new THREE.Mesh(geo,[roofM,M.house]);me.castShadow=true;me.receiveShadow=true;me.userData.x=((I.x0+I.x1)/2-cx)*k;city.g.add(me);city.isl.push(me);
-        if(I.row===0)r0=Math.max(r0,(I.y1-cy)*k);if(I.row===1)r1=Math.min(r1,(I.y0-cy)*k)});
-      var hw=(tr.x1-tr.x0)/2*k,zN=(tr.y0-cy)*k-cap*.62,zS=(tr.y1-cy)*k,zM=lines.length>1?(r0+r1)/2:zS+cap*.6,sg=AR()?-1:1;
-      city.cap=cap;city.hw=hw;city.dN=-(zN-cap*.5);city.dS=zS+cap*.25;city.vs=cap*(narrow?.55:.5);
-      city.cz=JZ+8.5+cap*1.5-zN;city.g.position.set(XC,0,city.cz);
-      var W=function(x,z){return new V3(XC+x,.06,city.cz+z)};
-      /* the drive: in along the middle street, round the far end, back along the north street, out of the gate */
-      var ps=[W(-sg*(hw+cap*2.4),zM),W(-sg*hw*.5,zM),W(0,zM),W(sg*hw*.5,zM),W(sg*(hw+cap*.1),zM),W(sg*(hw+cap*.62),zM-cap*.25),W(sg*(hw+cap*.74),(zM+zN)/2),W(sg*(hw+cap*.55),zN+cap*.2),W(sg*(hw-cap*.1),zN),W(sg*hw*.5,zN),W(sg*cap*.75,zN),W(sg*cap*.16,zN-cap*.3),W(0,zN-cap*.95),W(0,zN-cap*1.5)];
+      var rows=lines.map(function(){return{t:1e9,b:-1e9}}),h=cap*.13;
+      tr.isl.forEach(function(I){
+        /* every letter is one block: ink on top, BOX IT blue down its sides. It casts no shadow, so nothing flickers under it */
+        var geo=new THREE.ExtrudeGeometry(shapeOf(I,X,Y),{depth:h,bevelEnabled:false,curveSegments:1});geo.rotateX(-Math.PI/2);
+        var me=new THREE.Mesh(geo,[roofM,wallM]);me.userData.x=((I.x0+I.x1)/2-cx)*k;me.userData.row=I.row;city.g.add(me);city.isl.push(me);
+        var rw=rows[I.row];rw.t=Math.min(rw.t,(I.y0-cy)*k);rw.b=Math.max(rw.b,(I.y1-cy)*k)});
+      var hw=(tr.x1-tr.x0)/2*k,zT=(tr.y0-cy)*k,zB=(tr.y1-cy)*k,zN=zT-cap*.62,zS=zB+cap*.5,S=AR()?1:-1,mids=[];
+      for(var r=0;r<rows.length-1;r++)mids.push((rows[r].b+rows[r+1].t)/2);
+      var south=ROUTE===2||ROUTE===3;
+      city.cap=cap;city.hw=hw;city.dN=-(zN-cap*.5);city.dS=zB+cap*(south?.95:.25);city.vs=cap*(narrow?.8:.5);
+      city.cz=JZ+(narrow?14:8.5)+cap*1.5-zN;/* further back on an upright screen, so the headline has left the picture by the time the fork fills it */
+      city.g.position.set(XC,0,city.cz);
+      var W=function(x,z){return new V3(XC+x,.06,city.cz+z)},gate=[0,zN-cap*1.5];
+      /* a drive along some of the streets, south to north, turning round at the end of each; the last one leads to the gate in the middle */
+      function turn(E,z0,z1){var d=z1-z0,bl=cap*.74+Math.abs(d)*.06;return[[E*(hw+cap*.1),z0],[E*(hw+bl*.84),z0+d*.13],[E*(hw+bl),z0+d*.5],[E*(hw+bl*.78),z0+d*.89],[E*(hw-cap*.1),z1]]}
+      function serp(st){var a=S,p=[[S*(hw+cap*2.4),st[0]]];
+        for(var j=0;j<st.length-1;j++){p.push([a*hw*.5,st[j]],[0,st[j]],[-a*hw*.5,st[j]]);p=p.concat(turn(-a,st[j],st[j+1]));a=-a}
+        p.push([a*hw*.5,zN],[a*cap*.75,zN],[a*cap*.16,zN-cap*.3],[0,zN-cap*.95],gate);return p}
+      var stz=ROUTE===1?[mids.length?mids[0]:zS,zN]:ROUTE===2?[zS,zN]:ROUTE===3?[zS].concat(mids.slice().reverse(),[zN]):[zN],way=ROUTE===5?[[0,zN-cap*1.45],gate]:serp(stz);
+      var ps=way.map(function(p){return W(p[0],p[1])});
       city.tr1=tube(ps,cap*.018,trailM,.5);scene.add(city.tr1);city.c1=city.tr1.userData.c;
-      city.tr2=tube([W(0,zN-cap*1.5),W(0,zN-cap*2.2),new V3(XC,.06,JZ+.5)],cap*.018,trailM,.5);scene.add(city.tr2);city.c2=city.tr2.userData.c;
-      /* each letter stands up as the van passes under it */
-      var L=city.c1.getLength(),leg=(ps[4].x-ps[0].x),ul=ps[0].distanceTo(ps[4])/L;
-      city.ul=ul;city.isl.forEach(function(me){me.userData.u=ul*c01((XC+me.userData.x-ps[0].x)/leg)});
+      city.tr2=tube([W(0,gate[1]),W(0,gate[1]-cap*.7),new V3(XC,.06,JZ+.85)],Math.max(.05,cap*.018),trailM,.5);scene.add(city.tr2);city.c2=city.tr2.userData.c;
+      /* each letter stands up as the van comes past it: on the first street for routes 1 and 2, on the street under its own line for route 3 */
+      var L=city.c1.getLength(),n=260,sm0=[],i;for(i=0;i<=n;i++)sm0.push(city.c1.getPointAt(i/n));
+      city.T=ROUTE===5?2.2:Math.max(2.4,Math.min(6,L/(cap*4.8)));
+      var uA=cap*2.4/L,uB=(cap*2.4+hw)/L;
+      function legU(zs,wx){var best=-1,bd=1e9;for(var j=0;j<=n;j++){var q=sm0[j];if(Math.abs(q.z-(city.cz+zs))<cap*.14){var d=Math.abs(q.x-wx);if(d<bd){bd=d;best=j}}}return best<0?0:best/n}
+      city.isl.forEach(function(me){var pr=(hw-S*me.userData.x)/(2*hw),wx=XC+me.userData.x;
+        if(ROUTE===5)me.userData.u=.04+.8*pr;
+        else if(ROUTE===4)me.userData.u=pr<=.5?uA+(uB-uA)*pr*2:uB+(.94-uB)*(pr-.5)*2;
+        else me.userData.u=legU(ROUTE===3?stz[rows.length-1-me.userData.row]:stz[0],wx)});
       city.ready=true;if(city.t0<0)city.t0=clk;fitCity();
       heroEl0.classList.add("city");
     }
@@ -852,26 +870,34 @@ function start3D(){
     /* build once the fonts are in; if they are slow, build with what is there and rebuild when they arrive */
     function cityFonts(){var tx=t("cityD").join("")+t("cityM").join(""),fb=setTimeout(function(){if(!city.ready){city.fb=true;buildAll()}},2600),go=function(){clearTimeout(fb);if(city.fb){city.fb=false;city.key="";endT.key=""}buildAll()};
       if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load("600 100px Alexandria",tx),document.fonts.load("500 100px Alexandria",tx),document.fonts.load("900 100px Inter","BOX IT Locker Point")]).then(go,go);else go()}
-    function buildAll(){var b0=performance.now();buildCity();buildLabels();buildEnd();N.built=Math.round(performance.now()-b0)}
+    function buildAll(){var b0=performance.now();buildCity();plates.forEach(function(p){p.userData.tx.userData.draw()});buildEnd();N.built=Math.round(performance.now()-b0)}
     hooks.push(cityFonts);addEventListener("resize",function(){if(city.ready){buildCity();fitCity()}});
+    /* preview only: choose the van's way through the headline. Never shown on boxiteg.com */
+    var pickEl=null;
+    if(!/(^|\.)boxiteg\.com$/.test(location.hostname)){
+      pickEl=document.createElement("div");pickEl.className="pick";pickEl.setAttribute("dir","ltr");
+      pickEl.innerHTML='<span></span>'+[1,2,3,4,5].map(function(n){return'<button type="button" data-r="'+n+'">'+n+'</button>'}).join("");document.body.appendChild(pickEl);
+      var pickSay=function(){pickEl.firstChild.textContent=AR()?"مسار العربية · للتجربة بس":"Van route · preview only";[].forEach.call(pickEl.querySelectorAll("button"),function(b){b.classList.toggle("on",+b.getAttribute("data-r")===ROUTE)})};
+      pickEl.addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;ROUTE=+b.getAttribute("data-r");pickSay();city.key="";buildCity();city.t0=clk;
+        try{history.replaceState(null,"",location.pathname+"?route="+ROUTE+location.hash)}catch(_){}});
+      pickSay();hooks.push(pickSay)}
 
-    /* ---------- the fork: one road in, two ways out ---------- */
+    /* ---------- the fork: one road in, two ways out, to two places that stand side by side ---------- */
     var fork=new THREE.Group();scene.add(fork);fork.visible=false;
-    var blueM=bm(BLUE),brA=tube([new V3(XC,.06,JZ+.5),new V3(XC-.1,.06,JZ-.8),new V3(2.35,.06,4.4),new V3(2.05,.06,2.6),new V3(1.7,.06,1.5),new V3(1.22,.06,1.02)],.06,blueM),
-        brB=tube([new V3(XC,.06,JZ+.5),new V3(XC+.1,.06,JZ-.8),new V3(3.35,.06,5.2),new V3(3.7,.06,4.1),new V3(4.2,.06,3.4),new V3(4.45,.06,3.05)],.06,trailM);
+    /* the shop gets the same round base as the locker, so the two read as a pair */
+    var disc2=new THREE.Mesh(disc.geometry,M.plinth);disc2.position.set(SX,.015,0);disc2.receiveShadow=true;fork.add(disc2);
+    var contact2=new THREE.Mesh(contact.geometry,contact.material);contact2.rotation.x=-Math.PI/2;contact2.position.set(SX,.034,0);fork.add(contact2);
+    function P2(p){return new V3(p[0],.06,p[1])}
+    var ARM=[[XC-.065,JZ+.5],[XC-.065,JZ+.05],[XC-.32,JZ-.75],[.62,2.35],[.14,1.8],[0,1.45]];
+    var blueM=bm(BLUE),brA=tube(ARM.map(P2),.06,blueM),brB=tube(ARM.map(function(p){return P2([2*XC-p[0],p[1]])}),.06,trailM);
     fork.add(brA);fork.add(brB);
     var fpA=parcelMesh(),fpB=parcelMesh();[fpA,fpB].forEach(function(p){p.scale.set(.3,.15,.28);p.visible=false});
-    var labels=[],lblM={b:sd(0x1E40AF,{roughness:.5}),o:sd(0xF97316,{roughness:.5}),p:sd(0x0B1437,{roughness:.5})};
-    function buildLabels(){
-      if(labels.length)return;
-      [["BOX IT Locker",-.75,2.5],["BOX IT Point",6.3,4.05]].forEach(function(L,li){
-        var tr=trace([L[0]],"900 {px}px Inter,Arial,sans-serif",96,false);if(!tr.isl.length)return;
-        var k=.34/(96*.727),cx=(tr.x0+tr.x1)/2,cy=(tr.y0+tr.y1)/2,x=tr.ctx,w0=x.measureText(L[0]).width,x0=tr.W/2-w0/2,a=x0+x.measureText("BOX ").width-4,b=x0+x.measureText("BOX IT").width+4;
-        var g=new THREE.Group();g.position.set(L[1],0,L[2]);fork.add(g);
-        tr.isl.sort(function(p,q){return p.x0-q.x0}).forEach(function(I,n){var mx=(I.x0+I.x1)/2,geo=new THREE.ExtrudeGeometry(shapeOf(I,function(p){return(p[0]-cx)*k},function(p){return-(p[1]-cy)*k}),{depth:.1,bevelEnabled:false,curveSegments:1});
-          geo.rotateX(-Math.PI/2);var me=new THREE.Mesh(geo,mx<a?lblM.b:mx<b?lblM.o:lblM.p);me.castShadow=true;me.userData.n=n;g.add(me)});
-        labels.push(g)});
-    }
+    /* the two names, on two matching plates above the two places */
+    function plate(word){var tx=canvasTex(1024,256,function(x,w,h){x.clearRect(0,0,w,h);x.fillStyle="#fff";x.beginPath();x.roundRect(8,8,w-16,h-16,(h-16)/2);x.fill();x.lineWidth=6;x.strokeStyle="#D3DAEC";x.stroke();
+        x.font="900 112px Inter,Arial,sans-serif";x.textBaseline="middle";x.textAlign="left";x.direction="ltr";if("letterSpacing"in x)x.letterSpacing="-4px";
+        var a="BOX ",b="IT ",tw=x.measureText(a+b+word).width,x0=(w-tw)/2+2,y=h/2+8;x.fillStyle="#1E40AF";x.fillText(a,x0,y);x.fillStyle="#F97316";x.fillText(b,x0+x.measureText(a).width,y);x.fillStyle="#0B1437";x.fillText(word,x0+x.measureText(a+b).width,y);if("letterSpacing"in x)x.letterSpacing="0px"}),
+      m=new THREE.Mesh(new THREE.PlaneGeometry(2.6,.65),bm(0xffffff,{map:tx,transparent:true,depthWrite:false}));m.renderOrder=5;m.rotation.x=-.2;m.userData.tx=tx;m.visible=false;fork.add(m);return m}
+    var plates=[plate("Locker"),plate("Point")],PY=3.02;
     /* the locker starts as a plain white model and takes its colours when the first parcel reaches it */
     var clayM=[M.door,M.body,M.roof,M.plinth,M.orange].map(function(m){return{m:m,c:m.color.clone(),me:m.metalness,ro:m.roughness,cc:m.clearcoat}}),clayW=new THREE.Color(0xF3F5FA),clayLast=1;
     function clay(c){if(c===clayLast)return;clayLast=c;clayM.forEach(function(o){o.m.color.copy(clayW).lerp(o.c,c);o.m.metalness=o.me*c;o.m.roughness=lerp(.85,o.ro,c);o.m.clearcoat=o.cc*c});M_screen.emissiveIntensity=1.15*c;M_screen.color.setScalar(.9*(1-c))}
@@ -879,11 +905,12 @@ function start3D(){
     /* ---------- BOX IT Point: a shop, built around the origin so its pickup box sits exactly where the locker's orange door is ---------- */
     var shop=new THREE.Group(),shopIn=new THREE.Group(),nbr=new THREE.Group(),SW=4.6,SH=2.7,ZF=-4,ZB=1.6,DX=1.75;
     scene.add(shop);shop.add(shopIn);shop.add(nbr);shop.visible=false;nbr.visible=false;
-    var AWN=0xD2500F,awnM=pm({color:AWN,metalness:.05,roughness:.6,emissive:AWN,emissiveIntensity:0}),paneM=bm(0xFFC48A,{transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}),glM=bm(0x9DB4FF,{transparent:true,opacity:.1,depthWrite:false,side:THREE.DoubleSide});
+    var AWN=0xD2500F,awnM=pm({color:AWN,metalness:.05,roughness:.6,emissive:AWN,emissiveIntensity:0}),roofInk=pm({color:0x0D1658,metalness:.5,roughness:.4,clearcoat:.4}),paneM=bm(0xFFC48A,{transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}),glM=bm(0x9DB4FF,{transparent:true,opacity:.1,depthWrite:false,side:THREE.DoubleSide});
     var TYPES=4,typeTex=[],shopType=0;
+    /* the kinds of shop on the sign: supermarket, mini market, bookshop, phone shop */
     function icon(x,i,cx,cy,s){x.save();x.translate(cx,cy);x.scale(s,s);x.lineWidth=7;x.lineCap=x.lineJoin="round";x.strokeStyle=x.fillStyle="#0B1437";x.beginPath();
-      if(i===0){x.roundRect(-13,-40,26,80,6);x.roundRect(-40,-13,80,26,6);x.fill()}
-      else if(i===1){x.moveTo(-44,-30);x.lineTo(-30,-30);x.lineTo(-18,18);x.lineTo(30,18);x.lineTo(40,-14);x.lineTo(-26,-14);x.stroke();x.beginPath();x.arc(-12,36,7,0,7);x.arc(24,36,7,0,7);x.fill()}
+      if(i===0){x.moveTo(-44,-30);x.lineTo(-30,-30);x.lineTo(-18,18);x.lineTo(30,18);x.lineTo(40,-14);x.lineTo(-26,-14);x.stroke();x.beginPath();x.arc(-12,36,7,0,7);x.arc(24,36,7,0,7);x.fill()}
+      else if(i===1){x.moveTo(-40,-6);x.lineTo(40,-6);x.lineTo(29,36);x.lineTo(-29,36);x.closePath();x.stroke();x.beginPath();x.moveTo(-22,-6);x.quadraticCurveTo(0,-54,22,-6);x.stroke();x.beginPath();x.moveTo(-13,8);x.lineTo(-10,24);x.moveTo(0,8);x.lineTo(0,24);x.moveTo(13,8);x.lineTo(10,24);x.stroke()}
       else if(i===2){x.moveTo(0,-26);x.quadraticCurveTo(-22,-40,-44,-30);x.lineTo(-44,30);x.quadraticCurveTo(-22,20,0,34);x.quadraticCurveTo(22,20,44,30);x.lineTo(44,-30);x.quadraticCurveTo(22,-40,0,-26);x.lineTo(0,34);x.stroke()}
       else{x.roundRect(-24,-42,48,84,10);x.stroke();x.beginPath();x.arc(0,28,4,0,7);x.fill()}
       x.restore()}
@@ -896,7 +923,7 @@ function start3D(){
     (function(){
       var G=shop,mid=(ZB+ZF)/2,dep=ZB-ZF,gw=SW/2+DX-.55-.04;
       bx(SW,.03,dep,M.house,0,.015,mid,G);bx(SW,SH,.1,M.house,0,SH/2,ZB,G);bx(.1,SH,dep,M.house,-SW/2,SH/2,mid,G);bx(.1,SH,dep,M.house,SW/2,SH/2,mid,G);
-      bx(SW+.3,.1,dep+.5,M.house,0,SH+.05,mid-.1,G);bx(SW,.55,.12,M.house,0,SH-.275,ZF,G);
+      bx(SW+.3,.1,dep+.5,M.house,0,SH+.05,mid-.1,G);bx(SW+.38,.07,dep+.58,roofInk,0,SH+.135,mid-.1,G);bx(SW,.55,.12,M.house,0,SH-.275,ZF,G);
       /* front: glass, then the door gap on the +x side */
       [-SW/2+.04,DX-.55,SW/2-.04].forEach(function(px){bx(.08,2.15,.1,M.body,px,1.075,ZF,G)});
       var gl=new THREE.Mesh(new THREE.PlaneGeometry(gw,2.1),glM);gl.position.set(-SW/2+.04+gw/2,1.08,ZF);G.add(gl);
@@ -905,7 +932,7 @@ function start3D(){
       var aw=bx(SW+.36,.07,1.05,awnM,0,2.02,ZF-.46,G);aw.rotation.x=-.36;
       shop.userData.sign=board(2.5,.55,ptTex,G,0,SH-.28,ZF-.075);
       /* the shop's own sign stands on the roof and changes; the BOX IT Point sign under it never does */
-      var rs=new THREE.Group();rs.position.set(0,SH+.1,ZF+.25);G.add(rs);bx(2.9,.66,.06,M.house,0,.4,0,rs);[-1.2,1.2].forEach(function(px){bx(.05,.12,.05,M.body,px,.04,0,rs)});
+      var rs=new THREE.Group();rs.position.set(0,SH+.17,ZF+.25);G.add(rs);bx(2.9,.66,.06,M.house,0,.4,0,rs);[-1.2,1.2].forEach(function(px){bx(.05,.12,.05,M.body,px,.04,0,rs)});
       shop.userData.roofSign=rs;shop.userData.type=board(2.8,.6,typeTex[0],rs,0,.4,-.034);
       /* inside: shelves with waiting parcels, the counter, and the pickup box on it */
       var I=shopIn;[1.2,1.72,2.24].forEach(function(y){bx(3.4,.04,.34,M.house,-.1,y,ZB-.24,I)});
@@ -931,21 +958,13 @@ function start3D(){
     function shopLang(){typeTex.forEach(function(tx){tx.userData.draw()})}
     hooks.push(shopLang);
 
-    /* ---------- the van pulls the next part across the screen like a curtain ---------- */
+    /* ---------- the soft cut between two places: the picture dips to the colour of the sky and comes back ---------- */
     scene.add(cam);
-    var cur=new THREE.Group(),curT=new THREE.Mesh(new THREE.PlaneGeometry(1,1),bm(BLUE)),curB=new THREE.Mesh(new THREE.PlaneGeometry(1,1),bm(OR)),vanC=mkVan(cur);
-    [curT,curB].forEach(function(m){m.material.depthFunc=THREE.AlwaysDepth;m.renderOrder=998;m.frustumCulled=false;cur.add(m)});
-    vanC.traverse(function(o){o.renderOrder=999;o.frustumCulled=false;o.castShadow=false});cam.add(cur);cur.visible=false;
+    var cur=new THREE.Group(),veilM=bm(0xffffff,{transparent:true,opacity:0,depthWrite:false}),veilP=new THREE.Mesh(new THREE.PlaneGeometry(1,1),veilM);
+    veilM.depthFunc=THREE.AlwaysDepth;veilP.renderOrder=998;veilP.frustumCulled=false;cur.add(veilP);cam.add(cur);cur.visible=false;
     var cv=new V3;
     function edge(nx,ny,d){cv.set(nx,ny,.5).applyMatrix4(cam.projectionMatrixInverse);var k=-d/cv.z;return[cv.x*k,cv.y*k]}
-    function curtain(u,top,bot,nv){
-      if(u<=0||u>=1){cur.visible=false;return}cur.visible=true;vanC.visible=!nv;
-      var D=1.2,a=edge(-1,-1,D),b=edge(1,1,D),xl=a[0],xr=b[0],yb=a[1],yt=b[1],W=xr-xl,H=yt-yb,sg=AR()?-1:1,sw=W*1.5,vl=H*.3;
-      /* the sheet's leading edge runs from one side of the screen to far beyond the other; the van drives just ahead of it */
-      var lead=sg>0?lerp(xl-vl*.2,xr+sw+vl*.2,u):lerp(xr+vl*.2,xl-sw-vl*.2,u),mx=lead-sg*sw/2;
-      curT.material.color.setHex(top);curB.material.color.setHex(bot);
-      curT.scale.set(sw,H*.55,1);curT.position.set(mx,yb+H*.75,-D);curB.scale.set(sw,H*.55,1);curB.position.set(mx,yb+H*.25,-D);
-      vanC.scale.setScalar(vl);vanC.position.set(lead+sg*vl*.56,yb+H*.1,-D+vl*.3);vanC.rotation.y=sg*Math.PI/2;vanC.rotation.x=0}
+    function veil(a){if(a<=.002){cur.visible=false;return}cur.visible=true;var D=1.2,p=edge(-1,-1,D),q=edge(1,1,D);veilM.color.copy(bg);veilM.opacity=Math.min(1,a);veilP.scale.set((q[0]-p[0])*1.1,(q[1]-p[1])*1.1,1);veilP.position.set((p[0]+q[0])/2,(p[1]+q[1])/2,-D)}
     var copies=[].slice.call(document.querySelectorAll("[data-ch]")).map(function(c){return c.querySelector(".copy")});
     function fadeCopy(i,o){var c=copies[i];if(!c)return;o=o>=.999?"":String(Math.round(o*100)/100);if(c.style.opacity!==o)c.style.opacity=o}
 
@@ -1057,16 +1076,25 @@ function start3D(){
     addEventListener("resize",function(){if(endT.ready){endT.key="";buildEnd()}});
 
     /* ---------- per frame ---------- */
-    var railEl=$("rail"),keyC=new V3,tm=0,rigOn=true,rigS=1,tintLast=1,qL=pose(),qT=pose(),qU=pose(),tc=0,raceB=0,ops=copies.map(function(){return 1}),H=shop.userData.hatch,raceOn=false;
+    var keyC=new V3,tm=0,rigOn=true,rigS=1,tintLast=1,qL=pose(),qT=pose(),qU=pose(),qH=pose(),tc=0,raceB=0,ops=copies.map(function(){return 1}),H=shop.userData.hatch,raceOn=false,INK=new THREE.Color(0x0D1658),VJ=1.6,RS=shop.userData.roofSign;
     scene.add(key.target);
     function rig(on,sc){if(on!==rigOn){rigOn=on;locker.visible=disc.visible=contact.visible=on}sc=sc==null?1:sc;if(sc!==rigS){rigS=sc;locker.scale.setScalar(Math.max(.001,sc));disc.scale.setScalar(Math.max(.001,sc));contact.scale.setScalar(Math.max(.001,sc))}}
     function lightAt(x,z){keyC.set(x,0,z);key.position.add(keyC);key.target.position.copy(keyC);key.target.updateMatrixWorld()}
-    function shopTint(c){if(c===tintLast)return;tintLast=c;awnM.color.setRGB(1,1,1).lerp(tmpC.setHex(AWN),c);shop.userData.sign.material.opacity=c;shop.userData.type.material.opacity=c}
+    function shopTint(c){if(c===tintLast)return;tintLast=c;awnM.color.setRGB(1,1,1).lerp(tmpC.setHex(AWN),c);roofInk.color.setRGB(1,1,1).lerp(INK,c);shop.userData.sign.material.opacity=c;shop.userData.type.material.opacity=c}
     function setType(i){if(i!==shopType){shopType=i;shop.userData.type.material.map=typeTex[i];shop.userData.type.material.needsUpdate=true}}
     function hatch(a,out,vis){H.a=a;H.piv.rotation.y=-a;H.pk.position.z=.06-.42*out;H.pk.visible=vis!==false}
+    /* the fork from the front: the two places side by side, and the road coming up between them */
+    function forkPose(q){return orbit(small?[0,.34,20,XC,2.3,1.2,0]:[0,.3,15.7,XC,1.15,1.2,.2],q,.6)}
+    /* the soft cut from the street to the road between the locker and the shop: the old place stays until the picture has dipped, then the new one is there */
+    var WP={b:13.5,side:-1,u:1,dir:1,T:.7};
+    N.gate=function(g,dt){
+      var sd2=g>=WP.b?1:0;if(WP.side<0)WP.side=sd2;
+      if(WP.u>=1&&sd2!==WP.side){if(reduce||Math.abs(g-WP.b)>.7)WP.side=sd2;else{WP.u=0;WP.dir=sd2?1:-1}}
+      if(WP.u<1){WP.u=Math.min(1,WP.u+dt/WP.T);if(WP.u>=.5)WP.side=WP.dir>0?1:0;return WP.side?Math.max(g,WP.b+.0005):Math.min(g,WP.b-.0005)}
+      return g};
     /* doors the new chapters open, on top of what the locker part already does */
     N.doors=function(tg,g){
-      if(g<1.5)tg.O=Math.max(tg.O,1.5*sm(.66,.8,g)*(1-sm(.9,1,g))+.5*sm(.9,1,g));
+      if(g<1.5)tg.O=Math.max(tg.O,1.5*sm(.66,.8,g)*(1-sm(.9,1,g)));
       else if(g>11&&g<11.5)tg.O=Math.max(tg.O,1.78*sm(11.02,11.2,g));
       else if(g>=11.5&&g<13.5){if(PT.flip)tg.O=1.75*(PT.demo>1.15?1:0)}
       else if(g>=13.5&&g<14.6)tg.O=1.7*sm(2.5,3.1,bothT)*(1-sm(4.4,5,bothT));
@@ -1077,35 +1105,47 @@ function start3D(){
       if(K2.code.length===6)N.code=K2.code;
       N.scr=null;for(i=0;i<ops.length;i++)ops[i]=1;tm+=adt;
       var rOn=true,rSc=1,sLight=0,pane=0;
+      /* where the locker part's own camera stands on this frame: its opening shot, while the story is still before it */
+      qH.p.copy(cam.position);qH.l.copy(look);qH.fov=cam.fov;qH.ox=0;qH.oy=small?.04:0;
 
       /* --- the opening and the fork --- */
       city.g.visible=inN1&&city.ready;fork.visible=inN1;vanA.visible=inN1&&city.ready;
       if(city.tr1)city.tr1.visible=city.tr2.visible=false;
-      shop.visible=false;both.visible=false;cards.visible=false;endG.visible=false;
+      shop.visible=false;both.visible=false;cards.visible=false;endG.visible=false;RS.scale.setScalar(1);
       if(inN1){
         ring.visible=false;
-        var it=reduce||g>.06?1:c01((clk-city.t0)/4.4),ul=city.ul||.5,u1=it<.6?ul*(1-Math.pow(1-it/.6,1.5)):ul+(1-ul)*sm(.6,1,it),u2=sm(.1,.6,g);
+        /* the drive through the headline runs once, at one even pace; past the fork the van backs out the way it came */
+        var it=reduce||g>.06?1:c01((clk-city.t0)/city.T),u1=lerp(it,sm(0,1,it),.55),bk=sm(1.28,1.46,g),u2=sm(.1,.6,g)*(1-bk),far=g<.14;
         if(city.ready){
           draw(city.tr1,u1);draw(city.tr2,u2);
-          if(u2>0)ride(vanA,city.c2,u2,city.vs);else ride(vanA,city.c1,u1,city.vs);
+          if(u2>0)ride(vanA,city.c2,u2,lerp(city.vs,VJ,sm(0,.85,u2)));else ride(vanA,city.c1,u1,city.vs);
+          if(bk>=1)vanA.visible=false;
           for(i=0;i<city.isl.length;i++){var me=city.isl[i],r=back(lin(me.userData.u-.015,me.userData.u+.09,u1));me.scale.y=Math.max(.001,r);me.visible=r>.002}
         }
         /* the parcels leave the van: one to the locker, one to the shop */
-        var pa=sm(.6,.86,g),pb=sm(.62,.9,g);draw(brA,pa);draw(brB,pb);
+        var pa=sm(.6,.86,g),pb=sm(.62,.9,g);draw(brA,pa*(1-sm(1.18,1.32,g)));draw(brB,pb*(1-sm(1.16,1.3,g)));
         var A=brA.userData.c.getPointAt(Math.min(pa,.999)),B=brB.userData.c.getPointAt(Math.min(pb,.999)),inA=sm(.9,1,pa),inB=sm(.9,1,pb);
         fpA.visible=pa>0&&pa<1;fpA.position.set(lerp(A.x,O.x,inA),lerp(.16,O.y,inA)+Math.sin(inA*Math.PI)*.3,lerp(A.z,FRONT-.1,inA));fpA.rotation.y=-pa*1.2;
-        fpB.visible=pb>0&&pb<1;fpB.position.set(B.x,.16+Math.sin(pb*Math.PI)*.12,lerp(B.z,2.3,inB));fpB.rotation.y=pb*1.4;
+        fpB.visible=pb>0&&pb<1;fpB.position.set(lerp(B.x,SX-.3,inB),.16+Math.sin(pb*Math.PI)*.12,lerp(B.z,.9,inB));fpB.rotation.y=pb*1.4;
+        parcelO.visible=pa>=1;
         clay(sm(.8,.93,g));shopTint(sm(.84,.96,g));
-        shop.visible=true;shopIn.visible=true;nbr.visible=false;shopAt(5.5,.2,Math.PI,.6);setType(0);shop.userData.roofSign.rotation.x=0;shop.userData.cust.visible=false;hatch(0,0);
-        for(i=0;i<labels.length;i++){labels[i].position.set(i?(small?5.6:6.3):(small?-.35:-.75),0,i?4.05:2.5);labels[i].scale.setScalar(small?.86:1);
-          labels[i].children.forEach(function(me){var q=back(lin(.84+i*.02+me.userData.n*.004,.9+i*.02+me.userData.n*.004,g));me.position.y=(1-q)*1.6;me.scale.setScalar(Math.max(.001,q));me.visible=q>.002})}
-        if(g<.14){rOn=false;shop.visible=false}
-        /* camera: over the headline, then forward to the fork */
+        /* the shop stands on its own base beside the locker; when the story turns to the locker, shop and base shrink away together */
+        var dk=Math.max(.001,1-sm(1.2,1.42,g));
+        shop.visible=!far&&dk>.002;shopIn.visible=false;nbr.visible=false;shopAt(SX,-.324*dk,Math.PI);shop.position.y=.031;shop.scale.set(.5*dk,.5*dk,.27*dk);setType(0);RS.rotation.x=0;RS.scale.setScalar(1.45);shop.userData.cust.visible=false;hatch(0,0);
+        disc2.visible=contact2.visible=!far&&dk>.002;disc2.scale.set(dk,1,dk);contact2.scale.setScalar(dk);
+        if(far)rOn=false;
+        /* the two names come down on to their plates, first the locker's, then the shop's */
+        for(i=0;i<2;i++){var pl=plates[i],pq=back(lin(.86+i*.03,.94+i*.03,g))*(1-sm(1.16+(1-i)*.03,1.26+(1-i)*.03,g));pl.visible=!far&&pq>.002;pl.scale.setScalar(Math.max(.001,pq)*(small?1.12:1));pl.position.set(i?SX:0,PY+(1-pq)*.45,.1)}
+        /* camera: over the headline, forward to the fork, and then on to the locker without a cut */
         if(city.ready)cityPose(qA);else orbit([0,.86,46,XC,0,JZ+22,0],qA);
-        orbit(small?[-.06,.72,28.5,2.6,.3,3.1,0]:[-.06,.64,27.5,2.8,.3,2.9,.2],qB,.6);
-        mix(qA,qB,sm(.04,.96,g),qOut);setCam(qOut);ops[0]=1-sm(.02,.2,g);ops[1]=sm(.55,.85,g);
-        var lf=sm(.1,.9,g);lightAt(XC*(1-lf)+2.8*lf,(city.ready?city.cz:30)*(1-lf)+3*lf);
+        forkPose(qB);mix(qA,qB,sm(.04,.96,g),qOut);mix(qOut,qH,sm(1.2,1.88,g),qOut);setCam(qOut);
+        ops[0]=1-sm(.02,.2,g);ops[1]=small||tall?sm(.8,.96,g):sm(.55,.85,g);
+        var lf=sm(.1,.9,g),lo=1-sm(1.2,1.46,g);lightAt(XC*lo,((city.ready?city.cz:30)*(1-lf)+1.5*lf)*lo);
+        /* here the locker faces the front; it turns to where the visitor left it only as the story reaches it */
+        var tw=sm(1.3,1.5,g);locker.rotation.y*=tw;contact.rotation.z*=tw;locker.updateMatrixWorld();
       }else{clay(1);shopTint(1);key.target.position.set(0,0,0);key.target.updateMatrixWorld();fpA.visible=fpB.visible=false}
+      /* --- from the fork the camera moves on to the locker, and its headline ring comes back --- */
+      if(g>=1.5&&g<1.9){forkPose(qB);mix(qB,qH,sm(1.2,1.88,g),qOut);setCam(qOut);rm.opacity*=sm(1.62,1.9,g);ring.visible=rm.opacity>.01}
 
       /* --- into the locker's open door, and out inside a shop --- */
       if(fly){
@@ -1133,8 +1173,8 @@ function start3D(){
         /* the street: people pass, the shop changes, and every parcel collected lights the front a little more */
         var live=g>12.6;
         if(live)PT.ct+=adt;else PT.ct=0;
-        var cyc=Math.floor(PT.ct/2.4),fr=PT.ct/2.4-cyc,rs=shop.userData.roofSign,co=nbr.userData.coll;
-        setType(((fr>.1?cyc:cyc-1)%TYPES+TYPES)%TYPES);rs.rotation.x=fr<.1?fr/.1*Math.PI/2:fr<.2?-(1-(fr-.1)/.1)*Math.PI/2:0;
+        var cyc=Math.floor(PT.ct/2.4),fr=PT.ct/2.4-cyc,sp=PT.ct/2.4+.55,sc2=Math.floor(sp),sf=sp-sc2,co=nbr.userData.coll;
+        setType(((sf>.1?sc2:sc2-1)%TYPES+TYPES)%TYPES);RS.rotation.x=sf<.1?sf/.1*Math.PI/2:sf<.2?-(1-(sf-.1)/.1)*Math.PI/2:0;
         PT.glow=reduce?.6:Math.min(1,(cyc+sm(.25,.6,fr))*.18);
         for(i=0;i<walkers.length;i++){var w=walkers[i],x=((w.userData.ph+tm*w.userData.sp)%34+34)%34-17;w.position.set(x,Math.abs(Math.sin(tm*9+i))*.035,w.userData.z);w.rotation.y=w.userData.sp>0?Math.PI/2:-Math.PI/2}
         for(i=0;i<streaks.length;i++){var k=streaks[i];k.position.x=((k.userData.ph+tm*k.userData.sp)%60+60)%60-30}
@@ -1145,7 +1185,7 @@ function start3D(){
       /* --- both at once --- */
       if(inBoth){
         var kb=1-sm(14.36,14.6,g);
-        shop.visible=kb>.002;shopIn.visible=true;nbr.visible=false;shopAt(5.5,-4.6,Math.PI);shop.scale.y=Math.max(.001,kb);setType(1);shop.userData.roofSign.rotation.x=0;shop.userData.cust.visible=false;
+        shop.visible=kb>.002;shopIn.visible=true;nbr.visible=false;shopAt(5.5,-4.6,Math.PI);shop.scale.y=Math.max(.001,kb);setType(0);RS.rotation.x=0;shop.userData.cust.visible=false;
         both.visible=true;bothRd.opacity=bothWarm.opacity=kb;for(i=0;i<bothDash.length;i++)bothDash[i].visible=kb>.6;
         if(reduce)bothT=4.75;else if(Math.abs(g-14)<.7)bothT=(bothT+adt)%10;
         walk(pwA,WA,bothT);walk(pwB,WB,bothT);
@@ -1168,15 +1208,19 @@ function start3D(){
       }else if(raceOn){raceOn=false;race.va.visible=race.vb.visible=race.rb.visible=false;race.shops.forEach(function(S){S.g.visible=false})}
       /* --- the cards --- */
       if(inCards){
-        tc+=adt;var ph=tc%7.2,fl=reduce?0:sm(4.2,4.8,ph)*(1-sm(6.4,7,ph)),kc=back(lin(15.64,15.98,g)),sh=sm(15.7,16,g);
+        tc+=adt;var ph=tc%7.2,fl=reduce?0:sm(4.2,4.8,ph)*(1-sm(6.4,7,ph)),kc=back(lin(15.64,15.98,g))*(1-sm(16.2,16.44,g)),sh=sm(15.7,16,g);
         cards.visible=kc>.002;cards.position.set(0,0,6.4);var cx0=small?.62:.95;
         cards.children.forEach(function(c,n){var sg=n?1:-1;c.position.set(lerp(-sg*cx0,sg*lerp(cx0,.3*cx0,fl),sh),1.32+Math.sin(clk*1.1+n*1.7)*.03*(reduce?0:1),Math.sin(sh*Math.PI)*.5*sg+n*.07*fl);c.rotation.y=-sg*.12*(1-fl)+fl*Math.PI;c.rotation.z=sg*.025*(1-fl);c.scale.setScalar(Math.max(.001,kc*(small?.72:1.1)))});
         rSc=1-sm(15.55,15.85,g);
       }
+      /* after the cards the locker stands up again for the part about partners */
+      if(g>=16.5&&g<16.9)rSc=Math.max(.001,back(lin(16.5,16.8,g)));
       /* --- camera for the three chapters above --- */
-      if(g>=13.5&&g<16.5){
+      if(g>=13.5&&g<16.9){
         orbit(small?[0,.52,27,RX+.9-PAN.x*3,.95,.2,0]:[0,.36,22.5,RX+.55-PAN.x*4,.95,-.6,.2],qA,.5);orbit([.5,.95,38,0,0,-2,.14],qB);orbit([0,.07,8.6,0,1.3,6.4,.2],qC,.5);
-        if(g<15)mix(qA,qB,sm(14.08,14.92,g),qOut);else mix(qB,qC,sm(15.08,15.92,g),qOut);setCam(qOut);
+        if(g<15)mix(qA,qB,sm(14.08,14.92,g),qOut);else mix(qB,qC,sm(15.08,15.92,g),qOut);
+        if(g>16.2){orbit(K[10],qT);mix(qOut,qT,sm(16.22,16.88,g),qOut)}
+        setCam(qOut);
       }
       /* --- the last shot --- */
       if(inEnd&&endT.ready){
@@ -1187,19 +1231,16 @@ function start3D(){
         var ga=edge(-1,1,60),gb=edge(1,1,60),gc=edge(0,-1,60),gh=(ga[1]-gc[1])*.5,gw=gb[0]-ga[0];
         glowZ.visible=true;glowZ.material.opacity=.85*sm(.35,1,q);glowZ.scale.set(gw*1.5,-gh,1);glowZ.position.set((ga[0]+gb[0])/2+(AR()?-1:1)*gw*.2,ga[1]-gh/2,-60);
       }else glowZ.visible=false;
-      var nf=c01((.9-bg.r)/.85);vanM.emissiveIntensity=.5*nf;awnM.emissiveIntensity=.45*nf;
+      var nf=c01((.9-bg.r)/.85);vanM.emissiveIntensity=.08+.3*nf;awnM.emissiveIntensity=.45*nf;
       rig(rOn,rSc);shop.userData.light.intensity=sLight;paneM.opacity=pane;
 
-      /* --- curtains, and the copy that fades under them --- */
-      var cu=0,ct=BLUE,cb=BLUE,ci=-1,nv=false;
-      if(Math.abs(g-1.5)<.34){cu=lin(1.18,1.82,g);ci=1}
-      else if(Math.abs(g-13.5)<.34){cu=lin(13.18,13.82,g);ci=13;ct=cb=OR}
-      else if(Math.abs(g-16.5)<.34){cu=lin(16.18,16.82,g);ci=16;cb=OR}
-      else if(inShop&&PT.ft<1){cu=.08+PT.ft*.84;nv=true;ct=cb=PT.to?BLUE:OR}
-      curtain(cu,ct,cb,nv);
-      if(ci>=0){ops[ci]=1-sm(.1,.36,cu);ops[ci+1]=sm(.64,.9,cu)}
+      /* --- the soft cuts, and the copy that fades round the three joins --- */
+      veil(WP.u<1?sm(0,.45,WP.u)*(1-sm(.55,1,WP.u)):inShop&&PT.ft<1?sm(0,.42,PT.ft)*(1-sm(.58,1,PT.ft)):0);
+      [[1.5,1],[13.5,13],[16.5,16]].forEach(function(J){var d=g-J[0];if(d>-.34&&d<.9)ops[J[1]]=Math.min(ops[J[1]],1-sm(-.256,-.09,d));if(d>-.9&&d<.34)ops[J[1]+1]=Math.min(ops[J[1]+1],sm(.09,.256,d))});
+      if(g<2)ops[2]=Math.min(ops[2],sm(1.91,1.995,g));
       for(i=0;i<copies.length;i++)fadeCopy(i,ops[i]);
-      rail(g);if(small){var ro=String(Math.round(sm(.3,.7,g)*100)/100);if(railEl.style.opacity!==ro)railEl.style.opacity=ro}else if(railEl.style.opacity)railEl.style.opacity="";
+      rail(g);
+      if(pickEl){var po=String(Math.round((1-sm(.1,.28,g))*100)/100);if(pickEl.style.opacity!==po){pickEl.style.opacity=po;pickEl.style.pointerEvents=+po>.5?"auto":"none"}}
     };
     cityFonts();
     window.__boxit_gl=function(){return{calls:R.info.render.calls,tris:R.info.render.triangles,built:N.built}};
@@ -1211,7 +1252,7 @@ function start3D(){
     var dt=Math.min(.1,(now-last)/1000);last=now;clk+=dt;var adt=reduce?0:dt;
     sNow=reduce||Math.abs(sTarget-sNow)>2.5?sTarget:sNow+(sTarget-sNow)*(1-Math.exp(-dt*5.5));
     P.x+=(P.tx-P.x)*(1-Math.exp(-dt*3));P.y+=(P.ty-P.y)*(1-Math.exp(-dt*3));
-    var g=sNow,s=LS(g);if(!NW.t0&&g>=1.5){NW.t0=1;t0=now}
+    var g=NW.gate(sNow,dt),s=LS(g);
     var el=now-t0,intro=INTRO?E(Math.min(1,el/INTRO)):1;
 
     /* camera */
