@@ -191,7 +191,7 @@ footer .reg{flex:1 0 100%;display:flex;flex-wrap:wrap;align-items:center;gap:4px
 
 <div class="regbar"><span class="regbar-n" data-i="regName"></span><span><span data-i="regLbl"></span> <bdi class="reg-d" dir="ltr">321358</bdi></span></div>
 <header class="nav">
-  <a class="brand" href="#" aria-label="BOX IT"><span class="lockup"><svg class="mark" viewBox="43 27 60 70" aria-hidden="true"><rect class="m1" x="44" y="28" width="58" height="32" rx="10"/><circle class="m2" cx="88" cy="44" r="5"/><rect x="44" y="64" width="58" height="32" rx="10" fill="#F97316"/><circle cx="88" cy="80" r="5" fill="#fff"/></svg><span class="word"><span class="bi"><span class="b">BOX</span> <span class="o">IT</span></span><span class="tag">PARCEL LOCKERS · EGYPT</span></span></span></a>
+  <a class="brand" href="#" aria-label="BOX IT"><span class="lockup"><svg class="mark" viewBox="43 27 60 70" aria-hidden="true"><rect class="m1" x="44" y="28" width="58" height="32" rx="10"/><circle class="m2" cx="88" cy="44" r="5"/><rect x="44" y="64" width="58" height="32" rx="10" fill="#F97316"/><circle cx="88" cy="80" r="5" fill="#fff"/></svg><span class="word"><span class="bi"><span class="b">BOX</span> <span class="o">IT</span></span><span class="tag">PARCEL NETWORK · EGYPT</span></span></span></a>
   <nav class="links">
     <a class="hide-sm" href="carriers.html" data-i="navCarriers"></a>
     <a class="hide-sm" href="business.html" data-i="navBiz"></a>
@@ -502,7 +502,7 @@ function start3D(){
     function rr2(x,y,w,h,r,c){bx2.fillStyle=c;bx2.beginPath();bx2.roundRect(x,y,w,h,r);bx2.fill()}
     function drawBack(){bx2.clearRect(0,0,1024,400);bx2.save();bx2.translate(70,92);rr2(0,0,200,108,34,"#fff");rr2(0,122,200,108,34,"#F97316");bx2.fillStyle="#0B1450";bx2.beginPath();bx2.arc(150,54,17,0,7);bx2.fill();bx2.fillStyle="#fff";bx2.beginPath();bx2.arc(150,176,17,0,7);bx2.fill();bx2.restore();
       bx2.textBaseline="alphabetic";bx2.textAlign="left";bx2.direction="ltr";bx2.font="900 176px Inter,Arial,sans-serif";bx2.fillStyle="#fff";bx2.fillText("BOX",318,252);var bw=bx2.measureText("BOX ").width;bx2.fillStyle="#F97316";bx2.fillText("IT",318+bw,252);
-      bx2.font="500 34px Inter,Arial,sans-serif";bx2.fillStyle="rgba(255,255,255,.62)";if("letterSpacing"in bx2)bx2.letterSpacing="9px";bx2.fillText("PARCEL LOCKERS · EGYPT",322,318);if("letterSpacing"in bx2)bx2.letterSpacing="0px";bT.needsUpdate=true}
+      bx2.font="500 34px Inter,Arial,sans-serif";bx2.fillStyle="rgba(255,255,255,.62)";if("letterSpacing"in bx2)bx2.letterSpacing="9px";bx2.fillText("PARCEL NETWORK · EGYPT",322,318);if("letterSpacing"in bx2)bx2.letterSpacing="0px";bT.needsUpdate=true}
     drawBack();if(document.fonts&&document.fonts.load)document.fonts.load("900 100px Inter").then(drawBack);
     var dec=new THREE.Mesh(new THREE.PlaneGeometry(1.18,.46),new THREE.MeshBasicMaterial({map:bT,transparent:true,toneMapped:false,color:0xE4E8F4,depthWrite:false}));dec.rotation.y=Math.PI;dec.position.set(0,1.62,BZ-.002);G.add(dec);
     function bb(w,h,d,x,y,z,m){var b=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);b.position.set(x,y,z);b.castShadow=true;b.receiveShadow=true;G.add(b);return b}
