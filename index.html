@@ -870,7 +870,9 @@ function start3D(){
     /* build once the fonts are in; if they are slow, build with what is there and rebuild when they arrive */
     function cityFonts(){var tx=t("cityD").join("")+t("cityM").join(""),fb=setTimeout(function(){if(!city.ready){city.fb=true;buildAll()}},2600),go=function(){clearTimeout(fb);if(city.fb){city.fb=false;city.key="";endT.key=""}buildAll()};
       if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load("600 100px Alexandria",tx),document.fonts.load("500 100px Alexandria",tx),document.fonts.load("900 100px Inter","BOX IT Locker Point")]).then(go,go);else go()}
-    function buildAll(){var b0=performance.now();buildCity();plates.forEach(function(p){p.userData.tx.userData.draw()});buildEnd();N.built=Math.round(performance.now()-b0)}
+    function buildAll(){var b0=performance.now();buildCity();plates.forEach(function(p){p.userData.tx.userData.draw()});buildEnd();
+      if(!N.warm){N.warm=1;try{R.compile(scene,cam);typeTex.concat(nbTex,cardTex,[ptTex],plates.map(function(p){return p.userData.tx})).forEach(function(tx){R.initTexture(tx)})}catch(_){}}
+      N.built=Math.round(performance.now()-b0)}
     hooks.push(cityFonts);addEventListener("resize",function(){if(city.ready){buildCity();fitCity()}});
     /* preview only: choose the van's way through the headline. Never shown on boxiteg.com */
     var pickEl=null;
@@ -952,7 +954,7 @@ function start3D(){
       shop.userData.hatch={piv:piv,a:0,pk:hpk};
       var ca=mkPawn(0xED7436,I);ca.position.set(.02,0,.9);ca.rotation.y=Math.PI;ca.scale.setScalar(1.32);shop.userData.cashier=ca;
       var cu=mkPawn(0x4C6BFF,I);cu.position.set(.74,0,-.7);shop.userData.cust=cu;
-      var lt=new THREE.PointLight(0xFFD9B0,0,11,1.5);lt.position.set(0,2.25,-1.8);G.add(lt);shop.userData.light=lt;
+      var lt=new THREE.PointLight(0xFFD9B0,0,11,1.5);scene.add(lt);shop.userData.light=lt;shop.userData.lp=new V3(0,2.25,-1.8);
     })();
     function shopAt(x,z,ry,sc){shop.position.set(x,0,z);shop.rotation.y=ry;shop.scale.setScalar(sc||1)}
     function shopLang(){typeTex.forEach(function(tx){tx.userData.draw()})}
@@ -1232,7 +1234,7 @@ function start3D(){
         glowZ.visible=true;glowZ.material.opacity=.85*sm(.35,1,q);glowZ.scale.set(gw*1.5,-gh,1);glowZ.position.set((ga[0]+gb[0])/2+(AR()?-1:1)*gw*.2,ga[1]-gh/2,-60);
       }else glowZ.visible=false;
       var nf=c01((.9-bg.r)/.85);vanM.emissiveIntensity=.08+.3*nf;awnM.emissiveIntensity=.45*nf;
-      rig(rOn,rSc);shop.userData.light.intensity=sLight;paneM.opacity=pane;
+      rig(rOn,rSc);shop.userData.light.intensity=sLight;if(sLight>0){shop.updateMatrixWorld();shop.userData.light.position.copy(shop.userData.lp).applyMatrix4(shop.matrixWorld)}paneM.opacity=pane;
 
       /* --- the soft cuts, and the copy that fades round the three joins --- */
       veil(WP.u<1?sm(0,.45,WP.u)*(1-sm(.55,1,WP.u)):inShop&&PT.ft<1?sm(0,.42,PT.ft)*(1-sm(.58,1,PT.ft)):0);
