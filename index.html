@@ -461,7 +461,7 @@ function LS(g){return g<2?0:g<=11?g-2:g<16.5?9:g<17?10:g<=19?g-7:12}
    GM turns the page's chapter number into the number the story code was written for */
 function GM(d){return d<=7?d:d<7.5?7+(d-7)*.5:d<=8?9.3+(d-7.5)*1.4:d<=8.45?10+(d-8)/.45:d<=8.72?11+(d-8.45)/.54:d<9?11.5+(d-8.72)/.56:d+3}
 /* roads: a flat band along a smooth curve, and the dashes down its middle. Both are ordered along the way, so they can be drawn up to any point */
-function roadGeo(curve,w,n,off,y){var pos=new Float32Array((n+1)*6),idx=[],p=new THREE.Vector3(),t=new THREE.Vector3(),wf=typeof w==="function";off=off||0;y=y==null?.006:y;
+function roadGeo(curve,w,n,off,y){/* y only matters to lights and shadows: roads are painted on the floor, see nw1 */var pos=new Float32Array((n+1)*6),idx=[],p=new THREE.Vector3(),t=new THREE.Vector3(),wf=typeof w==="function";off=off||0;y=y==null?.006:y;
   for(var i=0;i<=n;i++){var u=i/n,h=(wf?w(u):w)/2;curve.getPointAt(u,p);curve.getTangentAt(u,t);var l=Math.hypot(t.x,t.z)||1,nx=t.z/l,nz=-t.x/l;
     pos[i*6]=p.x+nx*(off+h);pos[i*6+1]=y;pos[i*6+2]=p.z+nz*(off+h);pos[i*6+3]=p.x+nx*(off-h);pos[i*6+4]=y;pos[i*6+5]=p.z+nz*(off-h);if(i<n){var a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}}
   var g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));g.setIndex(idx);return g}
@@ -471,6 +471,8 @@ function dashGeo(curve,len,gap,w,off,y){var L=curve.getLength(),pos=[],idx=[],p=
   var g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);return g}
 /* how much of a road to draw when the van is at q along it: always a little ahead of the van, so the van drives on a road instead of drawing a line */
 function LD(q,l){return q<=0?0:Math.min(1,q+l*sm(0,l*2,q))}
+/* the road of the locker part's round fades by colour, not by see-through: 1 is full colour, 0 is the floor's colour */
+var rFade=1;
 
 /* hover on partner rows opens that door only */
 var hoverDoor=null;
@@ -726,13 +728,19 @@ function start3D(){
     function rnd(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
     function tube(pts,r,m,ten){var c=new THREE.CatmullRomCurve3(pts,false,"catmullrom",ten==null?.35:ten),g=new THREE.TubeGeometry(c,Math.max(40,Math.round(c.getLength()*7)),r,6,false),me=new THREE.Mesh(g,m);me.userData.c=c;return me}
     function draw(me,q){me.geometry.setDrawRange(0,Math.floor(me.geometry.index.count*c01(q)/3)*3);me.visible=q>.001}
-    /* a road for the van: a band of one colour with white dashes down the middle. It lies under the shadow sheet, so the van's shadow falls on it */
-    shadow.position.y=.016;shm.depthWrite=false;
-    var dashM=new THREE.MeshBasicMaterial({color:0xFFFFFF,toneMapped:false,polygonOffset:true,polygonOffsetFactor:0,polygonOffsetUnits:-2});
-    function roadMat(c){return new THREE.MeshBasicMaterial({color:c,toneMapped:false,polygonOffset:true,polygonOffsetFactor:0,polygonOffsetUnits:-1})}
-    function road(curve,w,m,par,dash){var g=new THREE.Group(),L=curve.getLength(),b=new THREE.Mesh(roadGeo(curve,w,Math.max(24,Math.round(L*5))),m);b.frustumCulled=false;g.add(b);g.userData={c:curve,b:b};
-      if(dash!==false){var wd=typeof w==="function"?w(.5):w,d=new THREE.Mesh(dashGeo(curve,wd*.5,wd*.55,wd*.09),dashM);d.frustumCulled=false;g.add(d);g.userData.d=d}
+    /* a road for the van: a band of one colour with white dashes down the middle.
+       Roads are painted straight on to the floor: drawn right after it and before everything else, without asking the depth buffer.
+       So a road can never flicker against the floor, however far away the camera stands, and everything drawn later covers it as it should.
+       The shadow sheet lies above them, so the van's shadow falls on the road. Order: floor -10, roads -9, a road that lies over another -8.8, and each road's dashes just after it */
+    floor.renderOrder=-10;shadow.position.y=.016;shm.depthWrite=false;
+    function flat(m){m.depthTest=false;m.depthWrite=false;m.transparent=false;return m}
+    var dashM=flat(new THREE.MeshBasicMaterial({color:0xFFFFFF,toneMapped:false})),WHITE=new THREE.Color(0xFFFFFF),ORC=new THREE.Color(OR);
+    function roadMat(c){return flat(new THREE.MeshBasicMaterial({color:c,toneMapped:false}))}
+    function road(curve,w,m,par,dash,ord){var g=new THREE.Group(),L=curve.getLength(),b=new THREE.Mesh(roadGeo(curve,w,Math.max(24,Math.round(L*5))),m);ord=ord||-9;b.frustumCulled=false;b.renderOrder=ord;g.add(b);g.userData={c:curve,b:b};
+      if(dash!==false){var wd=typeof w==="function"?w(.5):w,d=new THREE.Mesh(dashGeo(curve,wd*.5,wd*.55,wd*.09),dashM);d.frustumCulled=false;d.renderOrder=ord+.05;g.add(d);g.userData.d=d}
       if(par)par.add(g);return g}
+    /* the locker part's own two roads join the same layer; the orange one fades by colour (see rFade), so it needs no see-through */
+    flat(rMat);route.renderOrder=-9;flat(route2.material);route2.renderOrder=-9;
     function drawRoad(r,q){draw(r.userData.b,q);if(r.userData.d)draw(r.userData.d,q);r.visible=q>.001}
     function killRoad(r){if(!r)return;if(r.parent)r.parent.remove(r);r.userData.b.geometry.dispose();if(r.userData.d)r.userData.d.geometry.dispose()}
     function canvasTex(w,h,fn){var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d"),tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=8;tx.userData={c:c,x:x,draw:function(){fn(x,w,h);tx.needsUpdate=true}};tx.userData.draw();return tx}
@@ -911,7 +919,7 @@ function start3D(){
     function P2(p){return new V3(p[0],.06,p[1])}
     /* at the fork the road parts into two of equal width that start side by side: blue to the locker, orange to the shop */
     var ARM=[[XC-.208,JZ+.92],[XC-.208,JZ+.5],[XC-.208,JZ+.12],[XC-.44,JZ-.62],[.74,2.44],[.17,1.86],[0,1.28]];
-    var blueM=roadMat(BLUE),brA=road(new THREE.CatmullRomCurve3(ARM.map(P2),false,"catmullrom",.5),.416,blueM,fork),brB=road(new THREE.CatmullRomCurve3(ARM.map(function(p){return P2([2*XC-p[0],p[1]])}),false,"catmullrom",.5),.416,trailM,fork);
+    var blueM=roadMat(BLUE),brA=road(new THREE.CatmullRomCurve3(ARM.map(P2),false,"catmullrom",.5),.416,blueM,fork,true,-8.8),brB=road(new THREE.CatmullRomCurve3(ARM.map(function(p){return P2([2*XC-p[0],p[1]])}),false,"catmullrom",.5),.416,trailM,fork,true,-8.8);
     var fpA=parcelMesh(),fpB=parcelMesh();[fpA,fpB].forEach(function(p){p.scale.set(.3,.15,.28);p.visible=false});
     /* the two names, on two matching plates above the two places */
     function plate(word){var tx=canvasTex(1024,256,function(x,w,h){x.clearRect(0,0,w,h);x.fillStyle="#fff";x.beginPath();x.roundRect(8,8,w-16,h-16,(h-16)/2);x.fill();x.lineWidth=6;x.strokeStyle="#D3DAEC";x.stroke();
@@ -1044,9 +1052,9 @@ function start3D(){
     var race={};
     (function(){
       var pts=[[0,15],[2.2,10.4],[4.4,6.6],[5.1,4.72],[3.5,3.4],[1.7,1.75],[.3,1.5],[-1.7,1.55],[-3.4,-.5],[-5.1,-2.2],[-3.45,-3.6],[-3.3,-5.2],[-1,-5.5],[1.7,-5.7]].map(function(p){return new V3(p[0],.06,p[1])});
-      race.rb=road(new THREE.CatmullRomCurve3(pts,false,"catmullrom",.5),.5,roadMat(0x6E88FF),town);race.cb=race.rb.userData.c;
+      race.rb=road(new THREE.CatmullRomCurve3(pts,false,"catmullrom",.5),.5,roadMat(0x6E88FF),town,true,-8.8);race.cb=race.rb.userData.c;
       /* the round of the locker part: the van drives it instead of the orange ball, and the road has its dashes */
-      race.vl=mkVan(town);race.vl.visible=false;race.dm=new THREE.MeshBasicMaterial({color:0xFFFFFF,toneMapped:false,transparent:true});route.renderOrder=-1;race.d1=new THREE.Mesh(dashGeo(path,.25,.28,.045),race.dm);race.d1.renderOrder=-1;race.d2=new THREE.Mesh(dashGeo(line2,.25,.28,.045),dashM);[race.d1,race.d2].forEach(function(m){m.frustumCulled=false;m.visible=false;town.add(m)});
+      race.vl=mkVan(town);race.vl.visible=false;race.dm=flat(new THREE.MeshBasicMaterial({color:0xFFFFFF,toneMapped:false}));race.d1=new THREE.Mesh(dashGeo(path,.25,.28,.045),race.dm);race.d1.renderOrder=-8.95;race.d2=new THREE.Mesh(dashGeo(line2,.25,.28,.045),dashM);race.d2.renderOrder=-8.95;[race.d1,race.d2].forEach(function(m){m.frustumCulled=false;m.visible=false;town.add(m)});
       race.va=mkVan(town);race.vb=mkVan(town);race.va.visible=race.vb.visible=race.rb.visible=false;
       function uOf(p){var best=0,bd=1e9;for(var i=0;i<=300;i++){var q=race.cb.getPointAt(i/300),d=q.distanceToSquared(p);if(d<bd){bd=d;best=i/300}}return best}
       race.uL=uOf(pts[6]);
@@ -1181,7 +1189,7 @@ function start3D(){
       /* --- the locker part's own round among the houses: the van drives it, on a road with dashes --- */
       if(s>.15&&s<2.95&&g>=2&&g<12){var lr=E(sm(.15,.75,s))*(1-sm(2.25,2.9,s)),lp=sm(.55,1.55,s),l2=sm(1.6,2.05,s),von=lr>.3&&lp>0;
         van.visible=false;race.vl.visible=von;if(von)ride(race.vl,s<1.6?path:line2,Math.min(s<1.6?lp:l2,.999),1.05);
-        race.dm.opacity=rMat.opacity;draw(race.d1,rMat.opacity>.01?LD(lp,.014):0);draw(race.d2,LD(l2,.09))}
+        draw(race.d1,rFade>.01?LD(lp,.014):0);draw(race.d2,LD(l2,.09))}
       else{race.vl.visible=false;race.d2.visible=false;if(!inRace)race.d1.visible=false}
 
       /* --- from collecting the order straight to the day passing: one camera move, while the parcel goes back in and the door shuts --- */
@@ -1245,8 +1253,8 @@ function start3D(){
         var rise=E(sm(14.5,14.95,g))*(1-sm(15.5,15.9,g)),pr=lin(14.72,15.5,g)*.74,idx=pr*29.999;raceB=lin(14.72,14.98,g);raceOn=true;
         town.visible=rise>.001;
         houses.forEach(function(h,n){h.g.scale.set(1,Math.max(.001,rise),1);h.m.color.set(n===19||n===13||n===8||(NOANS.indexOf(n)>=0&&hu[n]<pr)?0xED7436:0x2946DD)});
-        rGeo.setDrawRange(0,Math.floor(rGeo.index.count*LD(pr,.014)/3)*3);rMat.opacity=rise;route.visible=pr>0&&rise>.05;route2.visible=false;van.visible=false;
-        drawRoad(race.rb,LD(raceB,.05));race.rb.visible=raceB>0&&rise>.05;race.dm.opacity=rise;draw(race.d1,LD(pr,.014));race.d1.visible=pr>0&&rise>.05;
+        rGeo.setDrawRange(0,Math.floor(rGeo.index.count*LD(pr,.014)/3)*3);rFade=rise;route.visible=pr>0&&rise>.05;route2.visible=false;van.visible=false;
+        drawRoad(race.rb,LD(raceB,.05));race.rb.visible=raceB>0&&rise>.05;draw(race.d1,LD(pr,.014));race.d1.visible=pr>0&&rise>.05;
         ride(race.va,path,pr,1.05);ride(race.vb,race.cb,raceB,1.05);race.va.visible=race.vb.visible=rise>.4;
         race.shops.forEach(function(S){var q=back(lin(S.u-.02,S.u+.05,raceB));S.g.visible=q>.01;S.g.scale.setScalar(Math.max(.001,q))});
       }else if(raceOn){raceOn=false;race.va.visible=race.vb.visible=race.rb.visible=false;race.shops.forEach(function(S){S.g.visible=false})}
@@ -1257,6 +1265,8 @@ function start3D(){
         cards.children.forEach(function(c,n){var sg=n?1:-1;c.position.set(lerp(-sg*cx0,sg*lerp(cx0,.3*cx0,fl),sh),1.32+Math.sin(clk*1.1+n*1.7)*.03*(reduce?0:1),Math.sin(sh*Math.PI)*.5*sg+n*.07*fl);c.rotation.y=-sg*.12*(1-fl)+fl*Math.PI;c.rotation.z=sg*.025*(1-fl);c.scale.setScalar(Math.max(.001,kc*(small?.72:1.1)))});
         rSc=1-sm(15.55,15.85,g);
       }
+      /* the long round's road and its dashes take the floor's colour as they fade */
+      if(town.visible){rMat.color.copy(bg).lerp(ORC,rFade);race.dm.color.copy(bg).lerp(WHITE,rFade)}
       /* after the cards the locker stands up again for the part about partners */
       if(g>=16.5&&g<16.9)rSc=Math.max(.001,back(lin(16.5,16.8,g)));
       /* --- camera for the three chapters above --- */
@@ -1360,7 +1370,7 @@ function start3D(){
     /* town */
     var tv=s>.15&&s<2.95;town.visible=tv;
     if(tv){var rise=E(sm(.15,.75,s))*(1-sm(2.25,2.9,s)),prog=sm(.55,1.55,s),idx=prog*29.999;
-      rGeo.setDrawRange(0,Math.floor(rGeo.index.count*LD(prog,.014)/3)*3);rMat.opacity=1-sm(1.55,1.85,s);route.visible=rMat.opacity>.01&&prog>0;
+      rGeo.setDrawRange(0,Math.floor(rGeo.index.count*LD(prog,.014)/3)*3);rFade=1-sm(1.55,1.85,s);route.visible=rFade>.01&&prog>0;
       var p2=sm(1.6,2.05,s);r2Geo.setDrawRange(0,Math.floor(r2Geo.index.count*LD(p2,.09)/3)*3);route2.visible=p2>0;
       houses.forEach(function(h,n){h.g.scale.set(1,Math.max(.001,rise),1);h.m.color.set(NOANS.indexOf(n)>=0&&hu[n]<prog&&s<1.7?0xED7436:0x2946DD)});
       var VP=s<1.6?path.getPointAt(Math.min(prog,.999)):line2.getPointAt(Math.min(p2,.999));van.position.copy(VP);van.position.y=.2;van.visible=rise>.3&&prog>0}
