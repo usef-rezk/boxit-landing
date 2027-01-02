@@ -201,24 +201,14 @@ body.night .wm{color:#fff}
 .ch.end{min-height:125vh}
 .no3d .ch.end{display:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-/* the trip: a thin road along the bottom of the screen; the van of the tracking page drives it as the page scrolls, past its two stops */
-.trip{position:fixed;z-index:4;left:0;right:0;bottom:0;height:34px;pointer-events:none}
-.trip::before{content:"";position:absolute;left:0;right:0;bottom:8px;height:2px;background:var(--line);transition:background .5s}
-.trip i{position:absolute;inset-inline-start:0;bottom:8px;height:2px;width:0;background:var(--orange)}
-.trip-van{position:absolute;inset-inline-start:0;bottom:0;width:40px;height:18px;will-change:transform}
-.trip-van svg{display:block;width:100%;height:100%;overflow:visible}
-html[dir="rtl"] .trip-van svg{transform:scaleX(-1)}
-.trip-stop{position:absolute;bottom:16px;font:800 10.5px/1 "Inter",sans-serif;color:var(--soft);text-decoration:none;pointer-events:auto;transition:color .5s}
-.trip-stop::after{content:"";position:absolute;bottom:-10px;inset-inline-start:0;width:6px;height:6px;border-radius:50%;background:#2946DD}
-.trip-stop.tp::after{background:var(--orange)}
-.trip-stop.tl{inset-inline-start:10%}.trip-stop.tp{inset-inline-start:60%}
+/* the character, the game and the keypad of the locker part are not shown on this page */
+#meet,#game,#try{display:none!important}
 /* preview only: the chooser for the van's way through the headline */
 .pick{position:fixed;z-index:6;left:50%;bottom:118px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px 8px 6px 14px;border-radius:999px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 6px 24px rgba(11,20,55,.14);font:500 12px/1 "Alexandria",sans-serif;color:#0B1437;transition:opacity .25s;white-space:nowrap}
 .pick span{margin-right:4px;opacity:.78}
 .pick button{all:unset;cursor:pointer;width:26px;height:26px;border-radius:50%;text-align:center;font:800 12px/26px "Inter",sans-serif;background:#E9EDF7;color:#0B1437}
 .pick button.on{background:#2946DD;color:#fff}
 @media (max-width:760px){
-  .trip{display:none}
   .pick{bottom:auto;top:calc(150px + env(safe-area-inset-top,0px));padding:5px 6px 5px 11px;font-size:11px}
   .ch.n{min-height:135vh}
   .hero .h1{font-size:clamp(34px,10vw,46px)}html[lang="en"] .hero .h1{font-size:clamp(30px,8.6vw,40px)}
@@ -251,11 +241,6 @@ html[dir="rtl"] .trip-van svg{transform:scaleX(-1)}
   <nav class="mnav" aria-label="Partners"><a href="carriers.html" data-i="navCarriers"></a><a href="business.html" data-i="navBiz"></a><a href="residential.html" data-i="navRes"></a><a href="points.html" data-i="navPt"></a></nav>
 </header>
 <script>(function(){var n=document.querySelector("header.nav"),f=function(){n.style.setProperty("--sy",Math.min(40,Math.max(0,window.scrollY))+"px")};addEventListener("scroll",f,{passive:true});f()})()</script>
-
-<div class="trip" id="trip" aria-hidden="true"><i id="tripFill"></i>
-  <a class="trip-stop tl" href="#locker" tabindex="-1">Locker</a><a class="trip-stop tp" href="#point" tabindex="-1">Point</a>
-  <span class="trip-van" id="tripVan"><svg viewBox="0 0 270 120"><g transform="translate(270 0) rotate(90)"><rect x="16" y="14" width="96" height="250" rx="20" fill="#070C26" opacity=".18" transform="translate(5 7)"/><path d="M14,52 L2,48 L2,60 L14,60 Z" fill="#1A2147"/><path d="M106,52 L118,48 L118,60 L106,60 Z" fill="#1A2147"/><path d="M14,40 Q14,8 60,6 Q106,8 106,40 L106,250 Q106,262 94,262 L26,262 Q14,262 14,250 Z" fill="#fff" stroke="#AEB6C8" stroke-width="2"/><path d="M22,44 Q24,26 60,24 Q96,26 98,44 L94,66 Q60,60 26,66 Z" fill="#1A2147"/><g stroke="#E1E5EE" stroke-width="3"><line x1="22" y1="110" x2="98" y2="110"/><line x1="22" y1="150" x2="98" y2="150"/><line x1="22" y1="190" x2="98" y2="190"/><line x1="22" y1="230" x2="98" y2="230"/></g><rect x="40" y="96" width="40" height="150" rx="6" fill="#2A47DB"/><rect x="40" y="200" width="40" height="46" rx="6" fill="#EF7536"/><rect x="24" y="7" width="14" height="5" rx="2" fill="#FFE9A8"/><rect x="82" y="7" width="14" height="5" rx="2" fill="#FFE9A8"/><rect x="24" y="256" width="14" height="5" rx="2" fill="#E5484D"/><rect x="82" y="256" width="14" height="5" rx="2" fill="#E5484D"/></g></svg></span>
-</div>
 
 <main>
   <section class="ch hero top" id="top" data-ch><div class="wrap"><div class="copy">
@@ -299,11 +284,11 @@ html[dir="rtl"] .trip-van svg{transform:scaleX(-1)}
     <span class="step" data-i="n3" aria-hidden="true"></span><h2 data-i="s3h"></h2><p class="lede" data-i="s3"></p><p class="note" data-i="s3pt"></p>
   </div></div></section>
 
-  <section class="ch tap" id="meet" data-ch><div class="wrap"><div class="copy glass">
+  <section class="ch tap" id="meet" hidden><div class="wrap"><div class="copy glass">
     <h2 data-i="chH"></h2><p class="lede" data-i="ch"></p>
   </div></div></section>
 
-  <section class="ch" id="game" data-ch><div class="wrap"><div class="copy glass">
+  <section class="ch" id="game" hidden><div class="wrap"><div class="copy glass">
     <h2 data-i="gameH"></h2><p class="lede" data-i="game"></p>
     <span class="big" id="gTime"></span>
     <div class="seg" id="gSizes">
@@ -322,7 +307,7 @@ html[dir="rtl"] .trip-van svg{transform:scaleX(-1)}
     <p class="note" data-i="timeNote"></p>
   </div></div></section>
 
-  <section class="ch" id="try" data-ch><div class="wrap"><div class="copy glass">
+  <section class="ch" id="try" hidden><div class="wrap"><div class="copy glass">
     <h2 data-i="tryH"></h2><p class="lede" data-i="try"></p>
     <div class="keys" id="keys" role="group" data-al="kAria">
       <button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button>
@@ -465,16 +450,27 @@ $("lang").addEventListener("click",function(){var l=lang==="ar"?"en":"ar";try{lo
 var sTarget=0,sNow=0,centers=[],reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var chapters=[].slice.call(document.querySelectorAll("[data-ch]"));
 function measure(){var vh=innerHeight,max=document.documentElement.scrollHeight-vh;centers=chapters.map(function(c,i){var r=c.getBoundingClientRect(),top=r.top+scrollY;return Math.min(i===0?0:top+r.height/2-vh/2,max)});onScroll()}
-function onScroll(){var y=scrollY,s=0;for(var i=0;i<centers.length-1;i++){if(y>=centers[i])s=i+Math.min(1,(y-centers[i])/Math.max(1,centers[i+1]-centers[i]))}sTarget=s;rail(s)}
+function onScroll(){var y=scrollY,s=0;for(var i=0;i<centers.length-1;i++){if(y>=centers[i])s=i+Math.min(1,(y-centers[i])/Math.max(1,centers[i+1]-centers[i]))}sTarget=s}
 addEventListener("scroll",onScroll,{passive:true});
 function sm(a,b,x){var q=Math.min(1,Math.max(0,(x-a)/(b-a)));return q*q*(3-2*q)}
 function lerp(a,b,q){return a+(b-a)*q}
 var E=function(q){return 1-Math.pow(1-q,3)};
 /* the page now has chapters before, between and after the locker part; LS maps the page index to the locker part's own index */
 function LS(g){return g<2?0:g<=11?g-2:g<16.5?9:g<17?10:g<=19?g-7:12}
-/* the trip: the little van along the bottom of the screen follows the story, and leaves the footer clear at the end */
-function rail(g){var v=$("tripVan");if(!v)return;var p=Math.max(0,Math.min(1,g/20)),x=p*(innerWidth-40),r=document.documentElement.dir==="rtl",o=g>19.2?Math.max(0,1-(g-19.2)/.4):1;
-  v.style.transform="translateX("+(r?-x:x).toFixed(1)+"px)";$("tripFill").style.width=(x+20).toFixed(1)+"px";$("trip").style.opacity=o<1?o.toFixed(2):""}
+/* three chapters of the locker part (the character, the game, the keypad) are not on this page.
+   GM turns the page's chapter number into the number the story code was written for */
+function GM(d){return d<=7?d:d<7.5?7+(d-7)*.5:d<=8?9.3+(d-7.5)*1.4:d<=8.45?10+(d-8)/.45:d<=8.72?11+(d-8.45)/.54:d<9?11.5+(d-8.72)/.56:d+3}
+/* roads: a flat band along a smooth curve, and the dashes down its middle. Both are ordered along the way, so they can be drawn up to any point */
+function roadGeo(curve,w,n,off,y){var pos=new Float32Array((n+1)*6),idx=[],p=new THREE.Vector3(),t=new THREE.Vector3(),wf=typeof w==="function";off=off||0;y=y==null?.006:y;
+  for(var i=0;i<=n;i++){var u=i/n,h=(wf?w(u):w)/2;curve.getPointAt(u,p);curve.getTangentAt(u,t);var l=Math.hypot(t.x,t.z)||1,nx=t.z/l,nz=-t.x/l;
+    pos[i*6]=p.x+nx*(off+h);pos[i*6+1]=y;pos[i*6+2]=p.z+nz*(off+h);pos[i*6+3]=p.x+nx*(off-h);pos[i*6+4]=y;pos[i*6+5]=p.z+nz*(off-h);if(i<n){var a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}}
+  var g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.BufferAttribute(pos,3));g.setIndex(idx);return g}
+function dashGeo(curve,len,gap,w,off,y){var L=curve.getLength(),pos=[],idx=[],p=new THREE.Vector3(),t=new THREE.Vector3(),k=0;off=off||0;y=y==null?.011:y;
+  for(var s=gap/2;s+len<L;s+=len+gap){[s,s+len].forEach(function(d){curve.getPointAt(d/L,p);curve.getTangentAt(d/L,t);var l=Math.hypot(t.x,t.z)||1,nx=t.z/l,nz=-t.x/l;pos.push(p.x+nx*(off+w/2),y,p.z+nz*(off+w/2),p.x+nx*(off-w/2),y,p.z+nz*(off-w/2))});
+    var a=k*4;idx.push(a,a+1,a+2,a+1,a+3,a+2);k++}
+  var g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);return g}
+/* how much of a road to draw when the van is at q along it: always a little ahead of the van, so the van drives on a road instead of drawing a line */
+function LD(q,l){return q<=0?0:Math.min(1,q+l*sm(0,l*2,q))}
 
 /* hover on partner rows opens that door only */
 var hoverDoor=null;
@@ -500,7 +496,7 @@ gNext();
 var K2={code:"",open:0};
 function press(k){if(K2.open)return;if(k==="del")K2.code=K2.code.slice(0,-1);else if(k!=="ok"&&K2.code.length<6)K2.code+=k;if(K2.code.length===6){K2.open=.0001;say($("kMsg"),"kOpen")}}
 document.querySelectorAll("[data-k]").forEach(function(b){b.addEventListener("click",function(){press(b.getAttribute("data-k"))})});
-addEventListener("keydown",function(e){if(e.target&&e.target.tagName==="INPUT")return;if(Math.abs(LS(sNow)-9)>.5)return;if(/^\d$/.test(e.key))press(e.key);else if(e.key==="Backspace")press("del")});
+addEventListener("keydown",function(e){if(e.target&&e.target.tagName==="INPUT")return;return;if(/^\d$/.test(e.key))press(e.key);else if(e.key==="Backspace")press("del")});
 
 /* ---------- map request link ---------- */
 function mapLink(){var a=$("area").value.trim();$("mSend").href="mailto:hello@boxiteg.com?subject="+encodeURIComponent(t("mSubj"))+"&body="+encodeURIComponent(t("mBody")+a)}
@@ -638,10 +634,12 @@ function start3D(){
   var town=new THREE.Group();scene.add(town);town.visible=false;
   var hg=new THREE.BoxGeometry(1.5,1.1,1.5),dgH=new THREE.BoxGeometry(.34,.62,.03),houses=[],pts=[],NOANS=[1,4,6,9,12,14,17,19,22,24,26,29];
   [-10.5,-7,-3.5,3.4,6.9].forEach(function(z,ri){var row=[-8.5,-5.1,-1.7,1.7,5.1,8.5];if(ri%2)row.reverse();row.forEach(function(x){var h=new THREE.Group();h.position.set(x,0,z);var b=new THREE.Mesh(hg,M.house);b.position.y=.55;b.castShadow=true;b.receiveShadow=true;h.add(b);var dm=new THREE.MeshBasicMaterial({color:0x2946DD,toneMapped:false}),d=new THREE.Mesh(dgH,dm);d.position.set(0,.32,.76);h.add(d);town.add(h);houses.push({g:h,m:dm});pts.push(new THREE.Vector3(x,.06,z+1.25))})});
-  var path=new THREE.CatmullRomCurve3(pts,false,"catmullrom",.08);
-  var rGeo=new THREE.TubeGeometry(path,600,.05,6,false),rMat=new THREE.MeshBasicMaterial({color:0xED7436,toneMapped:false,transparent:true}),route=new THREE.Mesh(rGeo,rMat);town.add(route);
+  var rpts=[],hu=[];pts.forEach(function(p,n){rpts.push(p);var q=pts[n+1];if(q&&Math.abs(q.z-p.z)>1){var sg=p.x>0?1:-1,r=Math.abs(q.z-p.z)/2,cz=(p.z+q.z)/2,dir=q.z>p.z?1:-1;[-60,-30,0,30,60].forEach(function(a){var t=a*Math.PI/180;rpts.push(new THREE.Vector3(p.x+sg*(.55+r*Math.cos(t)),.06,cz+dir*r*Math.sin(t)))})}});
+  var path=new THREE.CatmullRomCurve3(rpts,false,"catmullrom",.5);path.arcLengthDivisions=900;
+  pts.forEach(function(p){var b=0,bd=1e9;for(var i=0;i<=600;i++){var d=path.getPointAt(i/600).distanceToSquared(p);if(d<bd){bd=d;b=i/600}}hu.push(b)});
+  var rGeo=roadGeo(path,.5,900),rMat=new THREE.MeshBasicMaterial({color:0xED7436,toneMapped:false,transparent:true}),route=new THREE.Mesh(rGeo,rMat);town.add(route);
   var line2=new THREE.CatmullRomCurve3([new THREE.Vector3(0,.06,15),new THREE.Vector3(0,.06,8),new THREE.Vector3(0,.06,1.45)],false,"catmullrom",.4);
-  var r2Geo=new THREE.TubeGeometry(line2,120,.06,6,false),route2=new THREE.Mesh(r2Geo,new THREE.MeshBasicMaterial({color:0x2946DD,toneMapped:false}));town.add(route2);
+  var r2Geo=roadGeo(line2,.5,60),route2=new THREE.Mesh(r2Geo,new THREE.MeshBasicMaterial({color:0x2946DD,toneMapped:false}));town.add(route2);
   var van=new THREE.Mesh(new THREE.SphereGeometry(.2,18,14),new THREE.MeshBasicMaterial({color:0xED7436,toneMapped:false}));town.add(van);
 
   /* the street for the parcel's journey */
@@ -728,6 +726,15 @@ function start3D(){
     function rnd(i){var x=Math.sin(i*127.1+311.7)*43758.5453;return x-Math.floor(x)}
     function tube(pts,r,m,ten){var c=new THREE.CatmullRomCurve3(pts,false,"catmullrom",ten==null?.35:ten),g=new THREE.TubeGeometry(c,Math.max(40,Math.round(c.getLength()*7)),r,6,false),me=new THREE.Mesh(g,m);me.userData.c=c;return me}
     function draw(me,q){me.geometry.setDrawRange(0,Math.floor(me.geometry.index.count*c01(q)/3)*3);me.visible=q>.001}
+    /* a road for the van: a band of one colour with white dashes down the middle. It lies under the shadow sheet, so the van's shadow falls on it */
+    shadow.position.y=.016;shm.depthWrite=false;
+    var dashM=new THREE.MeshBasicMaterial({color:0xFFFFFF,toneMapped:false,polygonOffset:true,polygonOffsetFactor:0,polygonOffsetUnits:-2});
+    function roadMat(c){return new THREE.MeshBasicMaterial({color:c,toneMapped:false,polygonOffset:true,polygonOffsetFactor:0,polygonOffsetUnits:-1})}
+    function road(curve,w,m,par,dash){var g=new THREE.Group(),L=curve.getLength(),b=new THREE.Mesh(roadGeo(curve,w,Math.max(24,Math.round(L*5))),m);b.frustumCulled=false;g.add(b);g.userData={c:curve,b:b};
+      if(dash!==false){var wd=typeof w==="function"?w(.5):w,d=new THREE.Mesh(dashGeo(curve,wd*.5,wd*.55,wd*.09),dashM);d.frustumCulled=false;g.add(d);g.userData.d=d}
+      if(par)par.add(g);return g}
+    function drawRoad(r,q){draw(r.userData.b,q);if(r.userData.d)draw(r.userData.d,q);r.visible=q>.001}
+    function killRoad(r){if(!r)return;if(r.parent)r.parent.remove(r);r.userData.b.geometry.dispose();if(r.userData.d)r.userData.d.geometry.dispose()}
     function canvasTex(w,h,fn){var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d"),tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;tx.anisotropy=8;tx.userData={c:c,x:x,draw:function(){fn(x,w,h);tx.needsUpdate=true}};tx.userData.draw();return tx}
 
     /* text to outlines: draw the words on a canvas, then walk the edge of every letter (marching squares) */
@@ -737,8 +744,8 @@ function start3D(){
         if(md>eps){keep[mi]=1;st.push([a,mi],[mi,b])}}
       return q.filter(function(_,i){return keep[i]})}
     function inside(p,poly){var c=false,x=p[0],y=p[1];for(var i=0,j=poly.length-1;i<poly.length;j=i++){var a=poly[i],b=poly[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c}
-    function trace(lines,font,px,rtl){
-      var pad=Math.ceil(px*.4),lh=Math.ceil(px*1.62),c=document.createElement("canvas"),x=c.getContext("2d"),w=0,i,j;
+    function trace(lines,font,px,rtl,lhf){
+      var pad=Math.ceil(px*.4),lh=Math.ceil(px*(lhf||1.62)),c=document.createElement("canvas"),x=c.getContext("2d"),w=0,i,j;
       x.font=font.replace("{px}",px);lines.forEach(function(l){w=Math.max(w,x.measureText(l).width)});
       var W=c.width=Math.ceil(w)+pad*2,H=c.height=lh*lines.length+pad*2;x=c.getContext("2d");
       x.font=font.replace("{px}",px);x.textAlign="center";x.textBaseline="alphabetic";x.direction=rtl?"rtl":"ltr";x.fillStyle="#000";
@@ -812,17 +819,18 @@ function start3D(){
       var pk=new THREE.Group();pk.add(new THREE.Mesh(new THREE.BoxGeometry(.27,.15,.2),M.box));pk.add(new THREE.Mesh(new THREE.BoxGeometry(.052,.152,.202),M.tape));pk.position.set(0,.72,.24);pk.visible=false;g.add(pk);g.userData.pk=pk;if(par)par.add(g);return g}
 
     /* ---------- the opening: the headline is a city, and the van drives through its streets ---------- */
-    var heroEl0=$("top"),city={g:new THREE.Group(),isl:[],key:"",t0:-1,ready:false,T:4.4},roofM=pm({color:0x0B1437,roughness:.55,metalness:.15}),wallM=sd(BLUE,{roughness:.5}),trailM=bm(OR);
+    var heroEl0=$("top"),city={g:new THREE.Group(),isl:[],key:"",t0:-1,ready:false,T:4.4},roofM=pm({color:0x0B1437,roughness:.55,metalness:.15}),wallM=sd(BLUE,{roughness:.5}),trailM=roadMat(OR);
     scene.add(city.g);city.g.visible=false;heroEl0.classList.add("city");
     var vanA=mkVan(scene);vanA.visible=false;
     /* the van's way through the headline. 1 round the first line, 2 round the whole headline, 3 every street, 4 straight in over the top, 5 parked.
        While this page is a preview, ?route=N or the small chooser picks one; the live site keeps one only. */
-    var ROUTE=(function(){var m=/[?&]route=(\d)/.exec(location.search),n=m?+m[1]:1;return n>=1&&n<=5?n:1})();
+    var ROUTE=(function(){var m=/[?&]route=(\d)/.exec(location.search),n=m?+m[1]:2;return n>=1&&n<=5?n:2})();
     function buildCity(){
       var narrow=innerWidth/innerHeight<.8,key=lang+(narrow?"n":"w")+ROUTE;if(key===city.key)return;city.key=key;
       while(city.isl.length){var old=city.isl.pop();city.g.remove(old);old.geometry.dispose()}
-      [city.tr1,city.tr2].forEach(function(o){if(o){scene.remove(o);o.geometry.dispose()}});
-      var lines=t(narrow?"cityM":"cityD"),px=narrow?92:108,tr=trace(lines,"600 {px}px Alexandria,sans-serif",px,AR());if(!tr.isl.length){city.key="";heroEl0.classList.remove("city");return}
+      [city.tr1,city.tr2].forEach(killRoad);
+      var lines=t(narrow?"cityM":"cityD"),px=narrow?92:108,/* a road between two lines needs a little more room between them */
+          tr=trace(lines,"600 {px}px Alexandria,sans-serif",px,AR(),ROUTE===1||ROUTE===3?1.84:1.62);if(!tr.isl.length){city.key="";heroEl0.classList.remove("city");return}
       var k=(narrow?15.5:29)/(tr.x1-tr.x0),cx=(tr.x0+tr.x1)/2,cy=(tr.y0+tr.y1)/2,cap=px*.7*k,X=function(p){return(p[0]-cx)*k},Y=function(p){return-(p[1]-cy)*k};
       var rows=lines.map(function(){return{t:1e9,b:-1e9}}),h=cap*.13;
       tr.isl.forEach(function(I){
@@ -830,22 +838,33 @@ function start3D(){
         var geo=new THREE.ExtrudeGeometry(shapeOf(I,X,Y),{depth:h,bevelEnabled:false,curveSegments:1});geo.rotateX(-Math.PI/2);
         var me=new THREE.Mesh(geo,[roofM,wallM]);me.userData.x=((I.x0+I.x1)/2-cx)*k;me.userData.row=I.row;city.g.add(me);city.isl.push(me);
         var rw=rows[I.row];rw.t=Math.min(rw.t,(I.y0-cy)*k);rw.b=Math.max(rw.b,(I.y1-cy)*k)});
-      var hw=(tr.x1-tr.x0)/2*k,zT=(tr.y0-cy)*k,zB=(tr.y1-cy)*k,zN=zT-cap*.62,zS=zB+cap*.5,S=AR()?1:-1,mids=[];
+      var hw=(tr.x1-tr.x0)/2*k,zT=(tr.y0-cy)*k,zB=(tr.y1-cy)*k,zN=zT-cap*.62,zS=zB+cap*(narrow?.78:.62),S=AR()?1:-1,mids=[];
       for(var r=0;r<rows.length-1;r++)mids.push((rows[r].b+rows[r+1].t)/2);
       var south=ROUTE===2||ROUTE===3;
-      city.cap=cap;city.hw=hw;city.dN=-(zN-cap*.5);city.dS=zB+cap*(south?.95:.25);city.vs=cap*(narrow?.8:.5);
+      city.cap=cap;city.hw=hw;city.dN=-(zN-cap*.5);city.dS=zB+cap*(south?(narrow?1.22:1.02):.25);city.vs=cap*(narrow?.7:.5);
       city.cz=JZ+(narrow?14:8.5)+cap*1.5-zN;/* further back on an upright screen, so the headline has left the picture by the time the fork fills it */
       city.g.position.set(XC,0,city.cz);
       var W=function(x,z){return new V3(XC+x,.06,city.cz+z)},gate=[0,zN-cap*1.5];
       /* a drive along some of the streets, south to north, turning round at the end of each; the last one leads to the gate in the middle */
-      function turn(E,z0,z1){var d=z1-z0,bl=cap*.74+Math.abs(d)*.06;return[[E*(hw+cap*.1),z0],[E*(hw+bl*.84),z0+d*.13],[E*(hw+bl),z0+d*.5],[E*(hw+bl*.78),z0+d*.89],[E*(hw-cap*.1),z1]]}
+      /* on an upright screen the turn stays close to the words, so the whole road is in the picture: two round corners and a straight run between them */
+      function turn(E,z0,z1){var d=z1-z0,bl=cap*.74+Math.abs(d)*.06;
+        if(narrow){var xv=hw+cap*.42,r=Math.min(cap*.66,Math.abs(d)/2),sg=d>0?1:-1,q=[],half=Math.abs(d)/2-r<cap*.05;
+          [0,30,60,90].forEach(function(a){var t=a*Math.PI/180;q.push([E*(xv-r+r*Math.sin(t)),z0+sg*(r-r*Math.cos(t))])});
+          (half?[60,30,0]:[90,60,30,0]).forEach(function(a){var t=a*Math.PI/180;q.push([E*(xv-r+r*Math.sin(t)),z1-sg*(r-r*Math.cos(t))])});
+          return q}
+        return[[E*(hw+cap*.1),z0],[E*(hw+bl*.84),z0+d*.13],[E*(hw+bl),z0+d*.5],[E*(hw+bl*.78),z0+d*.89],[E*(hw-cap*.1),z1]]}
       function serp(st){var a=S,p=[[S*(hw+cap*2.4),st[0]]];
         for(var j=0;j<st.length-1;j++){p.push([a*hw*.5,st[j]],[0,st[j]],[-a*hw*.5,st[j]]);p=p.concat(turn(-a,st[j],st[j+1]));a=-a}
-        p.push([a*hw*.5,zN],[a*cap*.75,zN],[a*cap*.16,zN-cap*.3],[0,zN-cap*.95],gate);return p}
+        p.push([a*hw*.5,zN],[a*cap*.75,zN],[a*cap*.16,zN-cap*.3],[0,zN-cap*.95],gate);
+        /* the tight corners need evenly spaced points, or the curve cuts them: fill the long straight runs */
+        if(narrow){var q=[p[0]];for(var i2=1;i2<p.length;i2++){var a0=p[i2-1],b0=p[i2],n2=Math.ceil(Math.hypot(b0[0]-a0[0],b0[1]-a0[1])/(cap*.7));for(var k2=1;k2<=n2;k2++)q.push([a0[0]+(b0[0]-a0[0])*k2/n2,a0[1]+(b0[1]-a0[1])*k2/n2])}p=q}
+        return p}
       var stz=ROUTE===1?[mids.length?mids[0]:zS,zN]:ROUTE===2?[zS,zN]:ROUTE===3?[zS].concat(mids.slice().reverse(),[zN]):[zN],way=ROUTE===5?[[0,zN-cap*1.45],gate]:serp(stz);
       var ps=way.map(function(p){return W(p[0],p[1])});
-      city.tr1=tube(ps,cap*.018,trailM,.5);scene.add(city.tr1);city.c1=city.tr1.userData.c;
-      city.tr2=tube([W(0,gate[1]),W(0,gate[1]-cap*.7),new V3(XC,.06,JZ+.85)],Math.max(.05,cap*.018),trailM,.5);scene.add(city.tr2);city.c2=city.tr2.userData.c;
+      /* the road is a little wider than the van that drives it, and grows with the van on the way to the fork */
+      var w1=city.vs*.52;city.c1=new THREE.CatmullRomCurve3(ps,false,"catmullrom",.5);city.c1.arcLengthDivisions=600;city.tr1=road(city.c1,w1,trailM,scene);
+      city.c2=new THREE.CatmullRomCurve3([W(0,gate[1]),W(0,gate[1]-cap*.7),new V3(XC,.06,JZ+.85)],false,"catmullrom",.5);city.tr2=road(city.c2,function(u){return lerp(w1,VJ*.52,sm(0,.85,u))},trailM,scene);
+      city.ld1=cap*1.5/city.c1.getLength();city.ld2=1.4/city.c2.getLength();
       /* each letter stands up as the van comes past it: on the first street for routes 1 and 2, on the street under its own line for route 3 */
       var L=city.c1.getLength(),n=260,sm0=[],i;for(i=0;i<=n;i++)sm0.push(city.c1.getPointAt(i/n));
       city.T=ROUTE===5?2.2:Math.max(2.4,Math.min(6,L/(cap*4.8)));
@@ -890,9 +909,9 @@ function start3D(){
     var disc2=new THREE.Mesh(disc.geometry,M.plinth);disc2.position.set(SX,.015,0);disc2.receiveShadow=true;fork.add(disc2);
     var contact2=new THREE.Mesh(contact.geometry,contact.material);contact2.rotation.x=-Math.PI/2;contact2.position.set(SX,.034,0);fork.add(contact2);
     function P2(p){return new V3(p[0],.06,p[1])}
-    var ARM=[[XC-.065,JZ+.5],[XC-.065,JZ+.05],[XC-.32,JZ-.75],[.62,2.35],[.14,1.8],[0,1.45]];
-    var blueM=bm(BLUE),brA=tube(ARM.map(P2),.06,blueM),brB=tube(ARM.map(function(p){return P2([2*XC-p[0],p[1]])}),.06,trailM);
-    fork.add(brA);fork.add(brB);
+    /* at the fork the road parts into two of equal width that start side by side: blue to the locker, orange to the shop */
+    var ARM=[[XC-.208,JZ+.92],[XC-.208,JZ+.5],[XC-.208,JZ+.12],[XC-.44,JZ-.62],[.74,2.44],[.17,1.86],[0,1.28]];
+    var blueM=roadMat(BLUE),brA=road(new THREE.CatmullRomCurve3(ARM.map(P2),false,"catmullrom",.5),.416,blueM,fork),brB=road(new THREE.CatmullRomCurve3(ARM.map(function(p){return P2([2*XC-p[0],p[1]])}),false,"catmullrom",.5),.416,trailM,fork);
     var fpA=parcelMesh(),fpB=parcelMesh();[fpA,fpB].forEach(function(p){p.scale.set(.3,.15,.28);p.visible=false});
     /* the two names, on two matching plates above the two places */
     function plate(word){var tx=canvasTex(1024,256,function(x,w,h){x.clearRect(0,0,w,h);x.fillStyle="#fff";x.beginPath();x.roundRect(8,8,w-16,h-16,(h-16)/2);x.fill();x.lineWidth=6;x.strokeStyle="#D3DAEC";x.stroke();
@@ -967,7 +986,7 @@ function start3D(){
     var cv=new V3;
     function edge(nx,ny,d){cv.set(nx,ny,.5).applyMatrix4(cam.projectionMatrixInverse);var k=-d/cv.z;return[cv.x*k,cv.y*k]}
     function veil(a){if(a<=.002){cur.visible=false;return}cur.visible=true;var D=1.2,p=edge(-1,-1,D),q=edge(1,1,D);veilM.color.copy(bg);veilM.opacity=Math.min(1,a);veilP.scale.set((q[0]-p[0])*1.1,(q[1]-p[1])*1.1,1);veilP.position.set((p[0]+q[0])/2,(p[1]+q[1])/2,-D)}
-    var copies=[].slice.call(document.querySelectorAll("[data-ch]")).map(function(c){return c.querySelector(".copy")});
+    var copies=[];[].slice.call(document.querySelectorAll("[data-ch]")).forEach(function(c,k){copies[k<8?k:k===8?10:k+3]=c.querySelector(".copy")||null});
     function fadeCopy(i,o){var c=copies[i];if(!c)return;o=o>=.999?"":String(Math.round(o*100)/100);if(c.style.opacity!==o)c.style.opacity=o}
 
     /* ---------- the street around the shop (shop coordinates; the shop front faces -z) ---------- */
@@ -1017,7 +1036,7 @@ function start3D(){
       p.position.set(lerp(a[1],b[1],f),mv?Math.abs(Math.sin(tt*9))*.04:0,lerp(a[2],b[2],f));if(mv)p.rotation.y=Math.atan2(b[1]-a[1],b[2]-a[2]);p.visible=tt>=w[0][0]&&tt<=w[w.length-1][0]}
     var WA=[[.2,-5.6,2.7],[2.4,.2,1.8],[3.8,.2,1.8],[8.6,11.5,3.05]],WB=[[.2,12.5,2.3],[2.1,4.2,.5],[2.5,3.75,-.3],[3.6,3.75,-.3],[3.9,4.2,.5],[8.6,-6.5,2.45]];
     var PAN={x:0,tx:0,on:false,px:0,id:0},bothEl=$("both"),bothT=0;
-    if(bothEl){bothEl.addEventListener("pointerdown",function(e){if(Math.abs(sNow-14)>.45||e.button>0||e.target.closest("a,button,input"))return;PAN.on=true;PAN.px=e.clientX;PAN.id=e.pointerId;try{bothEl.setPointerCapture(e.pointerId)}catch(_){}bothEl.classList.add("grabbing");if(e.pointerType==="mouse")e.preventDefault()});
+    if(bothEl){bothEl.addEventListener("pointerdown",function(e){if(Math.abs(GM(sNow)-14)>.45||e.button>0||e.target.closest("a,button,input"))return;PAN.on=true;PAN.px=e.clientX;PAN.id=e.pointerId;try{bothEl.setPointerCapture(e.pointerId)}catch(_){}bothEl.classList.add("grabbing");if(e.pointerType==="mouse")e.preventDefault()});
       bothEl.addEventListener("pointermove",function(e){if(!PAN.on||e.pointerId!==PAN.id)return;PAN.tx=Math.max(-1,Math.min(1,PAN.tx+(e.clientX-PAN.px)/Math.min(innerWidth,900)*2.4));PAN.px=e.clientX;if(Math.abs(PAN.tx)>.2)bothEl.classList.add("spun")});
       var pe=function(){PAN.on=false;bothEl.classList.remove("grabbing")};bothEl.addEventListener("pointerup",pe);bothEl.addEventListener("pointercancel",pe)}
 
@@ -1025,7 +1044,9 @@ function start3D(){
     var race={};
     (function(){
       var pts=[[0,15],[2.2,10.4],[4.4,6.6],[5.1,4.72],[3.5,3.4],[1.7,1.75],[.3,1.5],[-1.7,1.55],[-3.4,-.5],[-5.1,-2.2],[-3.45,-3.6],[-3.3,-5.2],[-1,-5.5],[1.7,-5.7]].map(function(p){return new V3(p[0],.06,p[1])});
-      race.rb=tube(pts,.06,bm(0x6E88FF),.5);town.add(race.rb);race.cb=race.rb.userData.c;
+      race.rb=road(new THREE.CatmullRomCurve3(pts,false,"catmullrom",.5),.5,roadMat(0x6E88FF),town);race.cb=race.rb.userData.c;
+      /* the round of the locker part: the van drives it instead of the orange ball, and the road has its dashes */
+      race.vl=mkVan(town);race.vl.visible=false;race.dm=new THREE.MeshBasicMaterial({color:0xFFFFFF,toneMapped:false,transparent:true});route.renderOrder=-1;race.d1=new THREE.Mesh(dashGeo(path,.25,.28,.045),race.dm);race.d1.renderOrder=-1;race.d2=new THREE.Mesh(dashGeo(line2,.25,.28,.045),dashM);[race.d1,race.d2].forEach(function(m){m.frustumCulled=false;m.visible=false;town.add(m)});
       race.va=mkVan(town);race.vb=mkVan(town);race.va.visible=race.vb.visible=race.rb.visible=false;
       function uOf(p){var best=0,bd=1e9;for(var i=0;i<=300;i++){var q=race.cb.getPointAt(i/300),d=q.distanceToSquared(p);if(d<bd){bd=d;best=i/300}}return best}
       race.uL=uOf(pts[6]);
@@ -1061,14 +1082,20 @@ function start3D(){
     function buildEnd(){
       var narrow=innerWidth/innerHeight<.8,key=lang+(narrow?"n":"w");if(key===endT.key)return;endT.key=key;
       while(endT.isl.length){var old=endT.isl.pop();endG.remove(old);old.geometry.dispose();old.material.dispose()}
-      if(endT.tr){endG.remove(endT.tr);endT.tr.geometry.dispose()}
+      killRoad(endT.tr);
       var lines=t(narrow?"cityM":"cityD"),tr=trace(lines,"500 {px}px Alexandria,sans-serif",96,AR());if(!tr.isl.length){endT.key="";return}
       var el=narrow?.52:.4,Wt=narrow?8.4:18,k=Wt/(tr.x1-tr.x0),sz=.82/Math.sin(el),cx=(tr.x0+tr.x1)/2,cy=(tr.y0+tr.y1)/2,cap=96*.7*k,dep=(tr.y1-tr.y0)*k*sz,zc=2.5+dep/2,sg=AR()?-1:1;
       tr.isl.forEach(function(I){var geo=new THREE.ShapeGeometry(shapeOf(I,function(p){return(p[0]-cx)*k},function(p){return-(p[1]-cy)*k}),1);geo.rotateX(-Math.PI/2);geo.scale(1,1,sz);
         var me=new THREE.Mesh(geo,bm(0xF0641E,{transparent:true,opacity:0}));me.position.set(0,.012,zc);me.userData.x=((I.x0+I.x1)/2-cx)*k;endG.add(me);endT.isl.push(me)});
-      var zl=zc+dep/2+cap*.55,hw=Wt/2,ps=[[-sg*(hw+9),zl],[-sg*hw*.4,zl],[sg*hw*.4,zl],[sg*(hw+.6),zl],[sg*(hw+2),zl-1.3],[sg*(hw+2.5),zc],[sg*(hw+2.2),-4],[sg*(hw+.5),-30],[sg*2,-82]].map(function(p){return new V3(p[0],.06,p[1])});
-      endT.tr=tube(ps,.055,trailM,.5);endG.add(endT.tr);endT.c=endT.tr.userData.c;
-      var L=endT.c.getLength();endT.u1=ps[0].distanceTo(ps[3])/L;endT.isl.forEach(function(me){me.userData.u=endT.u1*c01((me.userData.x-ps[0].x)/(ps[3].x-ps[0].x))});
+      /* the road underlines the headline, then sweeps round its end and runs to the horizon. The bend is drawn as deep as the letters are stretched,
+         so from this low camera it reads as a round bend; its points are evenly spaced, so the curve does not cut the corner */
+      var zl=zc+dep/2+cap*.55,hw=Wt/2,RC=narrow?.95:2.6,x0=-sg*(hw+9),x1=sg*(hw+.2),pp=[],i,ax=x1+sg*RC,az=zl-RC*sz;
+      for(i=0;i<=16;i++)pp.push([lerp(x0,x1,i/16),zl]);
+      for(i=1;i<=6;i++){var an=i*15*Math.PI/180;pp.push([x1+sg*RC*Math.sin(an),zl-RC*sz*(1-Math.cos(an))])}
+      for(i=1;i<=9;i++){var tq=Math.pow(i/9,2);pp.push([lerp(ax,sg*2,tq),lerp(az,-82,tq)])}
+      var ps=pp.map(function(p){return new V3(p[0],.06,p[1])});
+      var ec=new THREE.CatmullRomCurve3(ps,false,"catmullrom",.5);ec.arcLengthDivisions=600;endT.tr=road(ec,narrow?.5:.78,trailM,endG);endT.c=ec;
+      var L=endT.c.getLength();endT.u1=Math.abs(x1-x0)/L;endT.isl.forEach(function(me){me.userData.u=endT.u1*c01((me.userData.x-x0)/(x1-x0))});
       endT.el=el;endT.zc=zc;endT.zl=zl;endT.hw=hw;endT.ready=true;fitEnd()}
     /* frame the headline between the menu and the footer, which sits over the bottom of this last screen */
     function fitEnd(){var Wd=innerWidth,Hd=innerHeight,e=endT.el,tv=Math.tan(13*Math.PI/180),th=tv*Wd/Hd,ft=document.querySelector("footer"),fH=ft?ft.offsetHeight:120,nb=document.querySelector("header.nav").offsetHeight+8;
@@ -1087,12 +1114,14 @@ function start3D(){
     function hatch(a,out,vis){H.a=a;H.piv.rotation.y=-a;H.pk.position.z=.06-.42*out;H.pk.visible=vis!==false}
     /* the fork from the front: the two places side by side, and the road coming up between them */
     function forkPose(q){return orbit(small?[0,.34,20,XC,2.3,1.2,0]:[0,.3,15.7,XC,1.15,1.2,.2],q,.6)}
-    /* the soft cut from the street to the road between the locker and the shop: the old place stays until the picture has dipped, then the new one is there */
-    var WP={b:13.5,side:-1,u:1,dir:1,T:.7};
-    N.gate=function(g,dt){
-      var sd2=g>=WP.b?1:0;if(WP.side<0)WP.side=sd2;
-      if(WP.u>=1&&sd2!==WP.side){if(reduce||Math.abs(g-WP.b)>.7)WP.side=sd2;else{WP.u=0;WP.dir=sd2?1:-1}}
-      if(WP.u<1){WP.u=Math.min(1,WP.u+dt/WP.T);if(WP.u>=.5)WP.side=WP.dir>0?1:0;return WP.side?Math.max(g,WP.b+.0005):Math.min(g,WP.b-.0005)}
+    /* one soft cut, from the street to the road between the locker and the shop: the street stays until the picture has dipped, then the road is there.
+       d is the page's chapter number; the answer is the story's */
+    var JN={d:10.5,lo:13.4995,hi:13.5005,side:-1},WP={u:1,dir:1,T:.7};
+    N.d=0;
+    N.gate=function(d,dt){
+      var g=GM(d),sd2=d>=JN.d?1:0;N.d=d;if(JN.side<0)JN.side=sd2;
+      if(WP.u>=1&&sd2!==JN.side){if(reduce||Math.abs(d-JN.d)>.7)JN.side=sd2;else{WP.u=0;WP.dir=sd2?1:-1}}
+      if(WP.u<1){WP.u=Math.min(1,WP.u+dt/WP.T);if(WP.u>=.5)JN.side=WP.dir>0?1:0;g=JN.side?Math.max(g,JN.hi):Math.min(g,JN.lo)}
       return g};
     /* doors the new chapters open, on top of what the locker part already does */
     N.doors=function(tg,g){
@@ -1119,13 +1148,13 @@ function start3D(){
         /* the drive through the headline runs once, at one even pace; past the fork the van backs out the way it came */
         var it=reduce||g>.06?1:c01((clk-city.t0)/city.T),u1=lerp(it,sm(0,1,it),.55),bk=sm(1.28,1.46,g),u2=sm(.1,.6,g)*(1-bk),far=g<.14;
         if(city.ready){
-          draw(city.tr1,u1);draw(city.tr2,u2);
+          drawRoad(city.tr1,LD(u1,city.ld1));drawRoad(city.tr2,LD(u2,city.ld2));
           if(u2>0)ride(vanA,city.c2,u2,lerp(city.vs,VJ,sm(0,.85,u2)));else ride(vanA,city.c1,u1,city.vs);
           if(bk>=1)vanA.visible=false;
           for(i=0;i<city.isl.length;i++){var me=city.isl[i],r=back(lin(me.userData.u-.015,me.userData.u+.09,u1));me.scale.y=Math.max(.001,r);me.visible=r>.002}
         }
         /* the parcels leave the van: one to the locker, one to the shop */
-        var pa=sm(.6,.86,g),pb=sm(.62,.9,g);draw(brA,pa*(1-sm(1.18,1.32,g)));draw(brB,pb*(1-sm(1.16,1.3,g)));
+        var pa=sm(.6,.86,g),pb=sm(.62,.9,g);drawRoad(brA,LD(pa,.1)*(1-sm(1.18,1.32,g)));drawRoad(brB,LD(pb,.1)*(1-sm(1.16,1.3,g)));
         var A=brA.userData.c.getPointAt(Math.min(pa,.999)),B=brB.userData.c.getPointAt(Math.min(pb,.999)),inA=sm(.9,1,pa),inB=sm(.9,1,pb);
         fpA.visible=pa>0&&pa<1;fpA.position.set(lerp(A.x,O.x,inA),lerp(.16,O.y,inA)+Math.sin(inA*Math.PI)*.3,lerp(A.z,FRONT-.1,inA));fpA.rotation.y=-pa*1.2;
         fpB.visible=pb>0&&pb<1;fpB.position.set(lerp(B.x,SX-.3,inB),.16+Math.sin(pb*Math.PI)*.12,lerp(B.z,.9,inB));fpB.rotation.y=pb*1.4;
@@ -1148,6 +1177,19 @@ function start3D(){
       }else{clay(1);shopTint(1);key.target.position.set(0,0,0);key.target.updateMatrixWorld();fpA.visible=fpB.visible=false}
       /* --- from the fork the camera moves on to the locker, and its headline ring comes back --- */
       if(g>=1.5&&g<1.9){forkPose(qB);mix(qB,qH,sm(1.2,1.88,g),qOut);setCam(qOut);rm.opacity*=sm(1.62,1.9,g);ring.visible=rm.opacity>.01}
+
+      /* --- the locker part's own round among the houses: the van drives it, on a road with dashes --- */
+      if(s>.15&&s<2.95&&g>=2&&g<12){var lr=E(sm(.15,.75,s))*(1-sm(2.25,2.9,s)),lp=sm(.55,1.55,s),l2=sm(1.6,2.05,s),von=lr>.3&&lp>0;
+        van.visible=false;race.vl.visible=von;if(von)ride(race.vl,s<1.6?path:line2,Math.min(s<1.6?lp:l2,.999),1.05);
+        race.dm.opacity=rMat.opacity;draw(race.d1,rMat.opacity>.01?LD(lp,.014):0);draw(race.d2,LD(l2,.09))}
+      else{race.vl.visible=false;race.d2.visible=false;if(!inRace)race.d1.visible=false}
+
+      /* --- from collecting the order straight to the day passing: one camera move, while the parcel goes back in and the door shuts --- */
+      var D=N.d;gp.visible=false;
+      if(D>7&&D<8){orbit(K[5],qA);orbit(K[8],qB);mix(qA,qB,sm(7.04,7.96,D),qOut);setCam(qOut);
+        if(D<7.5)parcelO.position.z=.1+.42*sm(4.85,5.25,5)*(1-sm(7.08,7.4,D))}
+      /* on the way in to the door the code types itself on the locker's screen */
+      if(g>=10.55&&g<11.5)N.scr=N.code.slice(0,Math.floor(6.001*lin(10.6,10.96,g)));
 
       /* --- into the locker's open door, and out inside a shop --- */
       if(fly){
@@ -1202,9 +1244,9 @@ function start3D(){
       if(inRace){
         var rise=E(sm(14.5,14.95,g))*(1-sm(15.5,15.9,g)),pr=lin(14.72,15.5,g)*.74,idx=pr*29.999;raceB=lin(14.72,14.98,g);raceOn=true;
         town.visible=rise>.001;
-        houses.forEach(function(h,n){h.g.scale.set(1,Math.max(.001,rise),1);h.m.color.set(n===19||n===13||n===8||(NOANS.indexOf(n)>=0&&n<idx)?0xED7436:0x2946DD)});
-        rGeo.setDrawRange(0,Math.floor(rGeo.index.count*pr/3)*3);rMat.opacity=rise;route.visible=pr>0&&rise>.05;route2.visible=false;van.visible=false;
-        draw(race.rb,raceB);race.rb.visible=raceB>0&&rise>.05;
+        houses.forEach(function(h,n){h.g.scale.set(1,Math.max(.001,rise),1);h.m.color.set(n===19||n===13||n===8||(NOANS.indexOf(n)>=0&&hu[n]<pr)?0xED7436:0x2946DD)});
+        rGeo.setDrawRange(0,Math.floor(rGeo.index.count*LD(pr,.014)/3)*3);rMat.opacity=rise;route.visible=pr>0&&rise>.05;route2.visible=false;van.visible=false;
+        drawRoad(race.rb,LD(raceB,.05));race.rb.visible=raceB>0&&rise>.05;race.dm.opacity=rise;draw(race.d1,LD(pr,.014));race.d1.visible=pr>0&&rise>.05;
         ride(race.va,path,pr,1.05);ride(race.vb,race.cb,raceB,1.05);race.va.visible=race.vb.visible=rise>.4;
         race.shops.forEach(function(S){var q=back(lin(S.u-.02,S.u+.05,raceB));S.g.visible=q>.01;S.g.scale.setScalar(Math.max(.001,q))});
       }else if(raceOn){raceOn=false;race.va.visible=race.vb.visible=race.rb.visible=false;race.shops.forEach(function(S){S.g.visible=false})}
@@ -1228,7 +1270,7 @@ function start3D(){
       if(inEnd&&endT.ready){
         var q=sm(19.12,19.97,g),u=q<.68?endT.u1*q/.68:lerp(endT.u1,1,Math.pow((q-.68)/.32,1.7));
         endG.visible=true;orbit(K[12],qL);endPose(qT);mix(qL,qT,sm(19.02,19.9,g),qOut);setCam(qOut);
-        draw(endT.tr,u);ride(vanZ,endT.c,u,1.5);vanZ.visible=u>.002&&u<.992;
+        drawRoad(endT.tr,LD(u,.024));ride(vanZ,endT.c,u,1.5);vanZ.visible=u>.002&&u<.992;
         for(i=0;i<endT.isl.length;i++){var lm=endT.isl[i],o=sm(lm.userData.u-.012,lm.userData.u+.05,u);lm.material.opacity=o;lm.visible=o>.003}
         var ga=edge(-1,1,60),gb=edge(1,1,60),gc=edge(0,-1,60),gh=(ga[1]-gc[1])*.5,gw=gb[0]-ga[0];
         glowZ.visible=true;glowZ.material.opacity=.85*sm(.35,1,q);glowZ.scale.set(gw*1.5,-gh,1);glowZ.position.set((ga[0]+gb[0])/2+(AR()?-1:1)*gw*.2,ga[1]-gh/2,-60);
@@ -1240,8 +1282,10 @@ function start3D(){
       veil(WP.u<1?sm(0,.45,WP.u)*(1-sm(.55,1,WP.u)):inShop&&PT.ft<1?sm(0,.42,PT.ft)*(1-sm(.58,1,PT.ft)):0);
       [[1.5,1],[13.5,13],[16.5,16]].forEach(function(J){var d=g-J[0];if(d>-.34&&d<.9)ops[J[1]]=Math.min(ops[J[1]],1-sm(-.256,-.09,d));if(d>-.9&&d<.34)ops[J[1]+1]=Math.min(ops[J[1]+1],sm(.09,.256,d))});
       if(g<2)ops[2]=Math.min(ops[2],sm(1.91,1.995,g));
+      /* the words about time leave before the camera moves in on the door, and the shop's words wait until the camera is inside it */
+      if(g>=10&&g<12)ops[10]=Math.min(ops[10],1-sm(10.5,10.75,g));
+      if(g>=10&&g<11)ops[12]=0;
       for(i=0;i<copies.length;i++)fadeCopy(i,ops[i]);
-      rail(g);
       if(pickEl){var po=String(Math.round((1-sm(.1,.28,g))*100)/100);if(pickEl.style.opacity!==po){pickEl.style.opacity=po;pickEl.style.pointerEvents=+po>.5?"auto":"none"}}
     };
     cityFonts();
@@ -1316,9 +1360,9 @@ function start3D(){
     /* town */
     var tv=s>.15&&s<2.95;town.visible=tv;
     if(tv){var rise=E(sm(.15,.75,s))*(1-sm(2.25,2.9,s)),prog=sm(.55,1.55,s),idx=prog*29.999;
-      rGeo.setDrawRange(0,Math.floor(rGeo.index.count*prog/3)*3);rMat.opacity=1-sm(1.55,1.85,s);route.visible=rMat.opacity>.01&&prog>0;
-      var p2=sm(1.6,2.05,s);r2Geo.setDrawRange(0,Math.floor(r2Geo.index.count*p2/3)*3);route2.visible=p2>0;
-      houses.forEach(function(h,n){h.g.scale.set(1,Math.max(.001,rise),1);h.m.color.set(NOANS.indexOf(n)>=0&&n<idx&&s<1.7?0xED7436:0x2946DD)});
+      rGeo.setDrawRange(0,Math.floor(rGeo.index.count*LD(prog,.014)/3)*3);rMat.opacity=1-sm(1.55,1.85,s);route.visible=rMat.opacity>.01&&prog>0;
+      var p2=sm(1.6,2.05,s);r2Geo.setDrawRange(0,Math.floor(r2Geo.index.count*LD(p2,.09)/3)*3);route2.visible=p2>0;
+      houses.forEach(function(h,n){h.g.scale.set(1,Math.max(.001,rise),1);h.m.color.set(NOANS.indexOf(n)>=0&&hu[n]<prog&&s<1.7?0xED7436:0x2946DD)});
       var VP=s<1.6?path.getPointAt(Math.min(prog,.999)):line2.getPointAt(Math.min(p2,.999));van.position.copy(VP);van.position.y=.2;van.visible=rise>.3&&prog>0}
 
     /* street and the journey parcel */
@@ -1350,7 +1394,7 @@ function start3D(){
     /* kiosk screen */
     if(NW.scr!=null)screen("code",NW.scr);
     else if(s>=8.55&&s<9.6)screen("code",K2.code);
-    else if(Math.abs(s-8)<.55)screen("clock",("0"+hh).slice(-2)+":"+("0"+mm).slice(-2));
+    else if(s>7.29&&s<8.55)screen("clock",("0"+hh).slice(-2)+":"+("0"+mm).slice(-2));
     else if(s>=3.5&&s<6)screen("code","481027".slice(0,Math.floor(6.001*sm(3.62,4.3,s))));
     else screen("code","");
 
