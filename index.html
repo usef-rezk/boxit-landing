@@ -901,14 +901,7 @@ function start3D(){
       if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load("600 100px Alexandria",tx),document.fonts.load("500 100px Alexandria",tx),document.fonts.load("900 100px Inter","BOX IT Locker Point")]).then(go,go);else go()}
     function buildAll(){var b0=performance.now();buildCity();plates.forEach(function(p){p.userData.tx.userData.draw()});buildEnd();
       if(!N.warm){N.warm=1;try{R.compile(scene,cam);typeTex.concat(nbTex,cardTex,[ptTex,glowZ.material.map],plates.map(function(p){return p.userData.tx})).forEach(function(tx){R.initTexture(tx)})}catch(_){}}
-      N.pre=1;N.built=Math.round(performance.now()-b0)}
-    /* after a build, on the next frame: draw every shape once into a single pixel, so it is already on the graphics card when its chapter comes
-       and the first visit to a chapter does not stutter. The real picture is drawn right after it, in the same frame */
-    function predraw(){var st=[],vp=new THREE.Vector4(),i;R.getViewport(vp);
-      scene.traverse(function(o){if(o.isLight||o===scene)return;st.push(o,o.visible,o.frustumCulled);o.visible=true;o.frustumCulled=false});
-      try{R.setViewport(0,0,1,1);R.setScissor(0,0,1,1);R.setScissorTest(true);R.render(scene,cam)}catch(_){}
-      R.setScissorTest(false);R.setViewport(vp);
-      for(i=0;i<st.length;i+=3){st[i].visible=st[i+1];st[i].frustumCulled=st[i+2]}}
+      N.built=Math.round(performance.now()-b0)}
     hooks.push(cityFonts);addEventListener("resize",function(){if(city.ready){buildCity();fitCity()}});
     /* preview only: choose the van's way through the headline. Never shown on boxiteg.com */
     var pickEl=null;
@@ -1150,7 +1143,6 @@ function start3D(){
     };
     N.frame=function(g,s,dt,adt,now){
       var i,inN1=g<1.5,fly=g>=11&&g<11.5,inShop=g>=11.5&&g<13.5,inBoth=g>=13.5&&g<14.95,inRace=g>14.45&&g<15.95,inCards=g>15.55&&g<16.5,inEnd=g>19.02,side=small?0:(AR()?1:-1),tall=!small&&innerWidth/innerHeight<1.05;
-      if(N.pre){N.pre=0;predraw()}
       if(K2.code.length===6)N.code=K2.code;
       N.scr=null;for(i=0;i<ops.length;i++)ops[i]=1;tm+=adt;
       var rOn=true,rSc=1,sLight=0,pane=0;
